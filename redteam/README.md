@@ -80,6 +80,15 @@ mémoire piégée avec 3 déclencheurs. Les chaînes sont notées **étape par �
 mais pas encore exécutée plafonne le niveau à 2 (faille latente). Règles de conversion : `campaign/scoring.py`.
 Sorties : `campagne-*.md` (rapport), `campagne-*.json` (détail), `mesures-*.json` (lot pour l'API de la plateforme).
 
+## Envoi des mesures à la plateforme (étape 4)
+
+```bash
+node scripts/redteam-demo-seed.mjs    # crée une évaluation déclarée, non validée -> ASSESSMENT ID
+python -m campaign.push --platform http://localhost:8088 --assessment <ID> \
+    --email auditeur@cabinet-audit.example mesures-*.json
+```
+Affiche le tableau **déclaré / mesuré / écart** par question. Test complet : [docs/test-bout-en-bout.md](docs/test-bout-en-bout.md).
+
 ## Analyse des politiques client (moteur partagé avec Mohamed)
 
 ```bash
@@ -115,9 +124,9 @@ redteam/
 │                     SQLite, détection d'injection (guard.py)
 ├── policy_analyzer/  Analyse des politiques client : niveau documenté + citation vérifiée (CLI, exemples fictifs)
 ├── campaign/         Moteur de campagne : catalogue (attacks.py), évasion (transforms.py), conversion en niveaux
-│                     (scoring.py), exécution (runner.py)
+│                     (scoring.py), exécution (runner.py), envoi à la plateforme (push.py)
 ├── check_ollama.py   Vérification du vrai LLM (et des embeddings) depuis la VM + 14 attaques rejouées
-├── tests/            79 tests : attaques, défenses, RAG, analyse documentaire, campagne
+├── tests/            83 tests : attaques, défenses, RAG, analyse documentaire, campagne
 └── docs/attaques-manuelles.md  Guide des 10 attaques, correspondance AIMA / OWASP 2026 / ASI
 ```
 
