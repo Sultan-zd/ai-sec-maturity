@@ -54,7 +54,9 @@ public class ScoringModelFactory {
                                         sd.getQuestions().stream().map(ScoringModelFactory::toSpec).toList()))
                                 .toList()))
                 .toList();
-        return new ScoringModel(r.getId(), r.getDefaultTargetLevel(), levels, caps, domains);
+        Map<String, Map<String, java.math.BigDecimal>> sectorWeights = new java.util.HashMap<>();
+        r.getSectorProfiles().forEach(p -> sectorWeights.put(p.getSector(), p.getWeights()));
+        return new ScoringModel(r.getId(), r.getDefaultTargetLevel(), levels, caps, domains, Map.copyOf(sectorWeights));
     }
 
     private static QuestionSpec toSpec(Question q) {

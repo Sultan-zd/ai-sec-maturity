@@ -70,7 +70,13 @@ grille d'évaluation unique et opérationnelle.
 - **Apport pour AIMA** : couverture des risques **LLM / GenAI**.
 - **Limite** : volumineux, orienté actions, pas de scoring.
 
-### 2.7 OWASP Top 10 for LLM Applications (édition 2025)
+### 2.7 OWASP Top 10 for LLM Applications (édition 2026) et OWASP Top 10 for Agentic Applications 2026
+
+> Mise à jour v2.0.0 du référentiel : l'édition **2026** du Top 10 LLM (publiée le 4 août 2026) renumérote les
+> risques (ex. *Excessive Agency* passe de LLM06 à LLM03, *System Prompt Leakage* devient *Hidden Context
+> Exposure*, LLM08). Le **Top 10 agentique 2026** (ASI01 à ASI10, décembre 2025) est couvert par le nouveau
+> domaine AGENT. Voir [13-referentiel-v2.md](13-referentiel-v2.md).
+
 - **Nature** : liste communautaire des **10 vulnérabilités** les plus critiques des
   applications LLM.
 - **Contenu** : LLM01 Injection de prompt · LLM02 Divulgation d'informations
@@ -86,7 +92,7 @@ grille d'évaluation unique et opérationnelle.
 | Critère | ISO 27001 | ISO 42001 | ISO 23894 | ISO 38507 | NIST AI RMF | NIST AI 600-1 | OWASP LLM |
 |---|---|---|---|---|---|---|---|
 | Éditeur | ISO/IEC | ISO/IEC | ISO/IEC | ISO/IEC | NIST (US) | NIST (US) | OWASP |
-| Année | 2022 | 2023 | 2023 | 2022 | 2023 | 2024 | 2025 |
+| Année | 2022 | 2023 | 2023 | 2022 | 2023 | 2024 | 2026 |
 | Type | Exigences | Exigences | Guide | Guide | Cadre | Profil | Liste de risques |
 | Certifiable | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Spécifique IA | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ (GenAI) | ✅ (LLM) |
@@ -120,7 +126,7 @@ précisément le vide que comble AIMA.
 ## 5. Matrice de correspondance (extrait)
 
 Chaque sous-domaine AIMA est rattaché aux exigences sources. La matrice complète
-est stockée dans `referential/referentiel-v1.json` (champ `references`) et sera
+est stockée dans `referential/referentiel-v2.json` (champ `references`) et sera
 affichée dans l'application.
 
 | Thème | ISO 27001 | ISO 42001 | NIST AI RMF | NIST 600-1 | OWASP LLM |

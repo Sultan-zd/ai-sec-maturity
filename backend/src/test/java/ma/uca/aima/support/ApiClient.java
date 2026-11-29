@@ -71,11 +71,23 @@ public class ApiClient {
     }
 
     /** Crée une organisation (nom unique) et renvoie son identifiant. */
+    /**
+     * Organisation du secteur « Autre » : aucun profil sectoriel, donc les poids par défaut du référentiel
+     * (les valeurs attendues des tests sont calculées avec ces poids).
+     */
     public String createOrganization(String adminToken, String name) throws Exception {
+        return createOrganization(adminToken, name, "OTHER");
+    }
+
+    public String createOrganization(String adminToken, String name, String sector) throws Exception {
         ResultActions result = post(adminToken, "/api/v1/organizations", Map.of(
-                "name", name + " " + shortId(), "sector", "BANKING_FINANCE", "size", "PME", "country", "Maroc"))
+                "name", name + " " + shortId(), "sector", sector, "size", "PME", "country", "Maroc"))
                 .andExpect(status().isCreated());
         return body(result).get("id").asString();
+    }
+
+    public JsonMapper json() {
+        return json;
     }
 
     /** Crée un utilisateur (e-mail unique) et renvoie son jeton de connexion. */

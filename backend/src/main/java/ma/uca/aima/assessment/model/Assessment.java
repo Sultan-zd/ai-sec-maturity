@@ -84,6 +84,13 @@ public class Assessment {
     @Column(name = "created_by")
     private UUID createdBy;
 
+    /**
+     * Secteur dont le profil de poids s'applique (null = poids par défaut du référentiel).
+     * Figé à la création : les scores ne changent pas si l'organisation change de secteur ensuite.
+     */
+    @Column(name = "weighting_sector", length = 30)
+    private String weightingSector;
+
     @Column(name = "validated_by")
     private UUID validatedBy;
 
@@ -97,7 +104,8 @@ public class Assessment {
     }
 
     public Assessment(Organization organization, Referential referential, String title, String scope,
-                      Map<String, Integer> targets, UUID createdBy) {
+                      Map<String, Integer> targets, UUID createdBy, String weightingSector) {
+        this.weightingSector = weightingSector;
         this.organization = organization;
         this.referential = referential;
         this.title = title;
@@ -169,6 +177,7 @@ public class Assessment {
     public Instant getUpdatedAt() { return updatedAt; }
     public Instant getSubmittedAt() { return submittedAt; }
     public UUID getCreatedBy() { return createdBy; }
+    public String getWeightingSector() { return weightingSector; }
     public UUID getValidatedBy() { return validatedBy; }
     public Instant getValidatedAt() { return validatedAt; }
 }

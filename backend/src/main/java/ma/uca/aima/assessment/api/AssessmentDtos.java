@@ -72,7 +72,7 @@ public final class AssessmentDtos {
                                     long reviewedCount,
                                     BigDecimal globalScore, Integer globalLevel,
                                     Instant createdAt, Instant updatedAt, Instant submittedAt,
-                                    Instant validatedAt) {
+                                    Instant validatedAt, String weightingSector) {
     }
 
     /**

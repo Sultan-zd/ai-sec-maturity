@@ -108,7 +108,7 @@ Toute modification du référentiel suit ce cycle :
 ```
 Modifier referential/questions/*.json
   → node scripts/referential-tool.mjs      (valide + régénère la grille 03b)
-  → incrémenter "version" dans referentiel-v1.json
+  → incrémenter "version" dans referentiel-v2.json
   → commit Git
 ```
 
