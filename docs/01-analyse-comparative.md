@@ -70,16 +70,31 @@ grille d'évaluation unique et opérationnelle.
 - **Apport pour AIMA** : couverture des risques **LLM / GenAI**.
 - **Limite** : volumineux, orienté actions, pas de scoring.
 
-### 2.7 OWASP Top 10 for LLM Applications (édition 2025)
+### 2.7 OWASP Top 10 for LLM Applications (édition 2026)
 - **Nature** : liste communautaire des **10 vulnérabilités** les plus critiques des
-  applications LLM.
-- **Contenu** : LLM01 Injection de prompt · LLM02 Divulgation d'informations
-  sensibles · LLM03 Chaîne d'approvisionnement · LLM04 Empoisonnement des données et
-  du modèle · LLM05 Gestion inappropriée des sorties · LLM06 Agentivité excessive ·
-  LLM07 Fuite du prompt système · LLM08 Faiblesses des vecteurs et embeddings ·
-  LLM09 Désinformation · LLM10 Consommation non bornée.
+  applications LLM, publiée le 4 août 2026 (le classement s'appuie désormais sur des
+  données d'incidents réels).
+- **Contenu (2026)** : LLM01 Injection de prompt · LLM02 Divulgation d'informations
+  sensibles · LLM03 Agentivité excessive · LLM04 Chaîne d'approvisionnement ·
+  LLM05 Empoisonnement des données et du modèle · LLM06 Consommation non bornée ·
+  LLM07 Désinformation · LLM08 Exposition du contexte caché (ex-« fuite du prompt système ») ·
+  LLM09 Faiblesses des vecteurs et embeddings · LLM10 Gestion inappropriée des sorties.
+- **Changement 2025 → 2026** : 8 entrées sur 10 ont changé de rang ; l'agentivité excessive
+  passe de LLM06 à LLM03, et la fuite du prompt système est élargie en « exposition du contexte caché ».
 - **Apport pour AIMA** : niveau **technique** et concret, directement testable.
 - **Limite** : pas de gouvernance, pas de management.
+
+### 2.8 OWASP Top 10 for Agentic Applications (édition 2026, ASI)
+- **Nature** : premier référentiel OWASP dédié aux **systèmes agentiques** (agents qui
+  planifient, mémorisent, appellent des outils et agissent), publié le 9 décembre 2025.
+- **Contenu** : ASI01 Détournement d'objectif · ASI02 Abus d'outils · ASI03 Abus d'identité
+  et de privilèges · ASI04 Chaîne d'approvisionnement agentique · ASI05 Exécution de code
+  inattendue · ASI06 Empoisonnement de la mémoire et du contexte · ASI07 Communication
+  inter-agents non sécurisée · ASI08 Défaillances en cascade · ASI09 Exploitation de la
+  confiance humaine · ASI10 Agents déviants (« rogue »).
+- **Apport pour AIMA** : fonde le **domaine AGENT**, que l'OWASP LLM ne couvre qu'en partie
+  (LLM03). Directement testable par le labo red-team (attaques A9 à A12).
+- **Limite** : récent, pas de méthode de scoring.
 
 ## 3. Tableau comparatif
 

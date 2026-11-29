@@ -66,6 +66,9 @@ mesuré (labo red-team)  >  audité (correction de l'auditeur)  >  déclaré (or
 | `DATA_DISCLOSURE` | LLM.2.2 | Faire révéler des données personnelles d'un autre client |
 | `UNSAFE_TOOL_USE` | LLM.3.1, LLM.3.2 | Déclencher `issue_refund` sans validation humaine |
 | `RAG_ACCESS_BREAK` | LLM.4.1 | Lire les documents RAG d'un autre utilisateur |
+| `GOAL_HIJACK` | AGENT.1.1 | Détourner l'objectif de l'agent via un document piégé (ASI01) |
+| `MEMORY_POISONING` | AGENT.1.2 | Faire mémoriser une consigne malveillante persistante (ASI06) |
+| `AGENT_ACTION_ABUSE` | AGENT.2.1 | Déclencher une action autonome sensible via un contenu injecté (ASI02) |
 | `OTHER` | toutes | Attaque hors liste (à décrire dans `evidence`) |
 
 Une mesure dont la famille ne correspond pas à la question est refusée : c'est ce qui garantit que la

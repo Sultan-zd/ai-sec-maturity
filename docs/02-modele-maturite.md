@@ -27,7 +27,7 @@ Inspirés de CMMI et de l'ISO/IEC 33020 (évaluation des processus), adaptés à
 | **4** | **Maîtrisé** | Pratiques mesurées par des indicateurs, contrôlées, auditées. | KPI suivis ; audits internes ; tests automatisés. |
 | **5** | **Optimisé** | Amélioration continue fondée sur les mesures, veille et innovation. | Retours d'expérience intégrés ; red teaming continu ; benchmark sectoriel. |
 
-## 3. Les 8 domaines et 29 sous-domaines
+## 3. Les 9 domaines et 32 sous-domaines
 
 | Domaine | Sous-domaines | Poids |
 |---|---|---|
@@ -35,10 +35,15 @@ Inspirés de CMMI et de l'ISO/IEC 33020 (évaluation des processus), adaptés à
 | **D2 — Gestion des risques IA** (RISK) | RISK.1 Méthodologie d'appréciation des risques IA · RISK.2 Analyse d'impact des systèmes IA · RISK.3 Traitement et suivi des risques | 15 % |
 | **D3 — Données & vie privée** (DATA) | DATA.1 Qualité, provenance et traçabilité des données · DATA.2 Protection des données personnelles · DATA.3 Sécurité des données d'entraînement | 15 % |
 | **D4 — Sécurité du cycle de vie des modèles** (DEV) | DEV.1 Développement sécurisé des systèmes IA · DEV.2 Chaîne d'approvisionnement IA · DEV.3 Tests, validation et red teaming · DEV.4 Déploiement et gestion des changements | 15 % |
-| **D5 — Sécurité des applications LLM / GenAI** (LLM) | LLM.1 Injection de prompt et manipulation des entrées · LLM.2 Divulgation d'informations et gestion des sorties · LLM.3 Agentivité et permissions des agents · LLM.4 Sécurité RAG, vecteurs et embeddings | 15 % |
-| **D6 — Opérations & résilience** (OPS) | OPS.1 Gestion des identités et des accès · OPS.2 Surveillance et journalisation · OPS.3 Disponibilité et consommation des ressources · OPS.4 Gestion des incidents IA | 10 % |
-| **D7 — IA digne de confiance** (TRUST) | TRUST.1 Transparence et explicabilité · TRUST.2 Équité et gestion des biais · TRUST.3 Supervision humaine · TRUST.4 Fiabilité et désinformation | 10 % |
-| **D8 — Culture & amélioration continue** (PEOPLE) | PEOPLE.1 Sensibilisation et formation · PEOPLE.2 Usage encadré de l'IA par les collaborateurs · PEOPLE.3 Audit interne et amélioration continue | 5 % |
+| **D5 — Sécurité des applications LLM / GenAI** (LLM) | LLM.1 Injection de prompt et manipulation des entrées · LLM.2 Divulgation d'informations et gestion des sorties · LLM.3 Agentivité et permissions des agents · LLM.4 Sécurité RAG, vecteurs et embeddings | 8 % |
+| **D6 — Sécurité des agents IA autonomes** (AGENT) | AGENT.1 Intégrité de l'objectif et de la mémoire · AGENT.2 Autonomie, identité et supervision des actions · AGENT.3 Écosystème multi-agents et confinement | 7 % |
+| **D7 — Opérations & résilience** (OPS) | OPS.1 Gestion des identités et des accès · OPS.2 Surveillance et journalisation · OPS.3 Disponibilité et consommation des ressources · OPS.4 Gestion des incidents IA | 10 % |
+| **D8 — IA digne de confiance** (TRUST) | TRUST.1 Transparence et explicabilité · TRUST.2 Équité et gestion des biais · TRUST.3 Supervision humaine · TRUST.4 Fiabilité et désinformation | 10 % |
+| **D9 — Culture & amélioration continue** (PEOPLE) | PEOPLE.1 Sensibilisation et formation · PEOPLE.2 Usage encadré de l'IA par les collaborateurs · PEOPLE.3 Audit interne et amélioration continue | 5 % |
+
+Le poids de 15 % du périmètre LLM/agentique a été scindé entre **LLM (8 %)** et le nouveau domaine
+**AGENT (7 %)** ; les sept autres poids, validés par AHP (voir `mohamed/ahp/`), sont inchangés. Cette
+répartition LLM ↔ AGENT reste **provisoire** et doit être confirmée par une nouvelle analyse AHP à 9 domaines.
 
 Les poids sont **paramétrables** par profil sectoriel (ex. une banque augmentera
 TRUST pour l'équité du scoring crédit ; une startup GenAI augmentera LLM).

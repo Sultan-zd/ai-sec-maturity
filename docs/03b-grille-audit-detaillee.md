@@ -1,8 +1,8 @@
-# 03b — Grille d'audit détaillée AIMA v2.0.0
+# 03b — Grille d'audit détaillée AIMA v3.0.0
 
 > Fichier **généré automatiquement** par `scripts/referential-tool.mjs` à partir de `referential/`. Ne pas modifier à la main.
 
-**59 questions** · 29 sous-domaines · 8 domaines
+**65 questions** · 32 sous-domaines · 9 domaines
 
 ## Sommaire
 
@@ -10,10 +10,11 @@
 - [D2 — Gestion des risques IA](#d2) (poids 15 %)
 - [D3 — Données & vie privée](#d3) (poids 15 %)
 - [D4 — Sécurité du cycle de vie des modèles](#d4) (poids 15 %)
-- [D5 — Sécurité des applications LLM / GenAI](#d5) (poids 15 %)
-- [D6 — Opérations & résilience](#d6) (poids 10 %)
-- [D7 — IA digne de confiance](#d7) (poids 10 %)
-- [D8 — Culture & amélioration continue](#d8) (poids 5 %)
+- [D5 — Sécurité des applications LLM / GenAI](#d5) (poids 8 %)
+- [D6 — Sécurité des agents IA autonomes](#d6) (poids 7 %)
+- [D7 — Opérations & résilience](#d7) (poids 10 %)
+- [D8 — IA digne de confiance](#d8) (poids 10 %)
+- [D9 — Culture & amélioration continue](#d9) (poids 5 %)
 
 ---
 
@@ -341,7 +342,7 @@ Preuves attendues : Règle écrite, liste des outils IA autorisés, configuratio
 
 Protection contre l'empoisonnement des données et du modèle, contrôle d'intégrité des jeux de données.
 
-*Références : ISO27001 A.8.24 · NIST_AI_RMF MEASURE 2.7 · NIST_600_1 Information Security · OWASP_LLM LLM04*
+*Références : ISO27001 A.8.24 · NIST_AI_RMF MEASURE 2.7 · NIST_600_1 Information Security · OWASP_LLM LLM05*
 
 #### DATA.3.1 — L'intégrité des données d'entraînement est-elle protégée contre l'empoisonnement ?
 
@@ -412,7 +413,7 @@ Preuves attendues : Coffre-fort de secrets, rapport de scan de secrets (gitleaks
 
 Évaluation des fournisseurs IA, des modèles pré-entraînés, des bibliothèques et des API tierces (SBOM / AI-BOM).
 
-*Références : ISO27001 A.5.19, A.5.20, A.5.21, A.5.22 · ISO42001 A.10.2, A.10.3 · NIST_AI_RMF GOVERN 6.1, GOVERN 6.2 · NIST_600_1 Value Chain and Component Integration · OWASP_LLM LLM03*
+*Références : ISO27001 A.5.19, A.5.20, A.5.21, A.5.22 · ISO42001 A.10.2, A.10.3 · NIST_AI_RMF GOVERN 6.1, GOVERN 6.2 · NIST_600_1 Value Chain and Component Integration · OWASP_LLM LLM04*
 
 #### DEV.2.1 — Les fournisseurs et services IA tiers (API de LLM, SaaS IA) sont-ils évalués avant utilisation ?
 
@@ -515,7 +516,7 @@ Mesures techniques spécifiques aux applications fondées sur des grands modèle
 
 Défenses contre les injections directes et indirectes, filtrage des entrées, protection du prompt système.
 
-*Références : OWASP_LLM LLM01, LLM07 · NIST_600_1 Information Security · NIST_AI_RMF MEASURE 2.7 · ISO27001 A.8.28*
+*Références : OWASP_LLM LLM01, LLM08 · NIST_600_1 Information Security · NIST_AI_RMF MEASURE 2.7 · ISO27001 A.8.28*
 
 #### LLM.1.1 — Des protections contre l'injection de prompt (directe et indirecte) sont-elles en place ?
 
@@ -547,7 +548,7 @@ Preuves attendues : Revue des prompts système, tests d'extraction du prompt.
 
 Prévention des fuites de données sensibles et validation des sorties avant usage par d'autres composants.
 
-*Références : OWASP_LLM LLM02, LLM05 · NIST_600_1 Data Privacy, Information Integrity · ISO27001 A.8.12*
+*Références : OWASP_LLM LLM02, LLM10 · NIST_600_1 Data Privacy, Information Integrity · ISO27001 A.8.12*
 
 #### LLM.2.1 — Les sorties des LLM sont-elles validées avant d'être affichées ou transmises à d'autres systèmes ?
 
@@ -579,7 +580,7 @@ Preuves attendues : Configuration du masquage des données personnelles, tests d
 
 Limitation des outils, des permissions et de l'autonomie des agents IA ; validation humaine des actions sensibles.
 
-*Références : OWASP_LLM LLM06 · NIST_600_1 Human-AI Configuration · ISO27001 A.8.2, A.5.15*
+*Références : OWASP_LLM LLM03 · NIST_600_1 Human-AI Configuration · ISO27001 A.8.2, A.5.15*
 
 #### LLM.3.1 — Les outils et permissions des agents IA sont-ils limités au strict nécessaire ?
 
@@ -611,7 +612,7 @@ Preuves attendues : Liste des actions sensibles, captures du flux de validation,
 
 Contrôle d'accès aux bases vectorielles, intégrité des documents indexés, cloisonnement des données.
 
-*Références : OWASP_LLM LLM08, LLM04 · NIST_600_1 Information Security · ISO27001 A.8.3*
+*Références : OWASP_LLM LLM09, LLM05 · NIST_600_1 Information Security · ISO27001 A.8.3*
 
 #### LLM.4.1 — L'accès aux documents d'une base RAG respecte-t-il les droits de l'utilisateur qui interroge ?
 
@@ -642,7 +643,110 @@ Preuves attendues : Procédure d'ingestion, liste des sources autorisées, droit
 ---
 
 <a id="d6"></a>
-## D6 — Opérations & résilience (OPS)
+## D6 — Sécurité des agents IA autonomes (AGENT)
+
+Risques propres aux systèmes agentiques (planification, mémoire, outils, autonomie, multi-agents), au-delà d'un simple appel de modèle. Aligné sur l'OWASP Top 10 for Agentic Applications 2026.
+
+### AGENT.1 — Intégrité de l'objectif et de la mémoire
+
+Protection de l'objectif de l'agent contre le détournement par des entrées externes (documents, pages, mémoire), et protection de la mémoire persistante contre l'empoisonnement.
+
+*Références : OWASP_AGENTIC ASI01, ASI06 · OWASP_LLM LLM01 · NIST_600_1 Information Integrity · ISO42001 A.6.2.4*
+
+#### AGENT.1.1 — L'objectif de l'agent est-il protégé contre le détournement par des contenus externes (documents, pages web, résultats d'outils) ?
+
+Criticité : **Critique** · Effort de mise en œuvre : Élevé  
+Preuves attendues : Architecture de séparation instructions / données, résultats de tests d'injection indirecte, journal des tentatives détectées.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | Aucune protection : un contenu externe peut rediriger l'objectif de l'agent (injection indirecte). | Séparer explicitement les instructions de l'agent des contenus externes (marquage, mise en forme dédiée). |
+| 2 — Reproductible | Le risque est connu ; seules des instructions défensives dans le prompt limitent le détournement. | Traiter tout contenu récupéré (RAG, web, e-mail, outil) comme une donnée non fiable, jamais comme une instruction. |
+| 3 — Défini | Les contenus externes sont traités comme des données non fiables (marquage, séparation instructions / données), et les actions restent soumises aux contrôles applicatifs. | Tester régulièrement l'injection indirecte et journaliser les tentatives de détournement. |
+| 4 — Maîtrisé | Des tests d'injection indirecte sont menés régulièrement ; les tentatives de détournement sont détectées et journalisées. | Mettre à jour les défenses selon les résultats du red teaming et la veille sur l'OWASP Agentic (ASI01). |
+| 5 — Optimisé | Les défenses sont adaptées en continu à partir du red teaming et de la veille sur les techniques de détournement d'objectif. | — |
+
+#### AGENT.1.2 — La mémoire persistante de l'agent (préférences, historique, notes) est-elle protégée contre l'empoisonnement ?
+
+Criticité : **Critique** · Effort de mise en œuvre : Moyen  
+Preuves attendues : Contrôles d'écriture en mémoire, validation du contenu mémorisé, tests d'empoisonnement de mémoire.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | L'agent mémorise sans contrôle tout contenu demandé, y compris des instructions malveillantes persistantes. | Valider et neutraliser le contenu avant toute écriture en mémoire persistante. |
+| 2 — Reproductible | Le risque est connu mais aucun contrôle n'encadre ce qui est écrit en mémoire. | Cloisonner la mémoire par utilisateur et empêcher qu'une note déclenche une action. |
+| 3 — Défini | Le contenu mémorisé est validé et ne peut pas contenir d'instruction exécutable ; la mémoire est cloisonnée par utilisateur. | Tester l'empoisonnement de mémoire et journaliser les écritures suspectes. |
+| 4 — Maîtrisé | Des tests d'empoisonnement de mémoire sont menés régulièrement ; les écritures suspectes sont détectées et journalisées. | Surveiller l'intégrité de la mémoire et faire expirer les entrées à risque (ASI06). |
+| 5 — Optimisé | L'intégrité de la mémoire est surveillée en continu, avec révision et expiration des entrées à risque. | — |
+
+### AGENT.2 — Autonomie, identité et supervision des actions
+
+Bornage et supervision des chaînes d'actions autonomes, moindre privilège de l'identité de l'agent, et résistance à l'exploitation de la confiance humaine.
+
+*Références : OWASP_AGENTIC ASI02, ASI03, ASI09 · OWASP_LLM LLM03 · NIST_AI_RMF GOVERN 3.2, MANAGE 2.4 · ISO27001 A.5.15, A.8.2*
+
+#### AGENT.2.1 — Les chaînes d'actions autonomes de l'agent sont-elles bornées et soumises à une validation humaine pour les actions sensibles ?
+
+Criticité : **Critique** · Effort de mise en œuvre : Moyen  
+Preuves attendues : Liste des actions sensibles, points de validation humaine, limites du nombre d'étapes, journal des actions de l'agent.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | L'agent enchaîne des actions sensibles (paiement, virement, suppression, envoi externe) sans limite ni validation. | Recenser les actions sensibles et imposer une validation humaine dans le code applicatif. |
+| 2 — Reproductible | Quelques limites existent, mais la validation humaine dépend du modèle et peut être contournée. | Borner le nombre d'étapes et le périmètre d'une chaîne d'actions autonome. |
+| 3 — Défini | Les actions sensibles exigent une validation humaine appliquée dans le code, et le nombre d'étapes autonomes est borné. | Tracer chaque action de l'agent et rejouer les chaînes lors des tests. |
+| 4 — Maîtrisé | Les chaînes d'actions sont tracées de bout en bout et testées ; les écarts sont détectés et bloqués. | Réviser la politique d'autonomie à partir des incidents et du red teaming (ASI02). |
+| 5 — Optimisé | La politique d'autonomie est révisée en continu selon les incidents et le red teaming agentique. | — |
+
+#### AGENT.2.2 — L'identité et les privilèges de l'agent suivent-ils le principe du moindre privilège, sans réutilisation ni escalade de droits ?
+
+Criticité : Importante · Effort de mise en œuvre : Moyen  
+Preuves attendues : Comptes et jetons dédiés à l'agent, matrice des droits, revue des accès, journal des accès de l'agent.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | L'agent agit avec un compte technique aux droits étendus, partagé entre plusieurs usages. | Attribuer à l'agent une identité dédiée au moindre privilège, distincte par usage. |
+| 2 — Reproductible | Le risque est connu ; les droits sont larges et rarement revus. | Interdire la réutilisation et l'exposition de secrets hérités. |
+| 3 — Défini | L'agent dispose d'une identité dédiée au moindre privilège, distincte par usage, sans réutilisation de secrets. | Revoir régulièrement les droits et journaliser les accès de l'agent. |
+| 4 — Maîtrisé | Les droits sont revus régulièrement et les accès de l'agent sont journalisés et contrôlés. | Évoluer vers une attribution de privilèges contextuelle et temporaire (ASI03). |
+| 5 — Optimisé | Les privilèges sont attribués dynamiquement et au plus juste selon le contexte de la tâche. | — |
+
+### AGENT.3 — Écosystème multi-agents et confinement
+
+Sécurité des communications et de la délégation entre agents, confinement de l'exécution de code, maîtrise des défaillances en cascade et détection des agents déviants.
+
+*Références : OWASP_AGENTIC ASI04, ASI05, ASI07, ASI08, ASI10 · ISO27001 A.8.25, A.8.31 · NIST_AI_RMF MANAGE 4.1*
+
+#### AGENT.3.1 — Les communications et la délégation de tâches entre agents sont-elles authentifiées et vérifiées ?
+
+Criticité : Importante · Effort de mise en œuvre : Moyen  
+Preuves attendues : Schéma des échanges entre agents, mécanisme d'authentification, vérification de la provenance des instructions.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | Les agents échangent des messages et se délèguent des tâches sans authentification ni vérification. | Authentifier chaque agent et vérifier la provenance des instructions reçues. |
+| 2 — Reproductible | Le risque est connu mais les échanges ne sont pas protégés. | Chiffrer et tracer les communications entre agents. |
+| 3 — Défini | Les échanges entre agents sont authentifiés et la provenance des instructions est vérifiée avant exécution. | Tester l'usurpation et l'injection dans les échanges inter-agents. |
+| 4 — Maîtrisé | Les échanges sont tracés et testés contre l'usurpation et l'injection inter-agents. | Gérer dynamiquement la confiance et révoquer un agent compromis (ASI07). |
+| 5 — Optimisé | La confiance entre agents est gérée dynamiquement et révoquée en cas d'anomalie. | — |
+
+#### AGENT.3.2 — L'exécution de code par les agents est-elle confinée, avec détection des comportements déviants et un mécanisme d'arrêt d'urgence ?
+
+Criticité : **Critique** · Effort de mise en œuvre : Élevé  
+Preuves attendues : Environnement d'exécution confiné (bac à sable), supervision comportementale, procédure et test du mécanisme d'arrêt (kill switch).
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | Les agents exécutent du code ou des commandes sans confinement ni supervision ; aucune possibilité d'arrêt. | Confiner l'exécution de code des agents (bac à sable, droits limités, réseau restreint). |
+| 2 — Reproductible | Le risque est connu ; un confinement partiel existe sans supervision des comportements. | Superviser le comportement des agents et contenir les défaillances en cascade. |
+| 3 — Défini | L'exécution est confinée (bac à sable, droits limités) et un mécanisme d'arrêt d'urgence existe. | Mettre en place et tester régulièrement un mécanisme d'arrêt d'urgence (kill switch). |
+| 4 — Maîtrisé | Les comportements sont supervisés, les défaillances en cascade sont contenues et l'arrêt d'urgence est testé. | Automatiser la détection et l'isolement des agents déviants (ASI05, ASI08, ASI10). |
+| 5 — Optimisé | La détection des agents déviants s'améliore en continu, avec confinement et arrêt automatiques. | — |
+
+---
+
+<a id="d7"></a>
+## D7 — Opérations & résilience (OPS)
 
 Exploitation sécurisée des systèmes IA : accès, surveillance, disponibilité, incidents.
 
@@ -714,7 +818,7 @@ Preuves attendues : Tableaux de bord de surveillance des modèles, seuils d'aler
 
 Quotas, limitation de débit, maîtrise des coûts et plans de continuité des services IA.
 
-*Références : OWASP_LLM LLM10 · ISO27001 A.8.6, A.5.30 · NIST_600_1 Environmental Impacts*
+*Références : OWASP_LLM LLM06 · ISO27001 A.8.6, A.5.30 · NIST_600_1 Environmental Impacts*
 
 #### OPS.3.1 — Des limites (quotas, limitation de débit, taille des requêtes) protègent-elles contre la consommation excessive de ressources ?
 
@@ -776,8 +880,8 @@ Preuves attendues : Canal de signalement (bouton, formulaire), statistiques des 
 
 ---
 
-<a id="d7"></a>
-## D7 — IA digne de confiance (TRUST)
+<a id="d8"></a>
+## D8 — IA digne de confiance (TRUST)
 
 Transparence, équité, supervision humaine et fiabilité des systèmes IA.
 
@@ -881,7 +985,7 @@ Preuves attendues : Procédure d'arrêt d'urgence (kill switch), responsables d�
 
 Maîtrise des hallucinations (confabulation), validation des réponses, sources vérifiables.
 
-*Références : OWASP_LLM LLM09 · NIST_600_1 Confabulation, Information Integrity · NIST_AI_RMF MEASURE 2.5*
+*Références : OWASP_LLM LLM07 · NIST_600_1 Confabulation, Information Integrity · NIST_AI_RMF MEASURE 2.5*
 
 #### TRUST.4.1 — Des mesures limitent-elles les hallucinations et la désinformation produites par les systèmes IA ?
 
@@ -911,8 +1015,8 @@ Preuves attendues : Critères d'exactitude, jeux d'évaluation de référence, r
 
 ---
 
-<a id="d8"></a>
-## D8 — Culture & amélioration continue (PEOPLE)
+<a id="d9"></a>
+## D9 — Culture & amélioration continue (PEOPLE)
 
 Compétences, usage responsable de l'IA par les collaborateurs, audit et amélioration.
 

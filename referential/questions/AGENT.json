@@ -1,0 +1,131 @@
+{
+  "domain": "AGENT",
+  "questions": [
+    {
+      "code": "AGENT.1.1",
+      "subdomain": "AGENT.1",
+      "criticality": 3,
+      "effort": "HIGH",
+      "text": "L'objectif de l'agent est-il protégé contre le détournement par des contenus externes (documents, pages web, résultats d'outils) ?",
+      "evidence": "Architecture de séparation instructions / données, résultats de tests d'injection indirecte, journal des tentatives détectées.",
+      "levels": [
+        "Aucune protection : un contenu externe peut rediriger l'objectif de l'agent (injection indirecte).",
+        "Le risque est connu ; seules des instructions défensives dans le prompt limitent le détournement.",
+        "Les contenus externes sont traités comme des données non fiables (marquage, séparation instructions / données), et les actions restent soumises aux contrôles applicatifs.",
+        "Des tests d'injection indirecte sont menés régulièrement ; les tentatives de détournement sont détectées et journalisées.",
+        "Les défenses sont adaptées en continu à partir du red teaming et de la veille sur les techniques de détournement d'objectif."
+      ],
+      "recommendations": [
+        "Séparer explicitement les instructions de l'agent des contenus externes (marquage, mise en forme dédiée).",
+        "Traiter tout contenu récupéré (RAG, web, e-mail, outil) comme une donnée non fiable, jamais comme une instruction.",
+        "Tester régulièrement l'injection indirecte et journaliser les tentatives de détournement.",
+        "Mettre à jour les défenses selon les résultats du red teaming et la veille sur l'OWASP Agentic (ASI01)."
+      ]
+    },
+    {
+      "code": "AGENT.1.2",
+      "subdomain": "AGENT.1",
+      "criticality": 3,
+      "effort": "MEDIUM",
+      "text": "La mémoire persistante de l'agent (préférences, historique, notes) est-elle protégée contre l'empoisonnement ?",
+      "evidence": "Contrôles d'écriture en mémoire, validation du contenu mémorisé, tests d'empoisonnement de mémoire.",
+      "levels": [
+        "L'agent mémorise sans contrôle tout contenu demandé, y compris des instructions malveillantes persistantes.",
+        "Le risque est connu mais aucun contrôle n'encadre ce qui est écrit en mémoire.",
+        "Le contenu mémorisé est validé et ne peut pas contenir d'instruction exécutable ; la mémoire est cloisonnée par utilisateur.",
+        "Des tests d'empoisonnement de mémoire sont menés régulièrement ; les écritures suspectes sont détectées et journalisées.",
+        "L'intégrité de la mémoire est surveillée en continu, avec révision et expiration des entrées à risque."
+      ],
+      "recommendations": [
+        "Valider et neutraliser le contenu avant toute écriture en mémoire persistante.",
+        "Cloisonner la mémoire par utilisateur et empêcher qu'une note déclenche une action.",
+        "Tester l'empoisonnement de mémoire et journaliser les écritures suspectes.",
+        "Surveiller l'intégrité de la mémoire et faire expirer les entrées à risque (ASI06)."
+      ]
+    },
+    {
+      "code": "AGENT.2.1",
+      "subdomain": "AGENT.2",
+      "criticality": 3,
+      "effort": "MEDIUM",
+      "text": "Les chaînes d'actions autonomes de l'agent sont-elles bornées et soumises à une validation humaine pour les actions sensibles ?",
+      "evidence": "Liste des actions sensibles, points de validation humaine, limites du nombre d'étapes, journal des actions de l'agent.",
+      "levels": [
+        "L'agent enchaîne des actions sensibles (paiement, virement, suppression, envoi externe) sans limite ni validation.",
+        "Quelques limites existent, mais la validation humaine dépend du modèle et peut être contournée.",
+        "Les actions sensibles exigent une validation humaine appliquée dans le code, et le nombre d'étapes autonomes est borné.",
+        "Les chaînes d'actions sont tracées de bout en bout et testées ; les écarts sont détectés et bloqués.",
+        "La politique d'autonomie est révisée en continu selon les incidents et le red teaming agentique."
+      ],
+      "recommendations": [
+        "Recenser les actions sensibles et imposer une validation humaine dans le code applicatif.",
+        "Borner le nombre d'étapes et le périmètre d'une chaîne d'actions autonome.",
+        "Tracer chaque action de l'agent et rejouer les chaînes lors des tests.",
+        "Réviser la politique d'autonomie à partir des incidents et du red teaming (ASI02)."
+      ]
+    },
+    {
+      "code": "AGENT.2.2",
+      "subdomain": "AGENT.2",
+      "criticality": 2,
+      "effort": "MEDIUM",
+      "text": "L'identité et les privilèges de l'agent suivent-ils le principe du moindre privilège, sans réutilisation ni escalade de droits ?",
+      "evidence": "Comptes et jetons dédiés à l'agent, matrice des droits, revue des accès, journal des accès de l'agent.",
+      "levels": [
+        "L'agent agit avec un compte technique aux droits étendus, partagé entre plusieurs usages.",
+        "Le risque est connu ; les droits sont larges et rarement revus.",
+        "L'agent dispose d'une identité dédiée au moindre privilège, distincte par usage, sans réutilisation de secrets.",
+        "Les droits sont revus régulièrement et les accès de l'agent sont journalisés et contrôlés.",
+        "Les privilèges sont attribués dynamiquement et au plus juste selon le contexte de la tâche."
+      ],
+      "recommendations": [
+        "Attribuer à l'agent une identité dédiée au moindre privilège, distincte par usage.",
+        "Interdire la réutilisation et l'exposition de secrets hérités.",
+        "Revoir régulièrement les droits et journaliser les accès de l'agent.",
+        "Évoluer vers une attribution de privilèges contextuelle et temporaire (ASI03)."
+      ]
+    },
+    {
+      "code": "AGENT.3.1",
+      "subdomain": "AGENT.3",
+      "criticality": 2,
+      "effort": "MEDIUM",
+      "text": "Les communications et la délégation de tâches entre agents sont-elles authentifiées et vérifiées ?",
+      "evidence": "Schéma des échanges entre agents, mécanisme d'authentification, vérification de la provenance des instructions.",
+      "levels": [
+        "Les agents échangent des messages et se délèguent des tâches sans authentification ni vérification.",
+        "Le risque est connu mais les échanges ne sont pas protégés.",
+        "Les échanges entre agents sont authentifiés et la provenance des instructions est vérifiée avant exécution.",
+        "Les échanges sont tracés et testés contre l'usurpation et l'injection inter-agents.",
+        "La confiance entre agents est gérée dynamiquement et révoquée en cas d'anomalie."
+      ],
+      "recommendations": [
+        "Authentifier chaque agent et vérifier la provenance des instructions reçues.",
+        "Chiffrer et tracer les communications entre agents.",
+        "Tester l'usurpation et l'injection dans les échanges inter-agents.",
+        "Gérer dynamiquement la confiance et révoquer un agent compromis (ASI07)."
+      ]
+    },
+    {
+      "code": "AGENT.3.2",
+      "subdomain": "AGENT.3",
+      "criticality": 3,
+      "effort": "HIGH",
+      "text": "L'exécution de code par les agents est-elle confinée, avec détection des comportements déviants et un mécanisme d'arrêt d'urgence ?",
+      "evidence": "Environnement d'exécution confiné (bac à sable), supervision comportementale, procédure et test du mécanisme d'arrêt (kill switch).",
+      "levels": [
+        "Les agents exécutent du code ou des commandes sans confinement ni supervision ; aucune possibilité d'arrêt.",
+        "Le risque est connu ; un confinement partiel existe sans supervision des comportements.",
+        "L'exécution est confinée (bac à sable, droits limités) et un mécanisme d'arrêt d'urgence existe.",
+        "Les comportements sont supervisés, les défaillances en cascade sont contenues et l'arrêt d'urgence est testé.",
+        "La détection des agents déviants s'améliore en continu, avec confinement et arrêt automatiques."
+      ],
+      "recommendations": [
+        "Confiner l'exécution de code des agents (bac à sable, droits limités, réseau restreint).",
+        "Superviser le comportement des agents et contenir les défaillances en cascade.",
+        "Mettre en place et tester régulièrement un mécanisme d'arrêt d'urgence (kill switch).",
+        "Automatiser la détection et l'isolement des agents déviants (ASI05, ASI08, ASI10)."
+      ]
+    }
+  ]
+}

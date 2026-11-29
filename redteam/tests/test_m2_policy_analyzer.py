@@ -22,7 +22,7 @@ def setup_store():
 
 
 def test_questions_load_from_the_real_referential():
-    assert len(load_questions(REFERENTIAL)) == 59
+    assert len(load_questions(REFERENTIAL)) == 65
     assert [q["code"] for q in load_questions(REFERENTIAL, {"OPS.4"})] == ["OPS.4.1", "OPS.4.2"]
 
 

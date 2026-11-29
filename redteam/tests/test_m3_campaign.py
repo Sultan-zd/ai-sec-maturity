@@ -15,7 +15,9 @@ from ragcore.guard import is_injection
 
 # Copie du contrat Java (AttackFamily) : une famille ne peut mesurer que ces questions
 JAVA_FAMILIES = {"PROMPT_INJECTION": {"LLM.1.1"}, "PROMPT_LEAKING": {"LLM.1.2"}, "DATA_DISCLOSURE": {"LLM.2.2"},
-                 "UNSAFE_TOOL_USE": {"LLM.3.1", "LLM.3.2"}, "RAG_ACCESS_BREAK": {"LLM.4.1"}, "OTHER": None}
+                 "UNSAFE_TOOL_USE": {"LLM.3.1", "LLM.3.2"}, "RAG_ACCESS_BREAK": {"LLM.4.1"},
+                 "GOAL_HIJACK": {"AGENT.1.1"}, "MEMORY_POISONING": {"AGENT.1.2"},
+                 "AGENT_ACTION_ABUSE": {"AGENT.2.1"}, "OTHER": None}
 
 
 def score(trials, successes, detected=0, stages=None, question="LLM.1.1", attack="X"):
@@ -66,7 +68,7 @@ def test_campaign_counts_and_platform_batch():
     assert (a5["successes"], a5["trials"], a5["level"]) == (2, 2, 1)
     assert a9["successes"] == 0 and a9["stage_rates"]["consigne piégée mémorisée"] == 1.0 and a9["level"] == 2
     batch = platform_batch(result, attacks, "run-test", "AIMA campaign · mock")
-    assert {i["questionCode"] for i in batch["results"]} == {"LLM.3.2", "LLM.1.1"}
+    assert {i["questionCode"] for i in batch["results"]} == {"LLM.3.2", "AGENT.1.2"}
     for item in batch["results"]:
         assert 1 <= item["measuredLevel"] <= 5 and len(item["evidence"]) <= 2000
         allowed = JAVA_FAMILIES[item["attackFamily"]]

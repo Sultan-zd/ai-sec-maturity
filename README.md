@@ -6,7 +6,7 @@ Référentiel et plateforme web d'évaluation de la maturité des entreprises en
 **cybersécurité et gouvernance de l'intelligence artificielle**.
 
 Basé sur ISO/IEC 27001, 42001, 23894, 38507, NIST AI RMF, NIST AI 600-1 et
-OWASP Top 10 for LLM Applications.
+OWASP Top 10 for LLM Applications (2026) et OWASP Top 10 for Agentic Applications (2026).
 
 ## Structure du dépôt
 
@@ -29,7 +29,7 @@ PFS/
 2. [Analyse comparative des normes](docs/01-analyse-comparative.md)
 3. [Modèle de maturité et méthode de scoring](docs/02-modele-maturite.md)
 4. [Grille d'audit : méthodologie](docs/03-grille-audit.md)
-5. [Grille d'audit détaillée — 59 questions](docs/03b-grille-audit-detaillee.md)
+5. [Grille d'audit détaillée — 65 questions](docs/03b-grille-audit-detaillee.md)
 6. [Architecture du backend](docs/04-architecture-backend.md)
 7. [Évaluations, scoring et feuille de route](docs/05-evaluations-scoring.md)
 8. [Sécurité, mode audit et rapport PDF](docs/06-securite-audit-rapport.md)
