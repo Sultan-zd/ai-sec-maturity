@@ -9,6 +9,10 @@
 > - Rapport PDF produit : [`etude-de-cas/rapport-banque-atlas.pdf`](etude-de-cas/rapport-banque-atlas.pdf)
 > - Données brutes : [`etude-de-cas/resultats.json`](etude-de-cas/resultats.json)
 
+> (*) Chiffres recalculés après l'ajout de la règle « critique + effort faible ⇒ quick win » (v2 de la plateforme) :
+> PEOPLE.2.1 passe du long terme aux quick wins. L'évaluation reste sur le référentiel **v1.0.0** (versions immuables) ;
+> les scores (2,38 / 5) ne changent pas.
+
 ## 1. Contexte
 
 **Banque Atlas Digitale** est une banque de détail marocaine de taille intermédiaire (ETI) : 1 800
@@ -49,7 +53,7 @@ l'évaluation de la solvabilité figure parmi les systèmes **à haut risque** (
 | Score global | **2,38 / 5** (34,5 %) | Niveau 2 « Reproductible » : des pratiques existent, mais elles sont informelles et inégales |
 | Complétion | 100 % (59/59) | Aucune question « Non applicable » : les 3 systèmes couvrent tout le référentiel |
 | Indice de confiance | 25,4 % | Seule une réponse sur quatre est appuyée par une preuve. Le résultat repose surtout sur du déclaratif, d'où l'intérêt du mode audit |
-| Actions recommandées | 42 | 5 quick wins, 15 à court terme, 15 à moyen terme, 7 à long terme |
+| Actions recommandées | 42 | 6 quick wins, 15 à court terme, 15 à moyen terme, 6 à long terme (*) |
 
 ### 3.2 Résultats par domaine
 
@@ -128,10 +132,10 @@ Trois enseignements :
 
 | Horizon | Actions | Contenu principal |
 |---|---|---|
-| **Quick wins (0-3 mois)** | 5 | Inventorier les actions sensibles de l'assistant et imposer une **validation humaine** (LLM.3.2) ; critères de classification des systèmes IA (GOV.3.2) ; sortir les contrôles d'autorisation du prompt système (LLM.1.2) ; **faire approuver la politique IA** (GOV.1.2) ; matrice RACI (GOV.2.1) |
+| **Quick wins (0-3 mois)** | 6 | Inventorier les actions sensibles de l'assistant et imposer une **validation humaine** (LLM.3.2) ; critères de classification des systèmes IA (GOV.3.2) ; sortir les contrôles d'autorisation du prompt système (LLM.1.2) ; **faire approuver la politique IA** (GOV.1.2) ; matrice RACI (GOV.2.1) ; **charte d'usage de l'IA générative** (PEOPLE.2.1, depuis la règle « critique + effort faible ») |
 | **Court terme (3-6 mois)** | 15 | Bloc **sécurité de l'assistant** : guardrails anti-injection (LLM.1.1), masquage des données personnelles (LLM.2.2), moindre privilège des outils (LLM.3.1), filtrage du RAG selon les droits de l'utilisateur (LLM.4.1) ; **premier red teaming** (DEV.3.2) ; DLP sur les services d'IA générative (DATA.2.2) ; **métriques d'équité du score crédit** (TRUST.2.1) ; méthode de risques basée sur ISO/IEC 23894 (RISK.1.1) |
 | **Moyen terme (6-12 mois)** | 15 | Surveillance de la dérive des modèles (OPS.2.2), plan de continuité avec fournisseur LLM de secours (OPS.3.2), comité IA (GOV.2.2), reporting à la direction, explicabilité (TRUST.1.2), détection du shadow AI (PEOPLE.2.2) |
-| **Long terme (12-18 mois)** | 7 | Registre de modèles (DEV.4.2), clauses contractuelles IA, programme de sensibilisation et de formation, audit interne annuel |
+| **Long terme (12-18 mois)** | 6 | Registre de modèles (DEV.4.2), clauses contractuelles IA, programme de sensibilisation et de formation, audit interne annuel |
 
 **Estimation de l'effet.** La règle du maillon faible se relâche progressivement. Faire passer LLM.3.2 et
 TRUST.2.1 au niveau 2 relève leur plafond de 2 à 3. À partir du niveau 3, que visent les actions suivantes de
