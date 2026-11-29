@@ -36,6 +36,21 @@ jobs:
           git diff --exit-code -- docs/03b-grille-audit-detaillee.md \
             || (echo "::error::docs/03b n'est pas à jour : lancer node scripts/referential-tool.mjs" && exit 1)
 
+  redteam:
+    name: Labo red-team (chatbot vulnérable, mode mock)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: redteam
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # Chaque attaque doit réussir sans défense et échouer avec la défense qui la corrige
+      - run: python -m pytest -q
+
   backend:
     name: Backend (tests Java + PostgreSQL)
     runs-on: ubuntu-latest

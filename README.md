@@ -18,6 +18,7 @@ PFS/
 ├── scripts/              Outil de validation du référentiel et scénario d'étude de cas
 ├── backend/              API Java 21 / Spring Boot 4 (port 8090)
 ├── frontend/             Interface React 19 / TypeScript (port 5173)
+├── redteam/              Labo red-team : chatbot vulnérable Atlas Assist (Python/FastAPI, port 8800)
 ├── .github/              Intégration continue (GitHub Actions) et Dependabot
 └── docker-compose.yml    Lancement complet : PostgreSQL + backend + frontend (Nginx)
 ```
