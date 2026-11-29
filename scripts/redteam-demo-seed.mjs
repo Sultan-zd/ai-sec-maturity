@@ -62,8 +62,10 @@ for (const [code, answer] of Object.entries({ ...scenario.answers, ...agentDecla
   }
 }
 
-// 3. On NE valide PAS : l'évaluation reste ouverte aux mesures du labo.
-console.log('\nÉvaluation de démo prête (déclarée, non validée).')
+// 3. Soumission (DRAFT → SUBMITTED) : l'évaluation accepte alors les mesures du labo (red-team)
+//    ET les revues d'audit (canal « documenté »). On NE valide PAS (sinon plus aucune écriture).
+const submitted = await call(respondent, 'POST', `/assessments/${assessment.id}/submit`)
+console.log(`\nÉvaluation de démo soumise (score déclaré ${submitted.globalScore}, niveau ${submitted.globalLevel}).`)
 console.log(`  organisation : ${org.name}`)
 console.log(`  évaluation   : ${assessment.title}`)
 console.log(`  ASSESSMENT ID: ${assessment.id}`)

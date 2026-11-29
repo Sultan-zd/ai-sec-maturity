@@ -101,6 +101,18 @@ Pour chaque question AIMA : passages pertinents dans les documents du client (PD
 sont mises en quarantaine et signalées. Sorties : `analyse.json` (format plateforme) et `analyse.md`.
 C'est le sommet « documenté » du triangle **déclaré · documenté · mesuré**.
 
+### Envoyer les niveaux documentés à la plateforme (canal d'audit)
+
+L'auditeur pousse le résultat de l'analyse dans la plateforme, sans modification du backend : chaque niveau
+documenté devient une décision d'auditeur (canal audité), avec la citation en justification.
+
+```bash
+python -m policy_analyzer --docs <dossier> --judge ollama --embedder ollama --url http://192.168.183.1:11434
+python -m policy_analyzer.push --platform http://localhost:8088 \
+    --assessment <ID> --email auditeur@cabinet-audit.example analyse.json
+```
+L'évaluation doit être **soumise** (non validée). Priorité de score : mesuré > documenté (audité) > déclaré.
+
 ## Structure
 
 ```

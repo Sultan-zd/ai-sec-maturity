@@ -22,6 +22,19 @@ node scripts/redteam-demo-seed.mjs
 Le script crée l'organisation, les comptes (dont l'auditeur du labo) et une évaluation où la Banque Atlas
 **déclare** ses niveaux (LLM.1.1 = 3, LLM.3.2 = 1, …), sans la valider. Il affiche l'**ASSESSMENT ID** à reprendre.
 
+## 2bis. Niveau « documenté » : l'auditeur analyse les politiques et les envoie
+
+L'auditeur analyse les documents fournis par l'entreprise, puis pousse les niveaux documentés (canal d'audit) :
+```bash
+cd redteam
+python -m policy_analyzer --docs policy_analyzer/samples/banque-atlas \
+    --judge ollama --embedder ollama --url http://192.168.183.1:11434
+python -m policy_analyzer.push --platform http://localhost:8088 \
+    --assessment <ASSESSMENT_ID> --email auditeur@cabinet-audit.example analyse.json
+```
+(mot de passe `EtudeDeCas2026`). Affiche le tableau **déclaré / documenté / écart**. La plateforme utilise le niveau
+documenté à la place du déclaré là où un document le prouve (priorité : mesuré > documenté > déclaré).
+
 ## 3. Lancer la campagne d'attaques (labo)
 
 ```bash
