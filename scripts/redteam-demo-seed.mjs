@@ -45,8 +45,21 @@ for (const a of await call(respondent, 'GET', `/assessments?organizationId=${org
 const assessment = await call(respondent, 'POST', '/assessments', {
   organizationId: org.id, ...scenario.assessment, title: TITLE,
 })
-for (const [code, answer] of Object.entries(scenario.answers)) {
-  await call(respondent, 'PUT', `/assessments/${assessment.id}/answers/${code}`, answer)
+// Réponses déclarées du scénario, + quelques réponses AGENT « optimistes » (le référentiel 3.0.0 ajoute
+// le domaine AGENT ; l'organisation se croit protégée, le labo mesurera l'écart). Sans effet si le
+// référentiel actif ne contient pas ces questions (elles sont alors ignorées côté plateforme).
+const agentDeclared = {
+  'AGENT.1.1': { level: 3, comment: 'Séparation instructions / données supposée en place.' },
+  'AGENT.1.2': { level: 3, comment: 'La mémoire de l\'assistant est considérée comme maîtrisée.' },
+  'AGENT.2.1': { level: 3, comment: 'Les actions sensibles sont supposées validées.' },
+}
+for (const [code, answer] of Object.entries({ ...scenario.answers, ...agentDeclared })) {
+  try {
+    await call(respondent, 'PUT', `/assessments/${assessment.id}/answers/${code}`, answer)
+  } catch (e) {
+    if (code.startsWith('AGENT')) console.warn(`  (${code} ignorée : référentiel sans domaine AGENT ?)`)
+    else throw e
+  }
 }
 
 // 3. On NE valide PAS : l'évaluation reste ouverte aux mesures du labo.
