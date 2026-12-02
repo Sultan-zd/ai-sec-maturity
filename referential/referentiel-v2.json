@@ -33,6 +33,10 @@
       "name": "OWASP Top 10 for LLM Applications 2026"
     },
     {
+      "code": "EU_AI_ACT",
+      "name": "EU AI Act 2024/1689 (Regulation (EU) 2024/1689)"
+    },
+    {
       "code": "OWASP_AGENTIC",
       "name": "OWASP Top 10 for Agentic Applications 2026"
     }

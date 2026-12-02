@@ -38,7 +38,7 @@
       ]
     },
     {
-      "code": "AGENT.2.1", "subdomain": "AGENT.2", "criticality": 3, "effort": "MEDIUM",
+      "code": "AGENT.2.1", "subdomain": "AGENT.2", "criticality": 2, "effort": "MEDIUM",
       "text": "Chaque agent dispose-t-il de sa propre identité, avec des droits délégués limités dans le temps et dans leur portée ?",
       "evidence": "Inventaire des identités d'agents, configuration des comptes de service et des jetons, revue des droits délégués.",
       "levels": [
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "code": "AGENT.4.2", "subdomain": "AGENT.4", "criticality": 3, "effort": "MEDIUM",
+      "code": "AGENT.4.2", "subdomain": "AGENT.4", "criticality": 2, "effort": "MEDIUM",
       "text": "Le comportement des agents est-il surveillé, avec la possibilité de les arrêter immédiatement (arrêt d'urgence) ?",
       "evidence": "Tableaux de bord de surveillance des agents, règles d'alerte, procédure et test de l'arrêt d'urgence.",
       "levels": [

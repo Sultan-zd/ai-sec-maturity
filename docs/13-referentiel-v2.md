@@ -1,6 +1,7 @@
 # 13 — Référentiel v2.0.0 : proposition à valider en équipe
 
-> **Statut : proposition (Sultan, plateforme).** Ces choix sont implémentés et testés, mais le contenu du référentiel
+> **Statut : proposition (Sultan, plateforme), fusionnée avec le travail de Mohamed** (rééquilibrage des criticités, source EU AI Act).
+>  Ces choix sont implémentés et testés, mais le contenu du référentiel
 > est un contrat partagé ([12](12-contrats-modules.md)). Les poids et les profils sectoriels doivent être **validés par
 > Mohamed** (enquête d'experts ou méthode AHP, puis analyse de sensibilité), et les correspondances d'attaques par le
 > labo red-team. Les valeurs ci-dessous sont faciles à modifier : il suffit d'éditer le JSON, la CI vérifie le reste.
@@ -12,6 +13,8 @@
 | Domaines / sous-domaines / questions | 8 / 29 / 59 | **9 / 33 / 67** |
 | Référence OWASP LLM | Top 10 LLM **2025** | Top 10 LLM **2026** (renumérotation) |
 | Référence agents | — | **OWASP Top 10 for Agentic Applications 2026** (ASI01-ASI10) |
+| Questions critiques | 24 / 59 (41 %) | **10 / 67 (14,9 %)** : rééquilibrage de Mohamed (9 / 59) + 1 critique dans AGENT |
+| Sources | 7 | **9** : + EU AI Act 2024/1689 (Mohamed), + OWASP Agentic 2026 |
 | Poids | Un seul jeu de poids | Poids par défaut + **4 profils sectoriels** |
 | Fichier | `referentiel-v1.json` | `referentiel-v2.json` |
 | Codes de questions | — | **Aucun code existant modifié ni réutilisé** (le labo red-team en dépend) |
@@ -48,16 +51,15 @@ correspondance 2025 → 2026 vient de deux sources secondaires concordantes.
 | Sous-domaine | Questions | OWASP Agentic 2026 |
 |---|---|---|
 | AGENT.1 Objectifs, instructions et mémoire | **AGENT.1.1** détournement d'objectif par des contenus externes (critique) · AGENT.1.2 mémoire persistante | ASI01 Agent Goal Hijack · ASI06 Memory & Context Poisoning |
-| AGENT.2 Identité, privilèges et exécution | **AGENT.2.1** identité propre et droits délégués limités (critique) · AGENT.2.2 exécution de code isolée | ASI03 Identity & Privilege Abuse · ASI05 Unexpected Code Execution |
+| AGENT.2 Identité, privilèges et exécution | AGENT.2.1 identité propre et droits délégués limités · AGENT.2.2 exécution de code isolée | ASI03 Identity & Privilege Abuse · ASI05 Unexpected Code Execution |
 | AGENT.3 Écosystème d'outils et multi-agents | AGENT.3.1 outils et serveurs MCP approuvés · AGENT.3.2 échanges entre agents et défaillances en cascade | ASI04 Agentic Supply Chain · ASI07 Insecure Inter-Agent Communication · ASI08 Cascading Failures |
-| AGENT.4 Supervision humaine et contrôle | AGENT.4.1 validation humaine non manipulable · **AGENT.4.2** surveillance et arrêt d'urgence (critique) | ASI09 Human-Agent Trust Exploitation · ASI10 Rogue Agents |
+| AGENT.4 Supervision humaine et contrôle | AGENT.4.1 validation humaine non manipulable · AGENT.4.2 surveillance et arrêt d'urgence | ASI09 Human-Agent Trust Exploitation · ASI10 Rogue Agents |
 | (LLM.3, conservé) | LLM.3.1 permissions des outils | ASI02 Tool Misuse |
 
 Les 10 risques ASI01 à ASI10 sont donc tous couverts.
 
-**Criticité.** 3 questions critiques sur 8 (37,5 %). Le nombre de questions critiques du référentiel reste le chantier de
-Mohamed (24/59 en v1, 27/67 en v2, objectif ≈ 15 %). La v2 ne l'aggrave pas en proportion (40 % contre 41 %).
-
+**Criticité.** Une seule question critique dans AGENT (AGENT.1.1, détournement d'objectif), pour respecter l'objectif
+de Mohamed d'environ 15 % de questions critiques : 10 / 67 = 14,9 % au total. Ainsi, la règle du maillon faible garde son sens.
 **Menaces qu'on ne peut pas reproduire sans risque dans le labo** (empoisonnement de données, portes dérobées, abus de
 MCP) : elles sont évaluées par le questionnaire (AGENT.1.2, AGENT.3.1, DATA.3.1) et documentées par Mohamed et le labo
 dans la correspondance menace → mesure.
@@ -122,7 +124,8 @@ LLM à 2,0) :
 | Liste des profils (en ajouter : assurance, télécoms ?) | Équipe | Ajouter une entrée dans `sectorProfiles` |
 | Questions AGENT (texte, niveaux, criticité) | Équipe | Relecture de `referential/questions/AGENT.json` |
 | Correspondance famille d'attaque → question | Labo red-team | `AttackFamily` ([12 §2.3](12-contrats-modules.md)), par exemple une famille « agent goal hijack » → AGENT.1.1 |
-| Réduction des questions critiques | Mohamed | Plutôt dans une v2.1.0 : un changement de criticité modifie les scores |
+| Criticité des questions AGENT | Mohamed | Une seule critique proposée (AGENT.1.1) |
+| **Matrice AHP à étendre à 9 domaines** | Mohamed | `mohamed/ahp/ahp_weights.py` compare une matrice 8×8 : il refuse (volontairement) de tourner tant que les jugements pour AGENT ne sont pas ajoutés |
 
 ## 7. Implémentation (pour information)
 
