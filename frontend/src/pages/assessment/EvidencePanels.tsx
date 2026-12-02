@@ -1,4 +1,4 @@
-import { FlaskConical } from 'lucide-react'
+import { FlaskConical, ScanSearch } from 'lucide-react'
 import { useMeasurements } from '../../api/hooks'
 import type { DomainResult, ScoreComparison } from '../../api/types'
 import { Card, ErrorBox, Spinner } from '../../components/ui'
@@ -12,7 +12,7 @@ export function ScoreRangeCard({ comparison, domains }: { comparison: ScoreCompa
   const { declared, official, proven, provenAnswers, evaluatedAnswers } = comparison
   const names = new Map(domains.map((d) => [d.code, d.name]))
   return (
-    <Card title="Déclaré, officiel, prouvé">
+    <Card title="Déclaré, officiel, prouvé" subtitle="Ce qui est affirmé, retenu et démontré" icon={ScanSearch}>
       <p className="mb-4 text-sm text-ink-2">
         Le score <strong>prouvé</strong> ne retient que ce qui est démontré (preuve, revue de l'auditeur ou test du labo
         red-team) : {provenAnswers} réponse(s) sur {evaluatedAnswers}. Plus l'écart avec le <strong>déclaré</strong> est grand,
@@ -51,7 +51,7 @@ export function ScoreRangeCard({ comparison, domains }: { comparison: ScoreCompa
 
 function RangeValue({ label, value, hint, strong }: { label: string; value?: number; hint: string; strong?: boolean }) {
   return (
-    <div className={`rounded-md border p-3 ${strong ? 'border-[var(--series-actual)]' : 'border-line'}`}>
+    <div className={`rounded-2xl border p-4 ${strong ? 'ring-gradient border-transparent bg-[color-mix(in_oklab,var(--brand)_6%,var(--surface))]' : 'border-line bg-surface-2'}`}>
       <div className="text-xs font-medium uppercase tracking-wide text-ink-3">{label}</div>
       <div className="text-2xl font-semibold tabular-nums text-ink">{value == null ? '—' : fmt2(value)}</div>
       <div className="text-xs text-ink-3">{hint}</div>
@@ -67,7 +67,7 @@ export function MeasurementsCard({ assessmentId }: { assessmentId: string }) {
   if (!data || data.length === 0) return null
 
   return (
-    <Card title="Tests techniques du labo red-team">
+    <Card title="Tests techniques du labo red-team" subtitle="Niveaux mesurés par des attaques réelles" icon={FlaskConical}>
       <p className="mb-3 flex items-start gap-2 text-sm text-ink-2">
         <FlaskConical className="mt-0.5 size-4 shrink-0" aria-hidden />
         Ces niveaux ont été mesurés en attaquant le système. Ils remplacent le niveau déclaré dans le calcul.

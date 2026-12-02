@@ -12,6 +12,6 @@ export function RequireAuth({ roles, children }: { roles?: Role[]; children?: Re
   const { user, loading, hasRole } = useAuth()
   if (loading) return <Spinner label="Vérification de la session…" />
   if (!user) return <Navigate to="/connexion" replace />
-  if (roles && !hasRole(...roles)) return <Navigate to="/" replace />
+  if (roles && !hasRole(...roles)) return <Navigate to="/evaluations" replace />
   return children ?? <Outlet />
 }

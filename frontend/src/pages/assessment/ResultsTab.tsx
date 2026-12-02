@@ -1,11 +1,10 @@
-import type { ReactNode } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, FileCheck2, Gauge, ListChecks, Radar, Table2, Target, TrendingUp } from 'lucide-react'
 import { useResults, useUpdateTargets } from '../../api/hooks'
 import type { AssessmentSummary } from '../../api/types'
 import { GapBars } from '../../components/charts/GapBars'
 import { MaturityRadar } from '../../components/charts/MaturityRadar'
 import { MeasurementsCard, ScoreRangeCard } from './EvidencePanels'
-import { Card, ErrorBox, LevelBadge, Select, Spinner } from '../../components/ui'
+import { Card, CountUp, ErrorBox, LevelBadge, Select, Skeleton, StatCard } from '../../components/ui'
 import { fmt2, levelColor, levelNames, sectorLabels } from '../../lib/format'
 
 /** Résultats : chiffres clés, radar actuel/cible, écarts, tableau détaillé (avec réglage des cibles). */
@@ -13,7 +12,7 @@ export function ResultsTab({ summary, canEditTargets }: { summary: AssessmentSum
   const { data, isLoading, error } = useResults(summary.id)
   const updateTargets = useUpdateTargets(summary.id)
 
-  if (isLoading) return <Spinner />
+  if (isLoading) return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-32" />)}</div>
   if (error || !data) return <ErrorBox error={error} />
   const s = data.scoring
   const capped = s.domains.filter((d) => d.cappedBy)
@@ -25,27 +24,27 @@ export function ResultsTab({ summary, canEditTargets }: { summary: AssessmentSum
         {/* Sous le seuil de complétion, le score n'est qu'une estimation : on ne l'affiche pas comme un résultat */}
         {s.global && s.globalReliable ? (
           <>
-            <Stat label="Score global" value={`${fmt2(s.global.value)} / 5`} detail={<LevelBadge level={s.global.level} />} />
-            <Stat label="Maturité" value={`${Math.round(s.global.percent)} %`} detail="0 % = niveau 1, 100 % = niveau 5" />
+            <StatCard accent icon={Gauge} label="Score global" value={<><CountUp value={s.global.value} decimals={2} /><span className="text-lg text-ink-3"> / 5</span></>} detail={<LevelBadge level={s.global.level} />} />
+            <StatCard icon={TrendingUp} label="Maturité" value={<CountUp value={Math.round(s.global.percent)} suffix=" %" />} detail="0 % = niveau 1, 100 % = niveau 5" />
           </>
         ) : (
           <>
-            <Stat label="Score global" value="—"
+            <StatCard icon={Gauge} label="Score global" value="—"
               detail={s.global
                 ? `Provisoire : ${fmt2(s.global.value)} / 5 (estimation sur ${Math.round(s.completionPercent)} % des questions)`
                 : 'Répondez aux questions pour obtenir un score'} />
-            <Stat label="Maturité" value="—"
+            <StatCard icon={TrendingUp} label="Maturité" value="—"
               detail={`Disponible à partir de ${Math.round(s.minCompletionPercent)} % de complétion`} />
           </>
         )}
-        <Stat label="Complétion" value={`${Math.round(s.completionPercent)} %`}
+        <StatCard icon={ListChecks} label="Complétion" value={<CountUp value={Math.round(s.completionPercent)} suffix=" %" />}
           detail={`${s.answered} évaluées · ${s.notApplicable} non applicables · ${s.total} au total`} />
-        <Stat label="Indice de confiance" value={`${Math.round(data.evidenceRatePercent)} %`} detail="Réponses appuyées par une preuve" />
+        <StatCard icon={FileCheck2} label="Indice de confiance" value={<CountUp value={Math.round(data.evidenceRatePercent)} suffix=" %" />} detail="Réponses appuyées par une preuve" />
       </div>
 
       {capped.length > 0 && (
-        <div role="alert" className="flex items-start gap-2 rounded-md border border-[var(--status-critical)] bg-surface p-3 text-sm text-ink">
-          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[var(--status-critical)]" aria-hidden />
+        <div role="alert" className="flex items-start gap-3 rounded-2xl border border-[color-mix(in_oklab,var(--status-critical)_45%,transparent)] bg-[color-mix(in_oklab,var(--status-critical)_7%,var(--surface))] p-4 text-sm text-ink">
+          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[var(--status-critical)] text-white"><AlertTriangle className="size-4" aria-hidden /></span>
           <span>
             <strong>Maillon faible :</strong>{' '}
             {capped.map((d) => `${d.code} est plafonné à ${fmt2(d.cap)} par la question critique ${d.cappedBy} (score brut ${fmt2(d.rawScore)})`).join(' ; ')}.
@@ -54,14 +53,14 @@ export function ResultsTab({ summary, canEditTargets }: { summary: AssessmentSum
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card title="Profil de maturité : actuel / cible"><MaturityRadar domains={s.domains} /></Card>
-        <Card title="Écart à la cible (en niveaux)"><GapBars domains={s.domains} /></Card>
+        <Card title="Profil de maturité" subtitle="Niveau actuel et niveau cible par domaine" icon={Radar}><MaturityRadar domains={s.domains} /></Card>
+        <Card title="Écart à la cible" subtitle="En niveaux, du plus grand au plus petit" icon={Target}><GapBars domains={s.domains} /></Card>
       </div>
 
       <ScoreRangeCard comparison={data.comparison} domains={s.domains} />
       <MeasurementsCard assessmentId={summary.id} />
 
-      <Card title="Détail par domaine">
+      <Card title="Détail par domaine" subtitle="Sous-domaines, poids, niveaux et cibles" icon={Table2}>
         <p className="mb-2 text-xs text-ink-3">
           {summary.weightingSector
             ? `Poids des domaines : profil sectoriel « ${sectorLabels[summary.weightingSector]} » du référentiel v${summary.referentialVersion}.`
@@ -120,12 +119,3 @@ export function ResultsTab({ summary, canEditTargets }: { summary: AssessmentSum
   )
 }
 
-function Stat({ label, value, detail }: { label: string; value: string; detail: ReactNode }) {
-  return (
-    <div className="rounded-lg border border-line bg-surface p-4">
-      <div className="text-xs font-medium uppercase tracking-wide text-ink-3">{label}</div>
-      <div className="mt-1 text-3xl font-semibold tabular-nums text-ink">{value}</div>
-      <div className="mt-1 text-xs text-ink-2">{detail}</div>
-    </div>
-  )
-}

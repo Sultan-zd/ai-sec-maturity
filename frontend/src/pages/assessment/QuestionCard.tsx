@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'motion/react'
 import { Check, CircleSlash, FileCheck2, Pencil } from 'lucide-react'
 import { useReviewAnswer, useSaveAnswer } from '../../api/hooks'
 import type { Answer, Question } from '../../api/types'
@@ -49,17 +50,18 @@ export function QuestionCard({ assessmentId, question, answer, canEdit, canRevie
   }
 
   return (
-    <article id={question.code} className="scroll-mt-20 rounded-lg border border-line bg-surface p-5">
+    <article id={question.code} className={`scroll-mt-24 rounded-2xl border bg-surface p-5 shadow-[var(--shadow-soft)] transition-colors sm:p-6
+      ${answer ? 'border-line' : 'border-dashed border-line-strong'}`}>
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-xs font-semibold text-ink-3">{question.code}</span>
-            <Pill tone={question.criticality === 3 ? 'critical' : 'neutral'}>
+            <Pill tone={question.criticality === 3 ? 'critical' : 'neutral'} dot={question.criticality === 3}>
               Criticité : {criticalityLabels[question.criticality]}
             </Pill>
             <Pill>Effort : {effortLabels[question.effort]}</Pill>
           </div>
-          <h3 className="font-medium text-ink">{question.text}</h3>
+          <h3 className="pt-1 text-[15px] font-semibold leading-snug text-ink">{question.text}</h3>
         </div>
         <SaveState answer={answer} pending={save.isPending} />
       </header>
@@ -68,22 +70,31 @@ export function QuestionCard({ assessmentId, question, answer, canEdit, canRevie
       </p>
 
       {/* Les 5 niveaux de réponse */}
-      <fieldset className="mt-4 space-y-1.5" disabled={!canEdit || save.isPending}>
+      <fieldset className="mt-5 grid gap-2" disabled={!canEdit || save.isPending}>
         <legend className="sr-only">Niveau de maturité constaté</legend>
         {question.levels.map((l) => {
           const isSelected = selected === l.level
           return (
             <label key={l.level}
-              className={`flex cursor-pointer items-start gap-3 rounded-md border px-3 py-2 text-sm transition
-                ${isSelected ? 'border-[var(--series-actual)] bg-[color-mix(in_oklab,var(--series-actual)_8%,transparent)]' : 'border-line hover:bg-surface-2'}
-                ${!canEdit ? 'cursor-default' : ''}`}>
-              <input type="radio" name={`level-${question.code}`} className="mt-1 accent-[var(--series-actual)]"
+              className={`group relative flex items-start gap-3 rounded-xl border px-3.5 py-3 text-sm transition-all duration-200
+                ${isSelected ? 'border-transparent' : 'border-line hover:border-line-strong hover:bg-surface-2'}
+                ${canEdit ? 'cursor-pointer' : 'cursor-default'}`}>
+              {isSelected && (
+                <motion.span layoutId={`level-${question.code}`} aria-hidden
+                  className="absolute inset-0 rounded-xl border-2 bg-[color-mix(in_oklab,var(--brand)_7%,transparent)]"
+                  style={{ borderColor: levelColor(l.level) }} transition={{ type: 'spring', stiffness: 500, damping: 36 }} />
+              )}
+              <input type="radio" name={`level-${question.code}`} className="sr-only"
                 checked={isSelected} onChange={() => chooseLevel(l.level)} />
-              <span className="w-36 shrink-0 whitespace-nowrap font-medium text-ink">
-                <span className="mr-1.5 inline-block size-2 rounded-full align-middle" style={{ background: levelColor(l.level) }} aria-hidden />
-                {l.level} · {levelNames[l.level - 1]}
+              <span className="relative inline-flex size-7 shrink-0 items-center justify-center rounded-lg font-display text-sm font-bold text-white shadow-sm"
+                style={{ background: levelColor(l.level), opacity: isSelected || selected == null ? 1 : 0.55 }} aria-hidden>
+                {l.level}
               </span>
-              <span className="text-ink-2">{l.description}</span>
+              <span className="relative min-w-0">
+                <span className="block text-xs font-semibold uppercase tracking-wide text-ink-3">{levelNames[l.level - 1]}</span>
+                <span className={`block ${isSelected ? 'font-medium text-ink' : 'text-ink-2'}`}>{l.description}</span>
+              </span>
+              {isSelected && <Check className="relative ml-auto size-4 shrink-0 text-brand" aria-label="Niveau choisi" />}
             </label>
           )
         })}
@@ -91,14 +102,14 @@ export function QuestionCard({ assessmentId, question, answer, canEdit, canRevie
 
       {/* Non applicable */}
       {answer?.notApplicable && (
-        <div className="mt-3 rounded-md border border-line bg-surface-2 p-3 text-sm">
+        <div className="mt-3 rounded-xl border border-line bg-surface-2 p-3 text-sm">
           <span className="font-medium text-ink">Non applicable</span>
           <span className="text-ink-2"> — {answer.justification}</span>
         </div>
       )}
       {canEdit && !answer?.notApplicable && (
         naOpen ? (
-          <div className="mt-3 space-y-2 rounded-md border border-line p-3">
+          <div className="mt-3 space-y-2 rounded-xl border border-line p-3">
             <Textarea rows={2} placeholder="Justification obligatoire (ex. : aucune application LLM déployée)"
               value={justification} onChange={(e) => setJustification(e.target.value)} />
             <div className="flex gap-2">
@@ -146,7 +157,7 @@ function SaveState({ answer, pending }: { answer: Answer | undefined; pending: b
 function ReviewResult({ answer }: { answer: Answer }) {
   const adjusted = answer.reviewStatus === 'ADJUSTED'
   return (
-    <div className={`mt-3 rounded-md border p-3 text-sm ${adjusted ? 'border-[var(--status-serious)]' : 'border-line'}`}>
+    <div className={`mt-3 rounded-xl border p-3 text-sm ${adjusted ? 'border-[var(--status-serious)] bg-[color-mix(in_oklab,var(--status-serious)_7%,transparent)]' : 'border-[color-mix(in_oklab,var(--status-good)_40%,transparent)] bg-[color-mix(in_oklab,var(--status-good)_6%,transparent)]'}`}>
       <span className="font-medium text-ink">
         {adjusted ? `Corrigé par l’auditeur : niveau ${answer.auditedLevel} (déclaré : ${answer.notApplicable ? 'N/A' : answer.level})`
           : 'Confirmé par l’auditeur'}
@@ -164,7 +175,7 @@ function ReviewPanel({ assessmentId, answer }: { assessmentId: string; answer: A
   const [note, setNote] = useState(answer.auditorComment ?? '')
 
   return (
-    <div className="mt-3 space-y-2 rounded-md border border-dashed border-line p-3">
+    <div className="mt-3 space-y-2 rounded-xl border border-dashed border-line-strong bg-surface-2 p-3">
       <div className="text-xs font-semibold uppercase tracking-wide text-ink-3">Revue de l’auditeur</div>
       {!adjusting ? (
         <div className="flex flex-wrap gap-2">
