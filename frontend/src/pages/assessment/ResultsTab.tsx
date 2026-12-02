@@ -6,7 +6,7 @@ import { GapBars } from '../../components/charts/GapBars'
 import { MaturityRadar } from '../../components/charts/MaturityRadar'
 import { MeasurementsCard, ScoreRangeCard } from './EvidencePanels'
 import { Card, ErrorBox, LevelBadge, Select, Spinner } from '../../components/ui'
-import { fmt2, levelColor, levelNames } from '../../lib/format'
+import { fmt2, levelColor, levelNames, sectorLabels } from '../../lib/format'
 
 /** Résultats : chiffres clés, radar actuel/cible, écarts, tableau détaillé (avec réglage des cibles). */
 export function ResultsTab({ summary, canEditTargets }: { summary: AssessmentSummary; canEditTargets: boolean }) {
@@ -62,6 +62,11 @@ export function ResultsTab({ summary, canEditTargets }: { summary: AssessmentSum
       <MeasurementsCard assessmentId={summary.id} />
 
       <Card title="Détail par domaine">
+        <p className="mb-2 text-xs text-ink-3">
+          {summary.weightingSector
+            ? `Poids des domaines : profil sectoriel « ${sectorLabels[summary.weightingSector]} » du référentiel v${summary.referentialVersion}.`
+            : `Poids des domaines : valeurs par défaut du référentiel v${summary.referentialVersion}.`}
+        </p>
         <ErrorBox error={updateTargets.error} />
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

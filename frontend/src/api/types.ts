@@ -115,6 +115,8 @@ export interface AssessmentSummary {
   updatedAt: string
   submittedAt: string | null
   validatedAt: string | null
+  /** Secteur dont le profil de poids s'applique (null = poids par défaut du référentiel) */
+  weightingSector: Sector | null
 }
 
 export interface Answer {

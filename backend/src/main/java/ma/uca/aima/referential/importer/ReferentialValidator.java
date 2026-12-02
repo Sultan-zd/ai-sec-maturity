@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import ma.uca.aima.referential.importer.ReferentialDocument.DomainDoc;
+import ma.uca.aima.referential.importer.ReferentialDocument.SectorProfileDoc;
 import ma.uca.aima.referential.importer.ReferentialDocument.LevelDoc;
 import ma.uca.aima.referential.importer.ReferentialDocument.Loaded;
 import ma.uca.aima.referential.importer.ReferentialDocument.QuestionDoc;
@@ -45,6 +46,7 @@ public class ReferentialValidator {
 
         Map<String, Integer> questionsPerSubdomain = new HashMap<>();
         validateDomains(root, sourceCodes, questionsPerSubdomain, errors);
+        validateSectorProfiles(root, errors);
         validateQuestions(loaded.questions(), root, questionsPerSubdomain, errors);
 
         questionsPerSubdomain.forEach((code, count) -> {
@@ -118,6 +120,35 @@ public class ReferentialValidator {
         }
         if (weightSum.subtract(BigDecimal.ONE).abs().compareTo(WEIGHT_TOLERANCE) > 0) {
             errors.add("La somme des poids des domaines vaut " + weightSum + " (attendu : 1)");
+        }
+    }
+
+    /** Profils sectoriels : secteur connu et unique, un poids pour chaque domaine, somme = 1. */
+    private void validateSectorProfiles(Root root, List<String> errors) {
+        Set<String> domainCodes = new HashSet<>();
+        nullSafe(root.domains()).forEach(d -> domainCodes.add(d.code()));
+        Set<String> sectors = new HashSet<>();
+        for (SectorProfileDoc p : root.profiles()) {
+            String label = "Profil " + p.sector();
+            if (p.sector() == null || java.util.Arrays.stream(ma.uca.aima.organization.model.Sector.values())
+                    .noneMatch(s -> s.name().equals(p.sector()))) {
+                errors.add(label + " : secteur inconnu");
+                continue;
+            }
+            if (!sectors.add(p.sector())) {
+                errors.add(label + " : en double");
+            }
+            Map<String, BigDecimal> weights = p.weights() == null ? Map.of() : p.weights();
+            if (!weights.keySet().equals(domainCodes)) {
+                errors.add(label + " : il faut exactement un poids par domaine " + new java.util.TreeSet<>(domainCodes));
+            }
+            BigDecimal sum = weights.values().stream().reduce(BigDecimal.ZERO, BigDecimal::add);
+            if (sum.subtract(BigDecimal.ONE).abs().compareTo(WEIGHT_TOLERANCE) > 0) {
+                errors.add(label + " : la somme des poids vaut " + sum + " (attendu : 1)");
+            }
+            if (weights.values().stream().anyMatch(w -> w.signum() <= 0)) {
+                errors.add(label + " : chaque poids doit être strictement positif");
+            }
         }
     }
 

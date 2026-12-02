@@ -106,7 +106,7 @@ def load_json(path: Path):
 
 
 def load_referential(root: Path):
-    path = root / "referential" / "referentiel-v1.json"
+    path = next((root / "referential").glob("referentiel-*.json"))  # fichier unique (referentiel-v2.json depuis la v2.0.0)
     return load_json(path)
 
 
