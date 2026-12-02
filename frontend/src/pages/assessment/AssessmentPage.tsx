@@ -1,27 +1,24 @@
 import { Suspense, lazy, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { ArrowLeft, Download, RotateCcw, Send, ShieldCheck } from 'lucide-react'
+import { motion } from 'motion/react'
+import { ArrowLeft, Building2, CalendarDays, ChartNoAxesCombined, Download, ListChecks, RotateCcw, Route, Send, ShieldCheck } from 'lucide-react'
 import { api } from '../../api/client'
 import { useAnswers, useAssessment, useAssessmentAction, useReferential } from '../../api/hooks'
 import { useAuth } from '../../auth/context'
-import { Button, ErrorBox, LevelBadge, Pill, Progress, Spinner } from '../../components/ui'
-import { fmtDate, statusLabels } from '../../lib/format'
+import { Button, ErrorBox, LevelBadge, Pill, ProgressRing, Skeleton, Spinner, Tabs } from '../../components/ui'
+import { fmtDate, sectorLabels, statusLabels } from '../../lib/format'
 import { QuestionnaireTab } from './QuestionnaireTab'
 import { RoadmapTab } from './RoadmapTab'
 
 // Les graphiques (Recharts) ne sont téléchargés qu'à l'ouverture de l'onglet Résultats.
 const ResultsTab = lazy(() => import('./ResultsTab').then((m) => ({ default: m.ResultsTab })))
 
-const tabs = [
-  { key: 'questionnaire', label: 'Questionnaire' },
-  { key: 'resultats', label: 'Résultats' },
-  { key: 'feuille-de-route', label: 'Feuille de route' },
-] as const
+type TabKey = 'questionnaire' | 'resultats' | 'feuille-de-route'
 
 export function AssessmentPage() {
   const { id = '' } = useParams()
   const [params, setParams] = useSearchParams()
-  const tab = params.get('onglet') ?? 'questionnaire'
+  const tab = (params.get('onglet') ?? 'questionnaire') as TabKey
   const { hasRole } = useAuth()
 
   const summary = useAssessment(id)
@@ -31,7 +28,7 @@ export function AssessmentPage() {
   const [downloadError, setDownloadError] = useState<unknown>(null)
   const [downloading, setDownloading] = useState(false)
 
-  if (summary.isLoading || referential.isLoading || answers.isLoading) return <Spinner />
+  if (summary.isLoading || referential.isLoading || answers.isLoading) return <PageSkeleton />
   if (summary.error || !summary.data) return <ErrorBox error={summary.error} />
   if (referential.error || !referential.data) return <ErrorBox error={referential.error} />
 
@@ -58,25 +55,33 @@ export function AssessmentPage() {
     if (window.confirm(confirmation)) action.mutate(kind)
   }
 
+  const reviewedPct = a.answeredCount ? (100 * a.reviewedCount) / a.answeredCount : 0
+
   return (
     <div className="space-y-6">
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-ink-2 hover:text-ink">
+      <Link to="/evaluations" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 transition hover:text-ink">
         <ArrowLeft className="size-4" aria-hidden /> Toutes les évaluations
       </Link>
 
       {/* En-tête */}
-      <header className="space-y-4 rounded-lg border border-line bg-surface p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1">
+      <motion.header initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
+        className="ring-gradient relative overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-8">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[var(--glow-1)] blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-[var(--glow-2)] blur-3xl" />
+        <div className="relative flex flex-wrap items-start justify-between gap-6">
+          <div className="min-w-0 max-w-3xl space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-semibold text-ink">{a.title}</h1>
-              <Pill tone={a.status === 'DRAFT' ? 'neutral' : 'info'}>{statusLabels[a.status]}</Pill>
+              <Pill tone={a.status === 'VALIDATED' ? 'success' : a.status === 'SUBMITTED' ? 'info' : 'neutral'} dot>{statusLabels[a.status]}</Pill>
+              <Pill>Référentiel v{a.referentialVersion}</Pill>
+              {a.weightingSector && <Pill tone="brand">Profil {sectorLabels[a.weightingSector]}</Pill>}
             </div>
-            <p className="text-sm text-ink-2">
-              {a.organizationName} · Référentiel AIMA v{a.referentialVersion}
-              {a.scope ? ` · Périmètre : ${a.scope}` : ''}
+            <h1 className="text-2xl font-bold text-ink sm:text-3xl">{a.title}</h1>
+            <p className="flex items-center gap-2 text-sm font-medium text-ink-2">
+              <Building2 className="size-4 text-ink-3" aria-hidden />{a.organizationName}
             </p>
-            <p className="text-xs text-ink-3">
+            {a.scope && <p className="max-w-3xl text-sm text-ink-3"><span className="font-medium text-ink-2">Périmètre : </span>{a.scope}</p>}
+            <p className="flex items-center gap-1.5 text-xs text-ink-3">
+              <CalendarDays className="size-3.5" aria-hidden />
               Créée le {fmtDate(a.createdAt)}
               {a.submittedAt && ` · soumise le ${fmtDate(a.submittedAt)}`}
               {a.validatedAt && ` · validée le ${fmtDate(a.validatedAt)}`}
@@ -108,37 +113,63 @@ export function AssessmentPage() {
             )}
           </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          <Progress value={a.completionPercent} label={`${a.answeredCount} / ${a.totalQuestions} réponses`} />
-          {a.status !== 'DRAFT' && (
-            <Progress value={a.answeredCount ? (100 * a.reviewedCount) / a.answeredCount : 0}
-              label={`${a.reviewedCount} / ${a.answeredCount} revues par l’auditeur`} />
-          )}
-          <div className="text-sm"><span className="text-ink-3">Score figé : </span><LevelBadge level={a.globalLevel} score={a.globalScore} /></div>
+
+        <div className="relative mt-6 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
+          <div className="flex items-center gap-4">
+            <ProgressRing value={a.completionPercent} size={64} />
+            <div>
+              <div className="text-sm font-semibold text-ink">Complétion</div>
+              <div className="text-xs text-ink-3">{a.answeredCount} / {a.totalQuestions} réponses</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <ProgressRing value={reviewedPct} size={64} color="var(--accent)" />
+            <div>
+              <div className="text-sm font-semibold text-ink">Revue de l’auditeur</div>
+              <div className="text-xs text-ink-3">{a.status === 'DRAFT' ? 'Après soumission' : `${a.reviewedCount} / ${a.answeredCount} réponses revues`}</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="inline-flex size-16 items-center justify-center rounded-2xl bg-surface-3 font-display text-xl font-bold text-ink">
+              {a.globalScore != null ? a.globalScore.toFixed(2).replace('.', ',') : '—'}
+            </span>
+            <div>
+              <div className="text-sm font-semibold text-ink">Score figé</div>
+              <div className="mt-1"><LevelBadge level={a.globalLevel} /></div>
+            </div>
+          </div>
         </div>
-        <ErrorBox error={action.error ?? downloadError} />
-      </header>
+        {Boolean(action.error || downloadError) && <div className="relative mt-4"><ErrorBox error={action.error ?? downloadError} /></div>}
+      </motion.header>
 
-      {/* Onglets */}
-      <div role="tablist" className="flex gap-1 border-b border-line">
-        {tabs.map((t) => (
-          <button key={t.key} role="tab" aria-selected={tab === t.key}
-            onClick={() => setParams({ onglet: t.key }, { replace: true })}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition
-              ${tab === t.key ? 'border-[var(--series-actual)] text-ink' : 'border-transparent text-ink-2 hover:text-ink'}`}>
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <Tabs label="Sections de l’évaluation" active={tab} onChange={(k) => setParams({ onglet: k }, { replace: true })}
+        tabs={[
+          { key: 'questionnaire', label: 'Questionnaire', icon: ListChecks },
+          { key: 'resultats', label: 'Résultats', icon: ChartNoAxesCombined },
+          { key: 'feuille-de-route', label: 'Feuille de route', icon: Route },
+        ]} />
 
-      {tab === 'questionnaire' && (
-        <QuestionnaireTab summary={a} referential={referential.data} answers={answers.data ?? []}
-          canEdit={canEdit} canReview={canReview} />
-      )}
-      {tab === 'resultats' && (
-        <Suspense fallback={<Spinner />}><ResultsTab summary={a} canEditTargets={canEdit} /></Suspense>
-      )}
-      {tab === 'feuille-de-route' && <RoadmapTab assessmentId={id} />}
+      <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+        {tab === 'questionnaire' && (
+          <QuestionnaireTab summary={a} referential={referential.data} answers={answers.data ?? []}
+            canEdit={canEdit} canReview={canReview} />
+        )}
+        {tab === 'resultats' && (
+          <Suspense fallback={<Spinner />}><ResultsTab summary={a} canEditTargets={canEdit} /></Suspense>
+        )}
+        {tab === 'feuille-de-route' && <RoadmapTab assessmentId={id} />}
+      </motion.div>
+    </div>
+  )
+}
+
+function PageSkeleton() {
+  return (
+    <div className="space-y-6" role="status" aria-label="Chargement">
+      <Skeleton className="h-5 w-48" />
+      <Skeleton className="h-64 w-full rounded-3xl" />
+      <Skeleton className="h-11 w-96 max-w-full" />
+      <Skeleton className="h-96 w-full" />
     </div>
   )
 }
