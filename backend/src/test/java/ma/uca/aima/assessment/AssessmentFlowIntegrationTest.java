@@ -85,8 +85,8 @@ class AssessmentFlowIntegrationTest {
         JsonNode scoring = results.get("scoring");
         assertThat(scoring.get("completionPercent").asDouble()).isEqualTo(100.0);
         JsonNode llm = domain(scoring, "LLM");
-        // LLM.3 = (3×3 + 3×1)/6 = 2 ; brut LLM = (3+3+2+3)/4 = 2,75 → plafonné à 2,0 par LLM.3.2
-        assertThat(llm.get("rawScore").asDouble()).isEqualTo(2.75);
+        // LLM.3 = (3×2 + 1×3)/5 = 1,8 (LLM.3.1 criticité 2) ; brut LLM = (3+3+1,8+3)/4 = 2,7 → plafonné à 2,0 par LLM.3.2
+        assertThat(llm.get("rawScore").asDouble()).isEqualTo(2.7);
         assertThat(llm.get("score").get("value").asDouble()).isEqualTo(2.0);
         assertThat(llm.get("cappedBy").asString()).isEqualTo("LLM.3.2");
         // Global = 3 − 0,08 × (3 − 2) = 2,92 (poids LLM 0,08 depuis le référentiel 3.0.0)
