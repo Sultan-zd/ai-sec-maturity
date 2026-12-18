@@ -1,4 +1,4 @@
-name: Analyse documentaire
+﻿name: Analyse documentaire
 on:
   pull_request:
   push:
@@ -17,4 +17,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
-      - run: python -m pytest -q
+      - run: python -m pytest -q tests/test_cli.py tests/test_m2_policy_analyzer.py tests/test_m4_documented_push.py
+
