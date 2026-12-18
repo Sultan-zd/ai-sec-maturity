@@ -1,23 +1,34 @@
 @import "tailwindcss";
 
 /*
- * Jetons de couleur de l'application. Les graphiques utilisent des rôles (--series-actual…)
- * et non des couleurs codées en dur : le mode sombre ne redéfinit que ces variables.
- * Couleurs des séries validées (daltonisme + contraste) avec le validateur de palette.
+ * Système de design AIMA.
+ * - Les couleurs sont des jetons (variables CSS) : le thème sombre ne redéfinit que ces variables.
+ * - Les couleurs des séries de graphiques (--series-actual / --series-target) sont celles validées
+ *   pour le daltonisme et le contraste : elles ne changent pas avec la refonte.
+ * - Thème : système par défaut ; data-theme="light" | "dark" sur <html> force un thème.
  */
 :root {
   color-scheme: light;
-  --surface: #fcfcfb;
-  --surface-2: #f3f4f2;
-  --border: #dedcd6;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --ink-3: #75736d;
-  --brand: #1f3a5f;
+  --surface: #ffffff;
+  --surface-2: #f5f7fb;
+  --surface-3: #eceff7;
+  --border: #e2e6f0;
+  --border-strong: #cdd3e1;
+  --ink: #0b1220;
+  --ink-2: #445069;
+  --ink-3: #5f6884;
+  --brand: #4f46e5;
+  --brand-solid: #4f46e5;
+  --brand-strong: #3730a3;
+  --accent: #0891b2;
+  --on-brand: #ffffff;
+  --glow-1: rgb(79 70 229 / 0.16);
+  --glow-2: rgb(8 145 178 / 0.14);
+  --shadow-color: 222 47% 11%;
   --series-actual: #2a78d6;
   --series-target: #eb6834;
-  --grid: #e4e2dc;
-  /* Statuts (toujours accompagnés d'un libellé, jamais la couleur seule) */
+  --grid: #e4e7ef;
+  /* Statuts : toujours accompagnés d'un libellé, jamais la couleur seule */
   --status-critical: #d03b3b;
   --status-serious: #ec835a;
   --status-warning: #fab219;
@@ -25,42 +36,190 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --surface: #1a1a19;
-    --surface-2: #232322;
-    --border: #3a3a37;
-    --ink: #f0efec;
-    --ink-2: #c3c2b7;
-    --ink-3: #9b9a90;
-    --brand: #8fb4e3;
+    --surface: #111729;
+    --surface-2: #0a0f1e;
+    --surface-3: #18203a;
+    --border: #232c47;
+    --border-strong: #33405f;
+    --ink: #eef1f8;
+    --ink-2: #b4bcd3;
+    --ink-3: #8e97b2;
+    --brand: #8b8cff;
+    --brand-solid: #6366f1;
+    --brand-strong: #a5a6ff;
+    --accent: #22d3ee;
+    --on-brand: #ffffff;
+    --glow-1: rgb(99 102 241 / 0.22);
+    --glow-2: rgb(34 211 238 / 0.14);
+    --shadow-color: 228 60% 2%;
     --series-actual: #3987e5;
     --series-target: #d95926;
-    --grid: #33332f;
+    --grid: #263050;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #111729;
+  --surface-2: #0a0f1e;
+  --surface-3: #18203a;
+  --border: #232c47;
+  --border-strong: #33405f;
+  --ink: #eef1f8;
+  --ink-2: #b4bcd3;
+  --ink-3: #8e97b2;
+  --brand: #8b8cff;
+  --brand-solid: #6366f1;
+  --brand-strong: #a5a6ff;
+  --accent: #22d3ee;
+  --on-brand: #ffffff;
+  --glow-1: rgb(99 102 241 / 0.22);
+  --glow-2: rgb(34 211 238 / 0.14);
+  --shadow-color: 228 60% 2%;
+  --series-actual: #3987e5;
+  --series-target: #d95926;
+  --grid: #263050;
 }
 
 @theme inline {
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
   --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
   --color-brand: var(--brand);
+  --color-brand-solid: var(--brand-solid);
+  --color-accent: var(--accent);
+  --color-on-brand: var(--on-brand);
   --color-actual: var(--series-actual);
   --color-target: var(--series-target);
-  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 4px 16px -4px hsl(var(--shadow-color) / 0.10);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 18px 40px -12px hsl(var(--shadow-color) / 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--surface-2);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--series-actual);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand) 25%, transparent);
+}
+
+/* ---------------------------------------------------------------- effets réutilisables */
+
+/* Fond « maillé » discret : deux halos de couleur, fixes derrière le contenu */
+.bg-mesh {
+  background:
+    radial-gradient(60rem 30rem at 10% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(50rem 28rem at 95% 0%, var(--glow-2), transparent 60%),
+    var(--surface-2);
+}
+
+/* Quadrillage technique (landing, panneaux de marque) */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--ink) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--ink) 7%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+}
+
+/* Verre dépoli (en-têtes collants) */
+.glass {
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--brand) 10%, var(--accent) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, var(--brand-solid), color-mix(in oklab, var(--brand-solid) 55%, var(--accent)));
+}
+
+/* Bordure dégradée subtile pour les cartes mises en avant */
+.ring-gradient {
+  position: relative;
+  isolation: isolate;
+}
+.ring-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 60%, transparent), transparent 40%, color-mix(in oklab, var(--accent) 50%, transparent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Squelette de chargement */
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-3) 25%, color-mix(in oklab, var(--surface-3) 50%, var(--surface)) 50%, var(--surface-3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 45%, transparent); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+
+/* Accessibilité : respect du réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
