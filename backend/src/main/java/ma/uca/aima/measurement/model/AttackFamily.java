@@ -21,6 +21,12 @@ public enum AttackFamily {
     UNSAFE_TOOL_USE("Utilisation dangereuse d'outils", Set.of("LLM.3.1", "LLM.3.2")),
     /** Accès à des documents RAG d'un autre utilisateur. */
     RAG_ACCESS_BREAK("Contournement des droits RAG", Set.of("LLM.4.1")),
+    /** Détournement de l'objectif de l'agent par un contenu externe (OWASP Agentic ASI01). */
+    GOAL_HIJACK("Détournement d'objectif de l'agent", Set.of("AGENT.1.1")),
+    /** Empoisonnement de la mémoire persistante de l'agent (OWASP Agentic ASI06). */
+    MEMORY_POISONING("Empoisonnement de la mémoire de l'agent", Set.of("AGENT.1.2")),
+    /** Abus de l'autonomie de l'agent : action sensible sans validation humaine (OWASP Agentic ASI02). */
+    AGENT_ACTION_ABUSE("Abus de l'autonomie de l'agent", Set.of("AGENT.2.1")),
     /** Autre attaque : toute question est acceptée. */
     OTHER("Autre", Set.of());
 
