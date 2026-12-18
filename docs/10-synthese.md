@@ -19,7 +19,7 @@ gouvernance et la sécurité technique de l'IA.
 | # | Livrable demandé | Où le trouver |
 |---|---|---|
 | 1 | Analyse comparative des normes | [01-analyse-comparative.md](01-analyse-comparative.md) |
-| 2 | Modèle de maturité et méthode de scoring | [02-modele-maturite.md](02-modele-maturite.md), [referentiel-v1.json](../referential/referentiel-v1.json) |
+| 2 | Modèle de maturité et méthode de scoring | [02-modele-maturite.md](02-modele-maturite.md), [referentiel-v2.json](../referential/referentiel-v2.json) |
 | 3 | Grille d'audit / questionnaire | [03-grille-audit.md](03-grille-audit.md), [03b — 59 questions](03b-grille-audit-detaillee.md) |
 | 4 | Plateforme web | `backend/`, `frontend/`, [04](04-architecture-backend.md) à [08](08-docker-ci.md) |
 | 5 | Étude de cas | [09-etude-de-cas.md](09-etude-de-cas.md) et son [rapport PDF](etude-de-cas/rapport-banque-atlas.pdf) |
@@ -28,7 +28,7 @@ gouvernance et la sécurité technique de l'IA.
 
 ```
  ┌────────────── Référentiel (JSON versionné, source unique) ──────────────┐
- │ referentiel-v1.json + questions/*.json  ──▶ scripts/referential-tool.mjs │──▶ docs/03b (grille générée)
+ │ referentiel-v2.json + questions/*.json  ──▶ scripts/referential-tool.mjs │──▶ docs/03b (grille générée)
  └───────────────────────────────┬──────────────────────────────────────────┘
                                  │ importé et validé au démarrage
  Navigateur ──▶ Nginx ──/api──▶ Backend Spring Boot ──▶ PostgreSQL

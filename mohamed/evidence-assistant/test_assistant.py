@@ -76,8 +76,8 @@ def fake_client(questions, fail_calls=()):
 class TestDocumentAndReferential(unittest.TestCase):
     def test_load_real_referential(self):
         questions = assistant.load_questions(REFERENTIAL_DIR)
-        self.assertEqual(len(questions), 59)
-        self.assertEqual(len({q["code"] for q in questions}), 59)
+        self.assertEqual(len(questions), 67)  # 59 en v1 + 8 questions AGENT (v2.0.0)
+        self.assertEqual(len({q["code"] for q in questions}), 67)  # 59 en v1 + 8 questions AGENT (v2.0.0)
 
     def test_load_text_document(self):
         with tempfile.TemporaryDirectory() as tmp:

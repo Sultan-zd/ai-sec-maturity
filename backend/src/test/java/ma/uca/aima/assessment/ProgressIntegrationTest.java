@@ -39,7 +39,7 @@ class ProgressIntegrationTest {
         String orgUser = api.createUserAndLogin(admin, "ORG_USER", orgId);
         List<String> codes = questionCodes(admin);
 
-        // Janvier : tout au niveau 2 → global 2,00 ; 59 questions sous la cible 3
+        // Janvier : tout au niveau 2 → global 2,00 ; 67 questions sous la cible 3
         String january = create(orgUser, orgId, "Janvier");
         for (String code : codes) {
             api.put(orgUser, "/api/v1/assessments/" + january + "/answers/" + code, Map.of("level", 2));
@@ -60,12 +60,12 @@ class ProgressIntegrationTest {
         assertThat(p.get("globalDelta").asDouble()).isEqualTo(0.85);
         assertThat(domain(p, "GOV").get("delta").asDouble()).isEqualTo(1.0);
         assertThat(domain(p, "LLM").get("delta").asDouble()).isEqualTo(0.0);   // progrès annulé par le maillon faible
-        assertThat(p.get("improved").size()).isEqualTo(58);
+        assertThat(p.get("improved").size()).isEqualTo(66);
         assertThat(p.get("regressed").size()).isEqualTo(1);
         assertThat(p.get("regressed").get(0).get("questionCode").asString()).isEqualTo("LLM.3.2");
-        assertThat(p.get("fromRecommendations").asInt()).isEqualTo(59);
+        assertThat(p.get("fromRecommendations").asInt()).isEqualTo(67);
         assertThat(p.get("toRecommendations").asInt()).isEqualTo(1);
-        assertThat(p.get("closedRecommendations").size()).isEqualTo(58);
+        assertThat(p.get("closedRecommendations").size()).isEqualTo(66);
 
         // Une évaluation partielle (1 réponse) ne doit pas « clôturer » les questions laissées sans réponse
         String partial = create(orgUser, orgId, "Partielle");

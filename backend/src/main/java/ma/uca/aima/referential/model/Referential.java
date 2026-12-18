@@ -62,6 +62,11 @@ public class Referential {
     @OrderBy("displayOrder")
     private List<Domain> domains = new ArrayList<>();
 
+    /** Profils de pondération par secteur (depuis la v2.0.0 ; liste vide pour la v1). */
+    @OneToMany(mappedBy = "referential", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("sector")
+    private List<SectorProfile> sectorProfiles = new ArrayList<>();
+
     protected Referential() {
         // requis par JPA
     }
@@ -90,6 +95,11 @@ public class Referential {
         scoringCaps.add(cap);
     }
 
+    public void addSectorProfile(SectorProfile profile) {
+        profile.setReferential(this);
+        sectorProfiles.add(profile);
+    }
+
     public void addDomain(Domain domain) {
         domain.setReferential(this);
         domains.add(domain);
@@ -115,4 +125,5 @@ public class Referential {
     public List<MaturityLevel> getMaturityLevels() { return maturityLevels; }
     public List<ScoringCap> getScoringCaps() { return scoringCaps; }
     public List<Domain> getDomains() { return domains; }
+    public List<SectorProfile> getSectorProfiles() { return sectorProfiles; }
 }

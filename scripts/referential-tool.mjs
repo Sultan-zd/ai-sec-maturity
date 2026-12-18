@@ -8,7 +8,14 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const refDir = join(root, "referential");
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
-const referential = readJson(join(refDir, "referentiel-v1.json"));
+// Exactement un fichier referentiel-*.json (ex. referentiel-v2.json), comme l'attend le backend
+const rootFiles = readdirSync(refDir).filter((f) => /^referentiel-.*.json$/.test(f));
+if (rootFiles.length !== 1) {
+  console.error(`❌ Exactement un fichier referentiel-*.json attendu dans referential/, trouvé : ${rootFiles.length}`);
+  process.exit(1);
+}
+const rootFile = rootFiles[0];
+const referential = readJson(join(refDir, rootFile));
 const questionFiles = readdirSync(join(refDir, "questions")).filter((f) => f.endsWith(".json"));
 const questionDocs = questionFiles.map((f) => ({ file: f, doc: readJson(join(refDir, "questions", f)) }));
 const questions = questionDocs.flatMap(({ doc }) => doc.questions);
@@ -34,7 +41,7 @@ const checkShape = (schemaFile, data, label) => {
     for (const e of validate.errors) errors.push(`${label}${e.instancePath || "/"} : ${e.message}`);
   }
 };
-checkShape("referentiel.schema.json", referential, "referentiel-v1.json");
+checkShape("referentiel.schema.json", referential, rootFile);
 for (const { file, doc } of questionDocs) checkShape("questions.schema.json", doc, `questions/${file}`);
 if (errors.length) {
   console.error(`❌ Le référentiel ne respecte pas le contrat (${errors.length} erreur(s)) :\n - ` + errors.join("\n - "));
@@ -64,6 +71,17 @@ const domainCodes = referential.domains.map((d) => d.code);
 if (new Set(domainCodes).size !== domainCodes.length) errors.push("Code de domaine en double");
 for (const d of domainCodes) {
   if (!questionDocs.some(({ doc }) => doc.domain === d)) errors.push(`${d} : aucun fichier questions/${d}.json`);
+}
+// Profils sectoriels : un poids pour chaque domaine, somme = 1, un profil par secteur
+const sectors = new Set();
+for (const sp of referential.sectorProfiles ?? []) {
+  if (sectors.has(sp.sector)) errors.push(`Profil ${sp.sector} : en double`);
+  sectors.add(sp.sector);
+  const keys = Object.keys(sp.weights);
+  for (const d of domainCodes) if (!keys.includes(d)) errors.push(`Profil ${sp.sector} : poids manquant pour ${d}`);
+  for (const k of keys) if (!domainCodes.includes(k)) errors.push(`Profil ${sp.sector} : domaine inconnu ${k}`);
+  const sum = Object.values(sp.weights).reduce((s, w) => s + w, 0);
+  if (Math.abs(sum - 1) > 1e-9) errors.push(`Profil ${sp.sector} : somme des poids = ${sum} (attendu 1)`);
 }
 
 const weightSum = referential.domains.reduce((s, d) => s + d.weight, 0);

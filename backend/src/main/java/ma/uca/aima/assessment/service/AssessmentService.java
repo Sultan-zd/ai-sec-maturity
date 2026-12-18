@@ -96,8 +96,11 @@ public class AssessmentService {
         }
         targets.putAll(checkedTargets(model, request.targets()));
 
+        // Profil de poids du secteur de l'organisation, s'il existe dans le référentiel actif
+        String sector = organization.getSector().name();
+        String weightingSector = model.hasProfile(sector) ? sector : null;
         Assessment assessment = new Assessment(organization, referential, request.title().trim(),
-                request.scope(), targets, accessGuard.current().id());
+                request.scope(), targets, accessGuard.current().id(), weightingSector);
         return summary(assessmentRepository.saveAndFlush(assessment));
     }
 
@@ -401,8 +404,10 @@ public class AssessmentService {
         return assessment;
     }
 
+    /** Modèle de calcul de l'évaluation : sa version du référentiel, avec le profil sectoriel figé à la création. */
     private ScoringModel model(Assessment assessment) {
-        return modelFactory.forReferential(assessment.getReferential().getId());
+        return modelFactory.forReferential(assessment.getReferential().getId())
+                .forSector(assessment.getWeightingSector());
     }
 
     private Question findQuestion(Assessment assessment, String code) {
@@ -437,7 +442,8 @@ public class AssessmentService {
                 a.getOrganization().getId(), a.getOrganization().getName(),
                 a.getReferential().getId(), a.getReferential().getVersion(), orderedTargets,
                 answered, total, completion, reviewed, a.getGlobalScore(), a.getGlobalLevel(),
-                a.getCreatedAt(), a.getUpdatedAt(), a.getSubmittedAt(), a.getValidatedAt());
+                a.getCreatedAt(), a.getUpdatedAt(), a.getSubmittedAt(), a.getValidatedAt(),
+                a.getWeightingSector());
     }
 
     private static AnswerDto toDto(Answer a) {

@@ -22,7 +22,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
 MAPPING_PATH = SCRIPT_DIR / "mapping.json"
-REFERENTIAL_PATH = REPO_ROOT / "referential" / "referentiel-v1.json"
+REFERENTIAL_PATH = next((REPO_ROOT / "referential").glob("referentiel-*.json"))  # fichier unique (referentiel-v2.json depuis la v2.0.0)
 QUESTIONS_DIR = REPO_ROOT / "referential" / "questions"
 DEFAULT_OUTPUT = REPO_ROOT / "docs" / "mohamed" / "iso42001-matrix.md"
 

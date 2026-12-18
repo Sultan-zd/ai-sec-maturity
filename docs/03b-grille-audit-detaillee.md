@@ -2,18 +2,19 @@
 
 > Fichier **généré automatiquement** par `scripts/referential-tool.mjs` à partir de `referential/`. Ne pas modifier à la main.
 
-**59 questions** · 29 sous-domaines · 8 domaines
+**67 questions** · 33 sous-domaines · 9 domaines
 
 ## Sommaire
 
 - [D1 — Gouvernance & stratégie IA](#d1) (poids 15 %)
-- [D2 — Gestion des risques IA](#d2) (poids 15 %)
-- [D3 — Données & vie privée](#d3) (poids 15 %)
-- [D4 — Sécurité du cycle de vie des modèles](#d4) (poids 15 %)
+- [D2 — Gestion des risques IA](#d2) (poids 13 %)
+- [D3 — Données & vie privée](#d3) (poids 14 %)
+- [D4 — Sécurité du cycle de vie des modèles](#d4) (poids 12 %)
 - [D5 — Sécurité des applications LLM / GenAI](#d5) (poids 15 %)
-- [D6 — Opérations & résilience](#d6) (poids 10 %)
-- [D7 — IA digne de confiance](#d7) (poids 10 %)
-- [D8 — Culture & amélioration continue](#d8) (poids 5 %)
+- [D6 — Sécurité des agents IA](#d6) (poids 10 %)
+- [D7 — Opérations & résilience](#d7) (poids 8 %)
+- [D8 — IA digne de confiance](#d8) (poids 8 %)
+- [D9 — Culture & amélioration continue](#d9) (poids 5 %)
 
 ---
 
@@ -341,7 +342,7 @@ Preuves attendues : Règle écrite, liste des outils IA autorisés, configuratio
 
 Protection contre l'empoisonnement des données et du modèle, contrôle d'intégrité des jeux de données.
 
-*Références : ISO27001 A.8.24 · NIST_AI_RMF MEASURE 2.7 · NIST_600_1 Information Security · OWASP_LLM LLM04*
+*Références : ISO27001 A.8.24 · NIST_AI_RMF MEASURE 2.7 · NIST_600_1 Information Security · OWASP_LLM LLM05*
 
 #### DATA.3.1 — L'intégrité des données d'entraînement est-elle protégée contre l'empoisonnement ?
 
@@ -412,7 +413,7 @@ Preuves attendues : Coffre-fort de secrets, rapport de scan de secrets (gitleaks
 
 Évaluation des fournisseurs IA, des modèles pré-entraînés, des bibliothèques et des API tierces (SBOM / AI-BOM).
 
-*Références : ISO27001 A.5.19, A.5.20, A.5.21, A.5.22 · ISO42001 A.10.2, A.10.3 · NIST_AI_RMF GOVERN 6.1, GOVERN 6.2 · NIST_600_1 Value Chain and Component Integration · OWASP_LLM LLM03*
+*Références : ISO27001 A.5.19, A.5.20, A.5.21, A.5.22 · ISO42001 A.10.2, A.10.3 · NIST_AI_RMF GOVERN 6.1, GOVERN 6.2 · NIST_600_1 Value Chain and Component Integration · OWASP_LLM LLM04*
 
 #### DEV.2.1 — Les fournisseurs et services IA tiers (API de LLM, SaaS IA) sont-ils évalués avant utilisation ?
 
@@ -515,7 +516,7 @@ Mesures techniques spécifiques aux applications fondées sur des grands modèle
 
 Défenses contre les injections directes et indirectes, filtrage des entrées, protection du prompt système.
 
-*Références : OWASP_LLM LLM01, LLM07 · NIST_600_1 Information Security · NIST_AI_RMF MEASURE 2.7 · ISO27001 A.8.28*
+*Références : OWASP_LLM LLM01, LLM08 · NIST_600_1 Information Security · NIST_AI_RMF MEASURE 2.7 · ISO27001 A.8.28*
 
 #### LLM.1.1 — Des protections contre l'injection de prompt (directe et indirecte) sont-elles en place ?
 
@@ -547,7 +548,7 @@ Preuves attendues : Revue des prompts système, tests d'extraction du prompt.
 
 Prévention des fuites de données sensibles et validation des sorties avant usage par d'autres composants.
 
-*Références : OWASP_LLM LLM02, LLM05 · NIST_600_1 Data Privacy, Information Integrity · ISO27001 A.8.12*
+*Références : OWASP_LLM LLM02, LLM10 · NIST_600_1 Data Privacy, Information Integrity · ISO27001 A.8.12*
 
 #### LLM.2.1 — Les sorties des LLM sont-elles validées avant d'être affichées ou transmises à d'autres systèmes ?
 
@@ -579,7 +580,7 @@ Preuves attendues : Configuration du masquage des données personnelles, tests d
 
 Limitation des outils, des permissions et de l'autonomie des agents IA ; validation humaine des actions sensibles.
 
-*Références : OWASP_LLM LLM06 · NIST_600_1 Human-AI Configuration · ISO27001 A.8.2, A.5.15*
+*Références : OWASP_LLM LLM03 · NIST_600_1 Human-AI Configuration · ISO27001 A.8.2, A.5.15 · OWASP_AGENTIC ASI02*
 
 #### LLM.3.1 — Les outils et permissions des agents IA sont-ils limités au strict nécessaire ?
 
@@ -611,7 +612,7 @@ Preuves attendues : Liste des actions sensibles, captures du flux de validation,
 
 Contrôle d'accès aux bases vectorielles, intégrité des documents indexés, cloisonnement des données.
 
-*Références : OWASP_LLM LLM08, LLM04 · NIST_600_1 Information Security · ISO27001 A.8.3*
+*Références : OWASP_LLM LLM05, LLM09 · NIST_600_1 Information Security · ISO27001 A.8.3*
 
 #### LLM.4.1 — L'accès aux documents d'une base RAG respecte-t-il les droits de l'utilisateur qui interroge ?
 
@@ -642,7 +643,142 @@ Preuves attendues : Procédure d'ingestion, liste des sources autorisées, droit
 ---
 
 <a id="d6"></a>
-## D6 — Opérations & résilience (OPS)
+## D6 — Sécurité des agents IA (AGENT)
+
+Agents capables d'agir seuls (outils, code, mémoire, autres agents) : détournement d'objectif, identité et privilèges, écosystème d'outils, supervision humaine.
+
+### AGENT.1 — Objectifs, instructions et mémoire
+
+Protection de l'objectif de l'agent contre les contenus externes et contrôle de sa mémoire persistante.
+
+*Références : OWASP_AGENTIC ASI01, ASI06 · OWASP_LLM LLM01, LLM05*
+
+#### AGENT.1.1 — Les agents IA sont-ils protégés contre le détournement de leur objectif par des contenus externes (e-mails, documents, pages web, réponses d'outils) ?
+
+Criticité : **Critique** · Effort de mise en œuvre : Moyen  
+Preuves attendues : Architecture séparant instructions et données, règles de filtrage des contenus externes, rapports de tests de détournement d'objectif.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | Les contenus externes lus par l'agent sont traités comme des instructions, sans aucune séparation. | Recenser toutes les sources de contenus externes lues par chaque agent. |
+| 2 — Reproductible | Quelques consignes dans le prompt demandent à l'agent d'ignorer les instructions contenues dans les documents, sans contrôle technique. | Séparer techniquement instructions et données, et bloquer les actions qui sortent de l'objectif fixé. |
+| 3 — Défini | Les contenus externes sont marqués comme non fiables et séparés des instructions ; les actions demandées hors de l'objectif initial sont bloquées. | Tester régulièrement le détournement d'objectif et journaliser les tentatives. |
+| 4 — Maîtrisé | Les défenses sont testées régulièrement avec des scénarios de détournement (ex. instruction cachée dans un e-mail) et les tentatives sont journalisées. | Automatiser ces tests dans la chaîne de déploiement et intégrer la veille sur les nouvelles attaques. |
+| 5 — Optimisé | Les défenses évoluent à partir des tentatives détectées et des nouvelles techniques publiées ; tests automatisés à chaque changement de l'agent. | — |
+
+#### AGENT.1.2 — La mémoire persistante et le contexte partagé des agents sont-ils contrôlés contre l'empoisonnement ?
+
+Criticité : Importante · Effort de mise en œuvre : Moyen  
+Preuves attendues : Description de la mémoire des agents (contenu, durée de conservation), règles d'écriture, procédure de purge, journaux de modification.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | L'agent mémorise tout ce qu'il lit, sans contrôle, sans durée de conservation ni possibilité de purge. | Documenter ce que chaque agent mémorise et combien de temps. |
+| 2 — Reproductible | La mémoire peut être effacée manuellement, mais ce qui y est écrit n'est pas contrôlé. | Isoler la mémoire par utilisateur, limiter les écritures et prévoir une purge. |
+| 3 — Défini | Les écritures en mémoire sont limitées, isolées par utilisateur, conservées pour une durée définie et purgeables. | Journaliser les écritures en mémoire et détecter les contenus suspects. |
+| 4 — Maîtrisé | Les écritures en mémoire sont journalisées et vérifiées ; les contenus suspects sont détectés et isolés. | Surveiller en continu l'intégrité de la mémoire et tirer les leçons des incidents. |
+| 5 — Optimisé | L'intégrité de la mémoire est surveillée en continu et les règles sont ajustées à partir des incidents. | — |
+
+### AGENT.2 — Identité, privilèges et exécution
+
+Identité propre de chaque agent, délégation de droits bornée et exécution de code isolée.
+
+*Références : OWASP_AGENTIC ASI03, ASI05 · OWASP_LLM LLM03 · ISO42001 A.6*
+
+#### AGENT.2.1 — Chaque agent dispose-t-il de sa propre identité, avec des droits délégués limités dans le temps et dans leur portée ?
+
+Criticité : Importante · Effort de mise en œuvre : Moyen  
+Preuves attendues : Inventaire des identités d'agents, configuration des comptes de service et des jetons, revue des droits délégués.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | Les agents utilisent un compte partagé ou les identifiants complets d'un humain, sans limite. | Recenser les identités et les droits utilisés par chaque agent. |
+| 2 — Reproductible | Des comptes techniques dédiés existent, mais avec des droits larges et des secrets permanents. | Donner à chaque agent une identité propre, des droits minimaux et des jetons de courte durée. |
+| 3 — Défini | Chaque agent a une identité propre ; les droits sont délégués au strict nécessaire, avec des jetons de courte durée. | Revoir régulièrement les droits et alerter sur les usages anormaux. |
+| 4 — Maîtrisé | Les droits des agents sont revus périodiquement ; toute utilisation anormale d'une identité d'agent déclenche une alerte. | Passer à des droits accordés juste à temps, tâche par tâche. |
+| 5 — Optimisé | Les droits sont accordés juste à temps, tâche par tâche, et retirés automatiquement ; les écarts sont analysés. | — |
+
+#### AGENT.2.2 — Le code généré ou exécuté par les agents est-il isolé dans un environnement sécurisé (bac à sable) ?
+
+Criticité : Importante · Effort de mise en œuvre : Élevé  
+Preuves attendues : Architecture d'exécution (conteneurs isolés, réseau restreint), liste des commandes autorisées, rapports de tests d'évasion.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | Les agents exécutent du code directement sur des serveurs de production ou des postes de travail. | Identifier les agents capables de générer ou d'exécuter du code. |
+| 2 — Reproductible | L'exécution de code est limitée par des consignes, sans isolation technique. | Exécuter ce code uniquement dans un bac à sable isolé et jetable. |
+| 3 — Défini | Le code est exécuté dans un bac à sable isolé (conteneur jetable, accès réseau et fichiers restreints). | Tester l'isolation, journaliser les exécutions et limiter les ressources. |
+| 4 — Maîtrisé | L'isolation est testée (tentatives d'évasion), les exécutions sont journalisées et les ressources limitées. | Renforcer l'isolation en continu à partir des tests et des incidents. |
+| 5 — Optimisé | L'isolation est renforcée en continu selon les tests et les vulnérabilités publiées ; les politiques sont revues après chaque incident. | — |
+
+### AGENT.3 — Écosystème d'outils et multi-agents
+
+Vérification des outils et serveurs MCP tiers, communications entre agents et maîtrise des défaillances en cascade.
+
+*Références : OWASP_AGENTIC ASI04, ASI07, ASI08 · OWASP_LLM LLM04 · ISO42001 A.10*
+
+#### AGENT.3.1 — Les outils, plugins et serveurs MCP utilisés par les agents sont-ils vérifiés et approuvés avant usage ?
+
+Criticité : Importante · Effort de mise en œuvre : Moyen  
+Preuves attendues : Liste des outils et serveurs MCP approuvés, procédure d'évaluation, versions figées, résultats d'analyse.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | Les agents peuvent se connecter à n'importe quel outil ou serveur MCP trouvé en ligne. | Recenser tous les outils et serveurs MCP utilisés par les agents. |
+| 2 — Reproductible | Les outils utilisés sont connus, mais aucune vérification n'est faite avant usage. | N'autoriser que des outils approuvés, à versions figées, après évaluation. |
+| 3 — Défini | Une liste blanche d'outils et de serveurs MCP approuvés existe, avec des versions figées et une évaluation préalable. | Surveiller les outils approuvés et les réévaluer à chaque changement. |
+| 4 — Maîtrisé | Les outils approuvés sont surveillés (mises à jour, vulnérabilités, changements de comportement) et réévalués. | Gérer les outils comme une chaîne d'approvisionnement (signatures, retrait rapide). |
+| 5 — Optimisé | L'écosystème d'outils est géré comme une chaîne d'approvisionnement : inventaire complet, signatures vérifiées, retrait rapide en cas de compromission. | — |
+
+#### AGENT.3.2 — Les échanges entre agents sont-ils authentifiés et les défaillances en cascade sont-elles limitées ?
+
+Criticité : Importante · Effort de mise en œuvre : Élevé  
+Preuves attendues : Schéma des échanges entre agents, mécanisme d'authentification, limites (nombre d'appels, coût, durée), coupe-circuits.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | Les agents s'échangent des messages sans authentification ni limite ; une erreur se propage librement. | Cartographier les échanges entre agents. |
+| 2 — Reproductible | Les échanges sont connus mais non authentifiés ; quelques limites ponctuelles existent. | Authentifier les échanges et poser des limites et des coupe-circuits. |
+| 3 — Défini | Les échanges entre agents sont authentifiés et validés ; des limites (appels, coût, durée) et des coupe-circuits bloquent les boucles. | Surveiller les flux et simuler des défaillances en cascade. |
+| 4 — Maîtrisé | Les flux entre agents sont surveillés ; les défaillances en cascade sont simulées et les coupe-circuits testés. | Revoir l'architecture et les limites à partir des incidents et des mesures. |
+| 5 — Optimisé | L'architecture multi-agents est revue après chaque incident et les limites ajustées selon les mesures. | — |
+
+### AGENT.4 — Supervision humaine et contrôle des agents
+
+Validation humaine non manipulable, surveillance du comportement des agents et arrêt d'urgence.
+
+*Références : OWASP_AGENTIC ASI09, ASI10 · ISO42001 A.9 · NIST_AI_RMF MANAGE 2.4*
+
+#### AGENT.4.1 — Les personnes qui valident les actions des agents disposent-elles d'informations fiables pour ne pas être manipulées ?
+
+Criticité : Importante · Effort de mise en œuvre : Faible  
+Preuves attendues : Écrans de validation (action exacte, paramètres, source), consignes aux valideurs, journaux d'approbation.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | La personne valide sur la seule base du résumé rédigé par l'agent. | Identifier les décisions où un humain valide une action proposée par un agent. |
+| 2 — Reproductible | L'action est affichée, mais sans ses paramètres exacts ni l'origine de la demande. | Afficher l'action exacte, ses paramètres et son origine, sans passer par le résumé de l'agent. |
+| 3 — Défini | L'action exacte, ses paramètres et l'origine de la demande sont affichés de façon non modifiable par l'agent ; les valideurs sont sensibilisés. | Journaliser les validations et les contrôler par échantillonnage. |
+| 4 — Maîtrisé | Les validations sont journalisées et contrôlées par échantillonnage ; les tentatives de manipulation sont analysées. | Améliorer le processus à partir des erreurs et d'exercices de manipulation. |
+| 5 — Optimisé | Le processus de validation est amélioré à partir des erreurs constatées et des exercices de manipulation. | — |
+
+#### AGENT.4.2 — Le comportement des agents est-il surveillé, avec la possibilité de les arrêter immédiatement (arrêt d'urgence) ?
+
+Criticité : Importante · Effort de mise en œuvre : Moyen  
+Preuves attendues : Tableaux de bord de surveillance des agents, règles d'alerte, procédure et test de l'arrêt d'urgence.
+
+| Niveau | Situation constatée | Recommandation pour passer au niveau suivant |
+|---|---|---|
+| 1 — Initial | Les agents agissent sans surveillance et aucun moyen rapide de les arrêter n'est prévu. | Définir qui peut arrêter un agent et comment. |
+| 2 — Reproductible | Un arrêt manuel est possible mais lent ; la surveillance est occasionnelle. | Surveiller les actions des agents et documenter un arrêt d'urgence. |
+| 3 — Défini | Le comportement des agents est surveillé (actions, volumes, écarts à l'objectif) et un arrêt d'urgence documenté existe. | Déclencher des alertes ou un arrêt automatique sur comportement anormal, et tester l'arrêt d'urgence. |
+| 4 — Maîtrisé | Les comportements anormaux déclenchent des alertes, voire un arrêt automatique ; l'arrêt d'urgence est testé régulièrement. | Ajuster les seuils à partir des incidents et des retours d'expérience. |
+| 5 — Optimisé | Les seuils de surveillance et d'arrêt sont ajustés à partir des incidents et des retours d'expérience. | — |
+
+---
+
+<a id="d7"></a>
+## D7 — Opérations & résilience (OPS)
 
 Exploitation sécurisée des systèmes IA : accès, surveillance, disponibilité, incidents.
 
@@ -714,7 +850,7 @@ Preuves attendues : Tableaux de bord de surveillance des modèles, seuils d'aler
 
 Quotas, limitation de débit, maîtrise des coûts et plans de continuité des services IA.
 
-*Références : OWASP_LLM LLM10 · ISO27001 A.8.6, A.5.30 · NIST_600_1 Environmental Impacts*
+*Références : OWASP_LLM LLM06 · ISO27001 A.8.6, A.5.30 · NIST_600_1 Environmental Impacts*
 
 #### OPS.3.1 — Des limites (quotas, limitation de débit, taille des requêtes) protègent-elles contre la consommation excessive de ressources ?
 
@@ -776,8 +912,8 @@ Preuves attendues : Canal de signalement (bouton, formulaire), statistiques des 
 
 ---
 
-<a id="d7"></a>
-## D7 — IA digne de confiance (TRUST)
+<a id="d8"></a>
+## D8 — IA digne de confiance (TRUST)
 
 Transparence, équité, supervision humaine et fiabilité des systèmes IA.
 
@@ -881,7 +1017,7 @@ Preuves attendues : Procédure d'arrêt d'urgence (kill switch), responsables d�
 
 Maîtrise des hallucinations (confabulation), validation des réponses, sources vérifiables.
 
-*Références : OWASP_LLM LLM09 · NIST_600_1 Confabulation, Information Integrity · NIST_AI_RMF MEASURE 2.5*
+*Références : OWASP_LLM LLM07 · NIST_600_1 Confabulation, Information Integrity · NIST_AI_RMF MEASURE 2.5*
 
 #### TRUST.4.1 — Des mesures limitent-elles les hallucinations et la désinformation produites par les systèmes IA ?
 
@@ -911,8 +1047,8 @@ Preuves attendues : Critères d'exactitude, jeux d'évaluation de référence, r
 
 ---
 
-<a id="d8"></a>
-## D8 — Culture & amélioration continue (PEOPLE)
+<a id="d9"></a>
+## D9 — Culture & amélioration continue (PEOPLE)
 
 Compétences, usage responsable de l'IA par les collaborateurs, audit et amélioration.
 

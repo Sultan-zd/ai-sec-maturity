@@ -23,7 +23,7 @@ les deux contrats décrits ici. Toute modification d'un contrat se décide en é
 |---|---|---|
 | Corriger une faute, reformuler une question | Oui | Nouvelle version **mineure** (1.0.0 → 1.1.0) |
 | Ajouter une question, un sous-domaine, un domaine ; changer des poids | Oui, en équipe | Nouvelle version (1.x → 2.0.0) : les poids et les scores changent |
-| Ajouter ou renommer un **champ** | En équipe | Modifier d'abord le schéma, dans le même commit que les données |
+| Ajouter ou renommer un **champ** | En équipe | Modifier d'abord le schéma, dans le même commit que les données (ex. `sectorProfiles`, ajouté en v2.0.0) |
 | Réutiliser un code de question pour une autre question | **Non** | Les codes (ex. `LLM.1.1`) sont la clé utilisée par le labo |
 | Écrire des résultats de mesure dans le référentiel | **Non** | Les mesures concernent **une évaluation** : elles passent par l'API (§ 2) |
 

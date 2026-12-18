@@ -41,7 +41,7 @@ class ReportIntegrationTest {
     @Test
     void generatesReadablePdfReport() throws Exception {
         String admin = api.adminToken();
-        String orgId = api.createOrganization(admin, "Clinique Atlas");
+        String orgId = api.createOrganization(admin, "Clinique Atlas", "BANKING_FINANCE");
         String orgUser = api.createUserAndLogin(admin, "ORG_USER", orgId);
         String base = "/api/v1/assessments/" + api.body(api.post(orgUser, "/api/v1/assessments",
                 Map.of("organizationId", orgId, "title", "Rapport de test", "scope", "Chatbot patients")))

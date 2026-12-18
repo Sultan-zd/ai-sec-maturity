@@ -1760,6 +1760,20 @@
         "followUpActions": []
       },
       {
+        "questionCode": "PEOPLE.2.1",
+        "questionText": "Une charte d'usage de l'IA générative définit-elle les outils autorisés et les usages interdits ?",
+        "domainCode": "PEOPLE",
+        "subdomainCode": "PEOPLE.2",
+        "currentLevel": 2,
+        "targetLevel": 3,
+        "criticality": 3,
+        "effort": "LOW",
+        "priority": 15,
+        "horizon": "QUICK_WIN",
+        "action": "Rédiger et faire approuver une charte d'usage de l'IA générative.",
+        "followUpActions": []
+      },
+      {
         "questionCode": "DATA.2.2",
         "questionText": "Des mesures empêchent-elles l'envoi de données sensibles vers des services IA externes non autorisés ?",
         "domainCode": "DATA",
@@ -2236,20 +2250,6 @@
         "followUpActions": []
       },
       {
-        "questionCode": "PEOPLE.2.1",
-        "questionText": "Une charte d'usage de l'IA générative définit-elle les outils autorisés et les usages interdits ?",
-        "domainCode": "PEOPLE",
-        "subdomainCode": "PEOPLE.2",
-        "currentLevel": 2,
-        "targetLevel": 3,
-        "criticality": 3,
-        "effort": "LOW",
-        "priority": 15,
-        "horizon": "LONG_TERM",
-        "action": "Rédiger et faire approuver une charte d'usage de l'IA générative.",
-        "followUpActions": []
-      },
-      {
         "questionCode": "OPS.4.2",
         "questionText": "Les utilisateurs peuvent-ils facilement signaler un comportement anormal d'un système IA ?",
         "domainCode": "OPS",
@@ -2305,7 +2305,9 @@
         "action": "Planifier un programme d'audit annuel.",
         "followUpActions": []
       }
-    ]
+    ],
+    "globalReliable": true,
+    "minCompletionPercent": 80
   },
   "evidenceRatePercent": 25.42,
   "roadmap": {
@@ -2392,6 +2394,20 @@
             "priority": 45,
             "horizon": "QUICK_WIN",
             "action": "Formaliser une matrice RACI couvrant conception, déploiement, risques et conformité.",
+            "followUpActions": []
+          },
+          {
+            "questionCode": "PEOPLE.2.1",
+            "questionText": "Une charte d'usage de l'IA générative définit-elle les outils autorisés et les usages interdits ?",
+            "domainCode": "PEOPLE",
+            "subdomainCode": "PEOPLE.2",
+            "currentLevel": 2,
+            "targetLevel": 3,
+            "criticality": 3,
+            "effort": "LOW",
+            "priority": 15,
+            "horizon": "QUICK_WIN",
+            "action": "Rédiger et faire approuver une charte d'usage de l'IA générative.",
             "followUpActions": []
           }
         ]
@@ -2889,20 +2905,6 @@
             "priority": 15,
             "horizon": "LONG_TERM",
             "action": "Rédiger des clauses types IA avec le service juridique.",
-            "followUpActions": []
-          },
-          {
-            "questionCode": "PEOPLE.2.1",
-            "questionText": "Une charte d'usage de l'IA générative définit-elle les outils autorisés et les usages interdits ?",
-            "domainCode": "PEOPLE",
-            "subdomainCode": "PEOPLE.2",
-            "currentLevel": 2,
-            "targetLevel": 3,
-            "criticality": 3,
-            "effort": "LOW",
-            "priority": 15,
-            "horizon": "LONG_TERM",
-            "action": "Rédiger et faire approuver une charte d'usage de l'IA générative.",
             "followUpActions": []
           },
           {

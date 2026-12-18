@@ -53,7 +53,7 @@ class AssessmentFlowIntegrationTest {
                 .andExpect(jsonPath("$.status").value("DRAFT"))
                 .andExpect(jsonPath("$.targets.GOV").value(3))
                 .andExpect(jsonPath("$.targets.LLM").value(4))
-                .andExpect(jsonPath("$.totalQuestions").value(59)));
+                .andExpect(jsonPath("$.totalQuestions").value(67)));
         String base = "/api/v1/assessments/" + assessment.get("id").asString();
 
         // 2. Erreurs de saisie
@@ -85,14 +85,15 @@ class AssessmentFlowIntegrationTest {
         JsonNode scoring = results.get("scoring");
         assertThat(scoring.get("completionPercent").asDouble()).isEqualTo(100.0);
         JsonNode llm = domain(scoring, "LLM");
-        // LLM.3 = (3×3 + 3×1)/6 = 2 ; brut LLM = (3+3+2+3)/4 = 2,75 → plafonné à 2,0 par LLM.3.2
-        assertThat(llm.get("rawScore").asDouble()).isEqualTo(2.75);
+        // LLM.3.1 n'est plus critique (rééquilibrage, c = 2) : LLM.3 = (2×3 + 3×1)/5 = 1,8 ;
+        // brut LLM = (3+3+1,8+3)/4 = 2,7 → plafonné à 2,0 par LLM.3.2 (toujours critique)
+        assertThat(llm.get("rawScore").asDouble()).isEqualTo(2.7);
         assertThat(llm.get("score").get("value").asDouble()).isEqualTo(2.0);
         assertThat(llm.get("cappedBy").asString()).isEqualTo("LLM.3.2");
         // Global = 3 − 0,15 × (3 − 2) = 2,85
         assertThat(scoring.get("global").get("value").asDouble()).isEqualTo(2.85);
-        // Indice de confiance : 9 réponses GOV prouvées sur 58 évaluées
-        assertThat(results.get("evidenceRatePercent").asDouble()).isEqualTo(15.52);
+        // Indice de confiance : 9 réponses GOV prouvées sur 66 évaluées (67 − TRUST.2.2 non applicable)
+        assertThat(results.get("evidenceRatePercent").asDouble()).isEqualTo(13.64);
 
         JsonNode recos = scoring.get("recommendations");
         assertThat(recos.size()).isEqualTo(8);                          // les 8 questions LLM sous la cible 4
@@ -139,7 +140,7 @@ class AssessmentFlowIntegrationTest {
         api.post(auditor, base + "/validate", null)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("VALIDATED"))
-                .andExpect(jsonPath("$.reviewedCount").value(59))
+                .andExpect(jsonPath("$.reviewedCount").value(67))
                 .andExpect(jsonPath("$.globalScore").value(3.0))
                 .andExpect(jsonPath("$.globalLevel").value(3));
         JsonNode audited = api.body(api.get(orgUser, base + "/results")).get("scoring");

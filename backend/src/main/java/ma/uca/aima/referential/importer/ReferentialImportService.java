@@ -18,6 +18,7 @@ import ma.uca.aima.referential.model.Question;
 import ma.uca.aima.referential.model.QuestionLevel;
 import ma.uca.aima.referential.model.Referential;
 import ma.uca.aima.referential.model.ScoringCap;
+import ma.uca.aima.referential.model.SectorProfile;
 import ma.uca.aima.referential.model.Source;
 import ma.uca.aima.referential.model.Subdomain;
 import ma.uca.aima.referential.model.SubdomainReference;
@@ -89,6 +90,9 @@ public class ReferentialImportService {
         }
         for (CapDoc c : rules.weakestLinkCaps()) {
             referential.addScoringCap(new ScoringCap(c.criticality(), c.answerLevel(), c.domainCap()));
+        }
+        for (var p : root.profiles()) {
+            referential.addSectorProfile(new SectorProfile(p.sector(), p.rationale(), p.weights()));
         }
 
         // Les questions sont regroupées par sous-domaine en conservant l'ordre des fichiers.

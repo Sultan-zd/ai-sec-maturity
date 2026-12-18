@@ -29,8 +29,8 @@ class ReferentialValidatorTest {
     @Test
     void officialReferentialIsValid() {
         assertThat(validator.validate(official)).isEmpty();
-        assertThat(official.root().domains()).hasSize(8);
-        assertThat(official.questions()).hasSize(59);
+        assertThat(official.root().domains()).hasSize(9);
+        assertThat(official.questions()).hasSize(67);
     }
 
     @Test
@@ -41,7 +41,7 @@ class ReferentialValidatorTest {
         domains.set(0, new DomainDoc(first.code(), first.order(), new BigDecimal("0.50"), first.name(),
                 first.description(), first.subdomains()));
         Root broken = new Root(root.code(), root.version(), root.name(), root.description(), root.sources(),
-                root.maturityLevels(), root.scoringRules(), domains);
+                root.maturityLevels(), root.scoringRules(), domains, root.sectorProfiles());
 
         assertThat(validator.validate(new Loaded(broken, official.questions())))
                 .anySatisfy(error -> assertThat(error).contains("somme des poids"));

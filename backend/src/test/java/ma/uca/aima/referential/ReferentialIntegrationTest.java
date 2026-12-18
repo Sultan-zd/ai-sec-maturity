@@ -50,11 +50,11 @@ class ReferentialIntegrationTest {
         assertThat(active.code()).isEqualTo("AIMA");
         assertThat(active.active()).isTrue();
         assertThat(active.maturityLevels()).hasSize(5);
-        assertThat(active.domains()).hasSize(8);
-        assertThat(active.domains().stream().mapToLong(d -> d.subdomains().size()).sum()).isEqualTo(29);
+        assertThat(active.domains()).hasSize(9);
+        assertThat(active.domains().stream().mapToLong(d -> d.subdomains().size()).sum()).isEqualTo(33);
         assertThat(active.domains().stream()
                 .flatMap(d -> d.subdomains().stream())
-                .mapToLong(sd -> sd.questions().size()).sum()).isEqualTo(59);
+                .mapToLong(sd -> sd.questions().size()).sum()).isEqualTo(67);
         assertThat(active.domains().getFirst().subdomains().getFirst().references())
                 .containsKey("ISO42001");
     }
@@ -81,7 +81,7 @@ class ReferentialIntegrationTest {
         api.get(api.adminToken(), "/api/v1/referentials/active")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value("AIMA"))
-                .andExpect(jsonPath("$.domains.length()").value(8))
+                .andExpect(jsonPath("$.domains.length()").value(9))
                 .andExpect(jsonPath("$.domains[4].code").value("LLM"));
     }
 

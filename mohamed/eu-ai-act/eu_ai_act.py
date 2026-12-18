@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
-REFERENTIAL_PATH = REPO_ROOT / "referential" / "referentiel-v1.json"
+REFERENTIAL_PATH = next((REPO_ROOT / "referential").glob("referentiel-*.json"))  # fichier unique (referentiel-v2.json depuis la v2.0.0)
 DEFAULT_REPORT_PATH = SCRIPT_DIR / "eu-ai-act-report.md"
 
 

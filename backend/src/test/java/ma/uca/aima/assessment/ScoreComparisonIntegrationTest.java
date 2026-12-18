@@ -42,7 +42,7 @@ class ScoreComparisonIntegrationTest {
         String base = "/api/v1/assessments/" + api.body(api.post(orgUser, "/api/v1/assessments",
                 Map.of("organizationId", orgId, "title", "Fourchette"))).get("id").asString();
 
-        // 59 réponses au niveau 3 ; seules les 9 questions GOV sont appuyées par une preuve
+        // 67 réponses au niveau 3 ; seules les 9 questions GOV sont appuyées par une preuve
         for (String code : questionCodes(admin)) {
             Map<String, Object> answer = code.startsWith("GOV")
                     ? Map.of("level", 3, "evidence", "Politique IA v1.pdf") : Map.of("level", 3);
@@ -67,7 +67,7 @@ class ScoreComparisonIntegrationTest {
         // GOV = 3 ; tous les autres domaines = 1 → 0,15 × 3 + 0,85 × 1 = 1,30
         assertThat(c.get("proven").get("value").asDouble()).isEqualTo(1.30);
         assertThat(c.get("provenAnswers").asInt()).isEqualTo(10);        // 9 GOV + LLM.1.1
-        assertThat(c.get("evaluatedAnswers").asInt()).isEqualTo(59);
+        assertThat(c.get("evaluatedAnswers").asInt()).isEqualTo(67);
 
         JsonNode llm = domain(c, "LLM");
         assertThat(llm.get("declared").asDouble()).isEqualTo(3.0);

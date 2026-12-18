@@ -55,7 +55,7 @@ Enfin, on **teste** le tout sur une entreprise fictive réaliste (livrable 5).
 | # | Livrable demandé | Où dans le projet |
 |---|---|---|
 | 1 | Analyse comparative des normes | `docs/01-analyse-comparative.md` |
-| 2 | Modèle de maturité (domaines / sous-domaines) | `docs/02-modele-maturite.md` + `referential/referentiel-v1.json` |
+| 2 | Modèle de maturité (domaines / sous-domaines) | `docs/02-modele-maturite.md` + `referential/referentiel-v2.json` |
 | 3 | Grille d'audit + questionnaire | `docs/03-grille-audit.md` + questions dans le JSON |
 | 4 | Application web de scoring et visualisation | `backend/` (Java) + `frontend/` (React) |
 | 5 | Expérimentation sur un cas d'entreprise | `docs/05-etude-de-cas.md` + données de démo |
@@ -76,7 +76,7 @@ Enfin, on **teste** le tout sur une entreprise fictive réaliste (livrable 5).
 | Conteneurs | **Docker + Docker Compose** | Lancer tout le projet en une commande |
 | Qualité | **GitHub Actions** (CI), Checkstyle/Spotless | Build + tests automatiques à chaque commit |
 
-Le **référentiel est séparé du code** (`referential/referentiel-v1.json`) : il est
+Le **référentiel est séparé du code** (`referential/referentiel-v2.json`) : il est
 chargé en base au démarrage. On peut donc faire évoluer les questions et les poids
 sans recompiler l'application — c'est ainsi que travaillent les vrais outils GRC
 (Gouvernance, Risques, Conformité).
