@@ -97,7 +97,7 @@ class AssessmentFlowIntegrationTest {
         JsonNode recos = scoring.get("recommendations");
         assertThat(recos.size()).isEqualTo(8);                          // les 8 questions LLM sous la cible 4
         assertThat(recos.get(0).get("questionCode").asString()).isEqualTo("LLM.3.2");
-        assertThat(recos.get(0).get("priority").asDouble()).isEqualTo(135.0);
+        assertThat(recos.get(0).get("priority").asDouble()).isEqualTo(72.0);   // 900 × poids LLM 0,08
         assertThat(recos.get(0).get("horizon").asString()).isEqualTo("QUICK_WIN");
 
         api.get(orgUser, base + "/roadmap")
