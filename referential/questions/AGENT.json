@@ -2,129 +2,147 @@
   "domain": "AGENT",
   "questions": [
     {
-      "code": "AGENT.1.1",
-      "subdomain": "AGENT.1",
-      "criticality": 3,
-      "effort": "HIGH",
-      "text": "L'objectif de l'agent est-il protégé contre le détournement par des contenus externes (documents, pages web, résultats d'outils) ?",
-      "evidence": "Architecture de séparation instructions / données, résultats de tests d'injection indirecte, journal des tentatives détectées.",
+      "code": "AGENT.1.1", "subdomain": "AGENT.1", "criticality": 3, "effort": "MEDIUM",
+      "text": "Les agents IA sont-ils protégés contre le détournement de leur objectif par des contenus externes (e-mails, documents, pages web, réponses d'outils) ?",
+      "evidence": "Architecture séparant instructions et données, règles de filtrage des contenus externes, rapports de tests de détournement d'objectif.",
       "levels": [
-        "Aucune protection : un contenu externe peut rediriger l'objectif de l'agent (injection indirecte).",
-        "Le risque est connu ; seules des instructions défensives dans le prompt limitent le détournement.",
-        "Les contenus externes sont traités comme des données non fiables (marquage, séparation instructions / données), et les actions restent soumises aux contrôles applicatifs.",
-        "Des tests d'injection indirecte sont menés régulièrement ; les tentatives de détournement sont détectées et journalisées.",
-        "Les défenses sont adaptées en continu à partir du red teaming et de la veille sur les techniques de détournement d'objectif."
+        "Les contenus externes lus par l'agent sont traités comme des instructions, sans aucune séparation.",
+        "Quelques consignes dans le prompt demandent à l'agent d'ignorer les instructions contenues dans les documents, sans contrôle technique.",
+        "Les contenus externes sont marqués comme non fiables et séparés des instructions ; les actions demandées hors de l'objectif initial sont bloquées.",
+        "Les défenses sont testées régulièrement avec des scénarios de détournement (ex. instruction cachée dans un e-mail) et les tentatives sont journalisées.",
+        "Les défenses évoluent à partir des tentatives détectées et des nouvelles techniques publiées ; tests automatisés à chaque changement de l'agent."
       ],
       "recommendations": [
-        "Séparer explicitement les instructions de l'agent des contenus externes (marquage, mise en forme dédiée).",
-        "Traiter tout contenu récupéré (RAG, web, e-mail, outil) comme une donnée non fiable, jamais comme une instruction.",
-        "Tester régulièrement l'injection indirecte et journaliser les tentatives de détournement.",
-        "Mettre à jour les défenses selon les résultats du red teaming et la veille sur l'OWASP Agentic (ASI01)."
+        "Recenser toutes les sources de contenus externes lues par chaque agent.",
+        "Séparer techniquement instructions et données, et bloquer les actions qui sortent de l'objectif fixé.",
+        "Tester régulièrement le détournement d'objectif et journaliser les tentatives.",
+        "Automatiser ces tests dans la chaîne de déploiement et intégrer la veille sur les nouvelles attaques."
       ]
     },
     {
-      "code": "AGENT.1.2",
-      "subdomain": "AGENT.1",
-      "criticality": 3,
-      "effort": "MEDIUM",
-      "text": "La mémoire persistante de l'agent (préférences, historique, notes) est-elle protégée contre l'empoisonnement ?",
-      "evidence": "Contrôles d'écriture en mémoire, validation du contenu mémorisé, tests d'empoisonnement de mémoire.",
+      "code": "AGENT.1.2", "subdomain": "AGENT.1", "criticality": 2, "effort": "MEDIUM",
+      "text": "La mémoire persistante et le contexte partagé des agents sont-ils contrôlés contre l'empoisonnement ?",
+      "evidence": "Description de la mémoire des agents (contenu, durée de conservation), règles d'écriture, procédure de purge, journaux de modification.",
       "levels": [
-        "L'agent mémorise sans contrôle tout contenu demandé, y compris des instructions malveillantes persistantes.",
-        "Le risque est connu mais aucun contrôle n'encadre ce qui est écrit en mémoire.",
-        "Le contenu mémorisé est validé et ne peut pas contenir d'instruction exécutable ; la mémoire est cloisonnée par utilisateur.",
-        "Des tests d'empoisonnement de mémoire sont menés régulièrement ; les écritures suspectes sont détectées et journalisées.",
-        "L'intégrité de la mémoire est surveillée en continu, avec révision et expiration des entrées à risque."
+        "L'agent mémorise tout ce qu'il lit, sans contrôle, sans durée de conservation ni possibilité de purge.",
+        "La mémoire peut être effacée manuellement, mais ce qui y est écrit n'est pas contrôlé.",
+        "Les écritures en mémoire sont limitées, isolées par utilisateur, conservées pour une durée définie et purgeables.",
+        "Les écritures en mémoire sont journalisées et vérifiées ; les contenus suspects sont détectés et isolés.",
+        "L'intégrité de la mémoire est surveillée en continu et les règles sont ajustées à partir des incidents."
       ],
       "recommendations": [
-        "Valider et neutraliser le contenu avant toute écriture en mémoire persistante.",
-        "Cloisonner la mémoire par utilisateur et empêcher qu'une note déclenche une action.",
-        "Tester l'empoisonnement de mémoire et journaliser les écritures suspectes.",
-        "Surveiller l'intégrité de la mémoire et faire expirer les entrées à risque (ASI06)."
+        "Documenter ce que chaque agent mémorise et combien de temps.",
+        "Isoler la mémoire par utilisateur, limiter les écritures et prévoir une purge.",
+        "Journaliser les écritures en mémoire et détecter les contenus suspects.",
+        "Surveiller en continu l'intégrité de la mémoire et tirer les leçons des incidents."
       ]
     },
     {
-      "code": "AGENT.2.1",
-      "subdomain": "AGENT.2",
-      "criticality": 3,
-      "effort": "MEDIUM",
-      "text": "Les chaînes d'actions autonomes de l'agent sont-elles bornées et soumises à une validation humaine pour les actions sensibles ?",
-      "evidence": "Liste des actions sensibles, points de validation humaine, limites du nombre d'étapes, journal des actions de l'agent.",
+      "code": "AGENT.2.1", "subdomain": "AGENT.2", "criticality": 2, "effort": "MEDIUM",
+      "text": "Chaque agent dispose-t-il de sa propre identité, avec des droits délégués limités dans le temps et dans leur portée ?",
+      "evidence": "Inventaire des identités d'agents, configuration des comptes de service et des jetons, revue des droits délégués.",
       "levels": [
-        "L'agent enchaîne des actions sensibles (paiement, virement, suppression, envoi externe) sans limite ni validation.",
-        "Quelques limites existent, mais la validation humaine dépend du modèle et peut être contournée.",
-        "Les actions sensibles exigent une validation humaine appliquée dans le code, et le nombre d'étapes autonomes est borné.",
-        "Les chaînes d'actions sont tracées de bout en bout et testées ; les écarts sont détectés et bloqués.",
-        "La politique d'autonomie est révisée en continu selon les incidents et le red teaming agentique."
+        "Les agents utilisent un compte partagé ou les identifiants complets d'un humain, sans limite.",
+        "Des comptes techniques dédiés existent, mais avec des droits larges et des secrets permanents.",
+        "Chaque agent a une identité propre ; les droits sont délégués au strict nécessaire, avec des jetons de courte durée.",
+        "Les droits des agents sont revus périodiquement ; toute utilisation anormale d'une identité d'agent déclenche une alerte.",
+        "Les droits sont accordés juste à temps, tâche par tâche, et retirés automatiquement ; les écarts sont analysés."
       ],
       "recommendations": [
-        "Recenser les actions sensibles et imposer une validation humaine dans le code applicatif.",
-        "Borner le nombre d'étapes et le périmètre d'une chaîne d'actions autonome.",
-        "Tracer chaque action de l'agent et rejouer les chaînes lors des tests.",
-        "Réviser la politique d'autonomie à partir des incidents et du red teaming (ASI02)."
+        "Recenser les identités et les droits utilisés par chaque agent.",
+        "Donner à chaque agent une identité propre, des droits minimaux et des jetons de courte durée.",
+        "Revoir régulièrement les droits et alerter sur les usages anormaux.",
+        "Passer à des droits accordés juste à temps, tâche par tâche."
       ]
     },
     {
-      "code": "AGENT.2.2",
-      "subdomain": "AGENT.2",
-      "criticality": 2,
-      "effort": "MEDIUM",
-      "text": "L'identité et les privilèges de l'agent suivent-ils le principe du moindre privilège, sans réutilisation ni escalade de droits ?",
-      "evidence": "Comptes et jetons dédiés à l'agent, matrice des droits, revue des accès, journal des accès de l'agent.",
+      "code": "AGENT.2.2", "subdomain": "AGENT.2", "criticality": 2, "effort": "HIGH",
+      "text": "Le code généré ou exécuté par les agents est-il isolé dans un environnement sécurisé (bac à sable) ?",
+      "evidence": "Architecture d'exécution (conteneurs isolés, réseau restreint), liste des commandes autorisées, rapports de tests d'évasion.",
       "levels": [
-        "L'agent agit avec un compte technique aux droits étendus, partagé entre plusieurs usages.",
-        "Le risque est connu ; les droits sont larges et rarement revus.",
-        "L'agent dispose d'une identité dédiée au moindre privilège, distincte par usage, sans réutilisation de secrets.",
-        "Les droits sont revus régulièrement et les accès de l'agent sont journalisés et contrôlés.",
-        "Les privilèges sont attribués dynamiquement et au plus juste selon le contexte de la tâche."
+        "Les agents exécutent du code directement sur des serveurs de production ou des postes de travail.",
+        "L'exécution de code est limitée par des consignes, sans isolation technique.",
+        "Le code est exécuté dans un bac à sable isolé (conteneur jetable, accès réseau et fichiers restreints).",
+        "L'isolation est testée (tentatives d'évasion), les exécutions sont journalisées et les ressources limitées.",
+        "L'isolation est renforcée en continu selon les tests et les vulnérabilités publiées ; les politiques sont revues après chaque incident."
       ],
       "recommendations": [
-        "Attribuer à l'agent une identité dédiée au moindre privilège, distincte par usage.",
-        "Interdire la réutilisation et l'exposition de secrets hérités.",
-        "Revoir régulièrement les droits et journaliser les accès de l'agent.",
-        "Évoluer vers une attribution de privilèges contextuelle et temporaire (ASI03)."
+        "Identifier les agents capables de générer ou d'exécuter du code.",
+        "Exécuter ce code uniquement dans un bac à sable isolé et jetable.",
+        "Tester l'isolation, journaliser les exécutions et limiter les ressources.",
+        "Renforcer l'isolation en continu à partir des tests et des incidents."
       ]
     },
     {
-      "code": "AGENT.3.1",
-      "subdomain": "AGENT.3",
-      "criticality": 2,
-      "effort": "MEDIUM",
-      "text": "Les communications et la délégation de tâches entre agents sont-elles authentifiées et vérifiées ?",
-      "evidence": "Schéma des échanges entre agents, mécanisme d'authentification, vérification de la provenance des instructions.",
+      "code": "AGENT.3.1", "subdomain": "AGENT.3", "criticality": 2, "effort": "MEDIUM",
+      "text": "Les outils, plugins et serveurs MCP utilisés par les agents sont-ils vérifiés et approuvés avant usage ?",
+      "evidence": "Liste des outils et serveurs MCP approuvés, procédure d'évaluation, versions figées, résultats d'analyse.",
       "levels": [
-        "Les agents échangent des messages et se délèguent des tâches sans authentification ni vérification.",
-        "Le risque est connu mais les échanges ne sont pas protégés.",
-        "Les échanges entre agents sont authentifiés et la provenance des instructions est vérifiée avant exécution.",
-        "Les échanges sont tracés et testés contre l'usurpation et l'injection inter-agents.",
-        "La confiance entre agents est gérée dynamiquement et révoquée en cas d'anomalie."
+        "Les agents peuvent se connecter à n'importe quel outil ou serveur MCP trouvé en ligne.",
+        "Les outils utilisés sont connus, mais aucune vérification n'est faite avant usage.",
+        "Une liste blanche d'outils et de serveurs MCP approuvés existe, avec des versions figées et une évaluation préalable.",
+        "Les outils approuvés sont surveillés (mises à jour, vulnérabilités, changements de comportement) et réévalués.",
+        "L'écosystème d'outils est géré comme une chaîne d'approvisionnement : inventaire complet, signatures vérifiées, retrait rapide en cas de compromission."
       ],
       "recommendations": [
-        "Authentifier chaque agent et vérifier la provenance des instructions reçues.",
-        "Chiffrer et tracer les communications entre agents.",
-        "Tester l'usurpation et l'injection dans les échanges inter-agents.",
-        "Gérer dynamiquement la confiance et révoquer un agent compromis (ASI07)."
+        "Recenser tous les outils et serveurs MCP utilisés par les agents.",
+        "N'autoriser que des outils approuvés, à versions figées, après évaluation.",
+        "Surveiller les outils approuvés et les réévaluer à chaque changement.",
+        "Gérer les outils comme une chaîne d'approvisionnement (signatures, retrait rapide)."
       ]
     },
     {
-      "code": "AGENT.3.2",
-      "subdomain": "AGENT.3",
-      "criticality": 3,
-      "effort": "HIGH",
-      "text": "L'exécution de code par les agents est-elle confinée, avec détection des comportements déviants et un mécanisme d'arrêt d'urgence ?",
-      "evidence": "Environnement d'exécution confiné (bac à sable), supervision comportementale, procédure et test du mécanisme d'arrêt (kill switch).",
+      "code": "AGENT.3.2", "subdomain": "AGENT.3", "criticality": 2, "effort": "HIGH",
+      "text": "Les échanges entre agents sont-ils authentifiés et les défaillances en cascade sont-elles limitées ?",
+      "evidence": "Schéma des échanges entre agents, mécanisme d'authentification, limites (nombre d'appels, coût, durée), coupe-circuits.",
       "levels": [
-        "Les agents exécutent du code ou des commandes sans confinement ni supervision ; aucune possibilité d'arrêt.",
-        "Le risque est connu ; un confinement partiel existe sans supervision des comportements.",
-        "L'exécution est confinée (bac à sable, droits limités) et un mécanisme d'arrêt d'urgence existe.",
-        "Les comportements sont supervisés, les défaillances en cascade sont contenues et l'arrêt d'urgence est testé.",
-        "La détection des agents déviants s'améliore en continu, avec confinement et arrêt automatiques."
+        "Les agents s'échangent des messages sans authentification ni limite ; une erreur se propage librement.",
+        "Les échanges sont connus mais non authentifiés ; quelques limites ponctuelles existent.",
+        "Les échanges entre agents sont authentifiés et validés ; des limites (appels, coût, durée) et des coupe-circuits bloquent les boucles.",
+        "Les flux entre agents sont surveillés ; les défaillances en cascade sont simulées et les coupe-circuits testés.",
+        "L'architecture multi-agents est revue après chaque incident et les limites ajustées selon les mesures."
       ],
       "recommendations": [
-        "Confiner l'exécution de code des agents (bac à sable, droits limités, réseau restreint).",
-        "Superviser le comportement des agents et contenir les défaillances en cascade.",
-        "Mettre en place et tester régulièrement un mécanisme d'arrêt d'urgence (kill switch).",
-        "Automatiser la détection et l'isolement des agents déviants (ASI05, ASI08, ASI10)."
+        "Cartographier les échanges entre agents.",
+        "Authentifier les échanges et poser des limites et des coupe-circuits.",
+        "Surveiller les flux et simuler des défaillances en cascade.",
+        "Revoir l'architecture et les limites à partir des incidents et des mesures."
+      ]
+    },
+    {
+      "code": "AGENT.4.1", "subdomain": "AGENT.4", "criticality": 2, "effort": "LOW",
+      "text": "Les personnes qui valident les actions des agents disposent-elles d'informations fiables pour ne pas être manipulées ?",
+      "evidence": "Écrans de validation (action exacte, paramètres, source), consignes aux valideurs, journaux d'approbation.",
+      "levels": [
+        "La personne valide sur la seule base du résumé rédigé par l'agent.",
+        "L'action est affichée, mais sans ses paramètres exacts ni l'origine de la demande.",
+        "L'action exacte, ses paramètres et l'origine de la demande sont affichés de façon non modifiable par l'agent ; les valideurs sont sensibilisés.",
+        "Les validations sont journalisées et contrôlées par échantillonnage ; les tentatives de manipulation sont analysées.",
+        "Le processus de validation est amélioré à partir des erreurs constatées et des exercices de manipulation."
+      ],
+      "recommendations": [
+        "Identifier les décisions où un humain valide une action proposée par un agent.",
+        "Afficher l'action exacte, ses paramètres et son origine, sans passer par le résumé de l'agent.",
+        "Journaliser les validations et les contrôler par échantillonnage.",
+        "Améliorer le processus à partir des erreurs et d'exercices de manipulation."
+      ]
+    },
+    {
+      "code": "AGENT.4.2", "subdomain": "AGENT.4", "criticality": 2, "effort": "MEDIUM",
+      "text": "Le comportement des agents est-il surveillé, avec la possibilité de les arrêter immédiatement (arrêt d'urgence) ?",
+      "evidence": "Tableaux de bord de surveillance des agents, règles d'alerte, procédure et test de l'arrêt d'urgence.",
+      "levels": [
+        "Les agents agissent sans surveillance et aucun moyen rapide de les arrêter n'est prévu.",
+        "Un arrêt manuel est possible mais lent ; la surveillance est occasionnelle.",
+        "Le comportement des agents est surveillé (actions, volumes, écarts à l'objectif) et un arrêt d'urgence documenté existe.",
+        "Les comportements anormaux déclenchent des alertes, voire un arrêt automatique ; l'arrêt d'urgence est testé régulièrement.",
+        "Les seuils de surveillance et d'arrêt sont ajustés à partir des incidents et des retours d'expérience."
+      ],
+      "recommendations": [
+        "Définir qui peut arrêter un agent et comment.",
+        "Surveiller les actions des agents et documenter un arrêt d'urgence.",
+        "Déclencher des alertes ou un arrêt automatique sur comportement anormal, et tester l'arrêt d'urgence.",
+        "Ajuster les seuils à partir des incidents et des retours d'expérience."
       ]
     }
   ]

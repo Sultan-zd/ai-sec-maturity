@@ -6,7 +6,7 @@ Référentiel et plateforme web d'évaluation de la maturité des entreprises en
 **cybersécurité et gouvernance de l'intelligence artificielle**.
 
 Basé sur ISO/IEC 27001, 42001, 23894, 38507, NIST AI RMF, NIST AI 600-1 et
-OWASP Top 10 for LLM Applications (2026) et OWASP Top 10 for Agentic Applications (2026).
+OWASP Top 10 for LLM Applications.
 
 ## Structure du dépôt
 
@@ -18,7 +18,6 @@ PFS/
 ├── scripts/              Outil de validation du référentiel et scénario d'étude de cas
 ├── backend/              API Java 21 / Spring Boot 4 (port 8090)
 ├── frontend/             Interface React 19 / TypeScript (port 5173)
-├── redteam/              Labo red-team : chatbot vulnérable Atlas Assist (Python/FastAPI, port 8800)
 ├── .github/              Intégration continue (GitHub Actions) et Dependabot
 └── docker-compose.yml    Lancement complet : PostgreSQL + backend + frontend (Nginx)
 ```
@@ -29,7 +28,7 @@ PFS/
 2. [Analyse comparative des normes](docs/01-analyse-comparative.md)
 3. [Modèle de maturité et méthode de scoring](docs/02-modele-maturite.md)
 4. [Grille d'audit : méthodologie](docs/03-grille-audit.md)
-5. [Grille d'audit détaillée — 65 questions](docs/03b-grille-audit-detaillee.md)
+5. [Grille d'audit détaillée — 67 questions (v2.0.0)](docs/03b-grille-audit-detaillee.md)
 6. [Architecture du backend](docs/04-architecture-backend.md)
 7. [Évaluations, scoring et feuille de route](docs/05-evaluations-scoring.md)
 8. [Sécurité, mode audit et rapport PDF](docs/06-securite-audit-rapport.md)
@@ -39,6 +38,7 @@ PFS/
 12. [Synthèse, bilan et perspectives](docs/10-synthese.md)
 13. [Plan de soutenance et démonstration](docs/11-soutenance.md)
 14. [Contrats entre les modules (référentiel, API red-team)](docs/12-contrats-modules.md)
+15. [Référentiel v2.0.0 : OWASP 2026, agents IA, profils sectoriels (proposition)](docs/13-referentiel-v2.md)
 
 ## Modules de gouvernance et de preuve
 
@@ -95,7 +95,7 @@ Prérequis : Java 21 et Docker Desktop démarré.
 ```bash
 cd backend
 ./mvnw spring-boot:run    # API sur http://localhost:8090 — Swagger : /swagger-ui.html
-./mvnw test               # 39 tests unitaires + intégration (PostgreSQL via Testcontainers)
+./mvnw test               # 41 tests unitaires + intégration (PostgreSQL via Testcontainers)
 ```
 
 ## Comptes

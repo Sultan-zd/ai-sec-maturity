@@ -1,8 +1,8 @@
 import { Link, useSearchParams } from 'react-router'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Layers, Route, TrendingDown, TrendingUp } from 'lucide-react'
 import { useAssessments, useProgress } from '../api/hooks'
 import type { AssessmentSummary } from '../api/types'
-import { Card, ErrorBox, Field, Select, Spinner } from '../components/ui'
+import { Card, ErrorBox, Field, PageHeader, Select, Spinner } from '../components/ui'
 import { fmt2, fmtDate } from '../lib/format'
 
 /** Progression entre deux évaluations d'une même organisation : « avant → après ». */
@@ -28,13 +28,10 @@ export function ProgressPage() {
 
   return (
     <div className="space-y-6">
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-ink-2 hover:text-ink">
+      <Link to="/evaluations" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 transition hover:text-ink">
         <ArrowLeft className="size-4" aria-hidden />Toutes les évaluations
       </Link>
-      <div>
-        <h1 className="text-2xl font-semibold text-ink">Progression dans le temps</h1>
-        <p className="text-sm text-ink-2">Comparez deux évaluations de la même organisation (scores officiels).</p>
-      </div>
+      <PageHeader eyebrow="Pilotage" title="Progression dans le temps" description="Comparez deux évaluations de la même organisation (scores officiels)." />
 
       <Card>
         {assessments.isLoading && <Spinner />}
@@ -66,26 +63,26 @@ function ProgressView({ p }: { p: NonNullable<ReturnType<typeof useProgress>['da
   return (
     <>
       {!p.sameReferential && (
-        <p role="alert" className="rounded-md border border-[var(--status-warning)] p-3 text-sm text-ink">
+        <p role="alert" className="rounded-2xl border border-[color-mix(in_oklab,var(--status-warning)_55%,transparent)] bg-[color-mix(in_oklab,var(--status-warning)_9%,var(--surface))] p-4 text-sm text-ink">
           Les deux évaluations n'utilisent pas la même version du référentiel : seuls les domaines et questions communs sont comparés.
         </p>
       )}
       {(!p.fromReliable || !p.toReliable) && (
-        <p role="alert" className="rounded-md border border-[var(--status-warning)] p-3 text-sm text-ink">
+        <p role="alert" className="rounded-2xl border border-[color-mix(in_oklab,var(--status-warning)_55%,transparent)] bg-[color-mix(in_oklab,var(--status-warning)_9%,var(--surface))] p-4 text-sm text-ink">
           Au moins une évaluation est complétée à moins de 80 % : la variation du score global n'est qu'indicative.
         </p>
       )}
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Big label={p.from.title} value={fmt2(p.fromGlobal?.value)} />
-        <div className="flex flex-col items-center justify-center rounded-lg border border-line bg-surface p-4">
+        <div className="ring-gradient flex flex-col items-center justify-center rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-soft)]">
           <ArrowRight className="size-5 text-ink-3" aria-hidden />
           <Delta value={p.globalDelta} large />
         </div>
         <Big label={p.to.title} value={fmt2(p.toGlobal?.value)} />
       </div>
 
-      <Card title="Par domaine">
+      <Card title="Par domaine" icon={Layers}>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -96,7 +93,7 @@ function ProgressView({ p }: { p: NonNullable<ReturnType<typeof useProgress>['da
             </thead>
             <tbody>
               {p.domains.map((d) => (
-                <tr key={d.code} className="border-b border-line last:border-0">
+                <tr key={d.code} className="border-b border-line transition-colors last:border-0 hover:bg-surface-2">
                   <td className="px-2 py-1.5 text-ink">{d.code} <span className="text-ink-3">{d.name}</span></td>
                   <td className="px-2 py-1.5 text-right tabular-nums text-ink-2">{fmt2(d.from)}</td>
                   <td className="px-2 py-1.5 text-right tabular-nums text-ink">{fmt2(d.to)}</td>
@@ -109,13 +106,13 @@ function ProgressView({ p }: { p: NonNullable<ReturnType<typeof useProgress>['da
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card title={`Questions en progrès (${p.improved.length})`}>
+        <Card title={`Questions en progrès (${p.improved.length})`} icon={TrendingUp}>
           <Changes items={p.improved} />
         </Card>
-        <Card title={`Questions en recul (${p.regressed.length})`}>
+        <Card title={`Questions en recul (${p.regressed.length})`} icon={TrendingDown}>
           <Changes items={p.regressed} />
         </Card>
-        <Card title="Feuille de route">
+        <Card title="Feuille de route" icon={Route}>
           <p className="text-sm text-ink-2">
             {p.fromRecommendations} action(s) avant → {p.toRecommendations} après.
           </p>
@@ -133,7 +130,7 @@ const label = (a: AssessmentSummary) => `${a.title} — ${a.organizationName} ($
 
 function Big({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-4 text-center">
+    <div className="rounded-2xl border border-line bg-surface p-5 text-center shadow-[var(--shadow-soft)]">
       <div className="truncate text-xs font-medium uppercase tracking-wide text-ink-3" title={label}>{label}</div>
       <div className="mt-1 text-3xl font-semibold tabular-nums text-ink">{value} <span className="text-base text-ink-3">/ 5</span></div>
     </div>

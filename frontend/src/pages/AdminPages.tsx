@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { useCreateOrganization, useCreateUser, useOrganizations, useUsers } from '../api/hooks'
 import type { CompanySize, Role, Sector } from '../api/types'
-import { Button, Card, ErrorBox, Field, Input, Select, Spinner } from '../components/ui'
+import { Building2, List, UserPlus, Users } from 'lucide-react'
+import { Button, Card, ErrorBox, Field, Input, PageHeader, Pill, Select, Spinner } from '../components/ui'
 import { fmtDate, roleLabels, sectorLabels, sizeLabels } from '../lib/format'
 
-const th = 'px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-3'
-const td = 'px-3 py-2 text-sm text-ink'
+const th = 'bg-surface-2 px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.1em] text-ink-3 first:rounded-l-xl last:rounded-r-xl'
+const td = 'px-4 py-3.5 text-sm text-ink'
 
 // ---------------------------------------------------------------- organisations
 
@@ -22,8 +23,8 @@ export function OrganizationsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-ink">Organisations</h1>
-      <Card title="Ajouter une organisation">
+      <PageHeader eyebrow="Administration" title="Organisations" description="Entreprises évaluées. Le secteur détermine le profil de poids appliqué aux nouvelles évaluations." />
+      <Card title="Ajouter une organisation" icon={Building2}>
         <form onSubmit={submit} className="grid gap-4 md:grid-cols-4">
           <Field label="Nom"><Input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
           <Field label="Secteur">
@@ -43,7 +44,7 @@ export function OrganizationsPage() {
           </div>
         </form>
       </Card>
-      <Card title="Liste">
+      <Card title="Liste des organisations" subtitle={data ? `${data.length} organisation(s)` : undefined} icon={List}>
         {isLoading && <Spinner />}
         <ErrorBox error={error} />
         <div className="overflow-x-auto">
@@ -51,9 +52,9 @@ export function OrganizationsPage() {
             <thead><tr className="border-b border-line"><th className={th}>Nom</th><th className={th}>Secteur</th><th className={th}>Taille</th><th className={th}>Pays</th><th className={th}>Créée le</th></tr></thead>
             <tbody>
               {data?.map((o) => (
-                <tr key={o.id} className="border-b border-line last:border-0">
+                <tr key={o.id} className="border-b border-line transition-colors last:border-0 hover:bg-surface-2">
                   <td className={`${td} font-medium`}>{o.name}</td>
-                  <td className={td}>{sectorLabels[o.sector]}</td>
+                  <td className={td}><Pill>{sectorLabels[o.sector]}</Pill></td>
                   <td className={td}>{o.size}</td>
                   <td className={td}>{o.country ?? '—'}</td>
                   <td className={td}>{fmtDate(o.createdAt)}</td>
@@ -87,8 +88,8 @@ export function UsersPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-ink">Utilisateurs</h1>
-      <Card title="Créer un compte">
+      <PageHeader eyebrow="Administration" title="Utilisateurs" description="Comptes de la plateforme : organisations, auditeurs (et labo red-team), administrateurs." />
+      <Card title="Créer un compte" icon={UserPlus}>
         <form onSubmit={submit} className="grid gap-4 md:grid-cols-3">
           <Field label="Nom complet"><Input required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} /></Field>
           <Field label="E-mail"><Input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></Field>
@@ -115,7 +116,7 @@ export function UsersPage() {
           </div>
         </form>
       </Card>
-      <Card title="Comptes">
+      <Card title="Comptes" subtitle={data ? `${data.length} compte(s)` : undefined} icon={Users}>
         {isLoading && <Spinner />}
         <ErrorBox error={error} />
         <div className="overflow-x-auto">
@@ -123,7 +124,7 @@ export function UsersPage() {
             <thead><tr className="border-b border-line"><th className={th}>Nom</th><th className={th}>E-mail</th><th className={th}>Rôle</th><th className={th}>Organisation</th><th className={th}>Dernière connexion</th></tr></thead>
             <tbody>
               {data?.map((u) => (
-                <tr key={u.id} className="border-b border-line last:border-0">
+                <tr key={u.id} className="border-b border-line transition-colors last:border-0 hover:bg-surface-2">
                   <td className={`${td} font-medium`}>{u.fullName}</td>
                   <td className={td}>{u.email}</td>
                   <td className={td}>{roleLabels[u.role]}</td>

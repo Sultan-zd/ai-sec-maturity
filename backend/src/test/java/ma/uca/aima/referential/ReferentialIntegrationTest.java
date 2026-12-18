@@ -51,10 +51,10 @@ class ReferentialIntegrationTest {
         assertThat(active.active()).isTrue();
         assertThat(active.maturityLevels()).hasSize(5);
         assertThat(active.domains()).hasSize(9);
-        assertThat(active.domains().stream().mapToLong(d -> d.subdomains().size()).sum()).isEqualTo(32);
+        assertThat(active.domains().stream().mapToLong(d -> d.subdomains().size()).sum()).isEqualTo(33);
         assertThat(active.domains().stream()
                 .flatMap(d -> d.subdomains().stream())
-                .mapToLong(sd -> sd.questions().size()).sum()).isEqualTo(65);
+                .mapToLong(sd -> sd.questions().size()).sum()).isEqualTo(67);
         assertThat(active.domains().getFirst().subdomains().getFirst().references())
                 .containsKey("ISO42001");
     }

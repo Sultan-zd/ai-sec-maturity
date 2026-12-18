@@ -13,6 +13,8 @@ export interface ChartColors {
   ink2: string
   ink3: string
   surface: string
+  brand: string
+  accent: string
 }
 
 function read(): ChartColors {
@@ -26,6 +28,8 @@ function read(): ChartColors {
     ink2: v('--ink-2'),
     ink3: v('--ink-3'),
     surface: v('--surface'),
+    brand: v('--brand'),
+    accent: v('--accent'),
   }
 }
 
@@ -35,7 +39,13 @@ export function useChartColors(): ChartColors {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     const update = () => setColors(read())
     media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
+    // Thème forcé par l'utilisateur (bouton clair / sombre) : attribut data-theme sur <html>
+    const observer = new MutationObserver(update)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => {
+      media.removeEventListener('change', update)
+      observer.disconnect()
+    }
   }, [])
   return colors
 }

@@ -12,7 +12,7 @@ Référentiel AIMA v1
 ```
 
 La définition « machine » du modèle se trouve dans
-[`referential/referentiel-v1.json`](../referential/referentiel-v1.json) — c'est ce
+[`referential/referentiel-v2.json`](../referential/referentiel-v2.json) — c'est ce
 fichier que la plateforme chargera en base de données.
 
 ## 2. Les 5 niveaux de maturité
@@ -27,26 +27,23 @@ Inspirés de CMMI et de l'ISO/IEC 33020 (évaluation des processus), adaptés à
 | **4** | **Maîtrisé** | Pratiques mesurées par des indicateurs, contrôlées, auditées. | KPI suivis ; audits internes ; tests automatisés. |
 | **5** | **Optimisé** | Amélioration continue fondée sur les mesures, veille et innovation. | Retours d'expérience intégrés ; red teaming continu ; benchmark sectoriel. |
 
-## 3. Les 9 domaines et 32 sous-domaines
+## 3. Les 9 domaines et 33 sous-domaines (référentiel v2.0.0)
 
 | Domaine | Sous-domaines | Poids |
 |---|---|---|
 | **D1 — Gouvernance & stratégie IA** (GOV) | GOV.1 Stratégie et politique IA · GOV.2 Rôles, responsabilités et redevabilité · GOV.3 Inventaire et classification des systèmes IA · GOV.4 Conformité légale et réglementaire | 15 % |
-| **D2 — Gestion des risques IA** (RISK) | RISK.1 Méthodologie d'appréciation des risques IA · RISK.2 Analyse d'impact des systèmes IA · RISK.3 Traitement et suivi des risques | 15 % |
-| **D3 — Données & vie privée** (DATA) | DATA.1 Qualité, provenance et traçabilité des données · DATA.2 Protection des données personnelles · DATA.3 Sécurité des données d'entraînement | 15 % |
-| **D4 — Sécurité du cycle de vie des modèles** (DEV) | DEV.1 Développement sécurisé des systèmes IA · DEV.2 Chaîne d'approvisionnement IA · DEV.3 Tests, validation et red teaming · DEV.4 Déploiement et gestion des changements | 15 % |
-| **D5 — Sécurité des applications LLM / GenAI** (LLM) | LLM.1 Injection de prompt et manipulation des entrées · LLM.2 Divulgation d'informations et gestion des sorties · LLM.3 Agentivité et permissions des agents · LLM.4 Sécurité RAG, vecteurs et embeddings | 8 % |
-| **D6 — Sécurité des agents IA autonomes** (AGENT) | AGENT.1 Intégrité de l'objectif et de la mémoire · AGENT.2 Autonomie, identité et supervision des actions · AGENT.3 Écosystème multi-agents et confinement | 7 % |
-| **D7 — Opérations & résilience** (OPS) | OPS.1 Gestion des identités et des accès · OPS.2 Surveillance et journalisation · OPS.3 Disponibilité et consommation des ressources · OPS.4 Gestion des incidents IA | 10 % |
-| **D8 — IA digne de confiance** (TRUST) | TRUST.1 Transparence et explicabilité · TRUST.2 Équité et gestion des biais · TRUST.3 Supervision humaine · TRUST.4 Fiabilité et désinformation | 10 % |
+| **D2 — Gestion des risques IA** (RISK) | RISK.1 Méthodologie d'appréciation des risques IA · RISK.2 Analyse d'impact des systèmes IA · RISK.3 Traitement et suivi des risques | 13 % |
+| **D3 — Données & vie privée** (DATA) | DATA.1 Qualité, provenance et traçabilité des données · DATA.2 Protection des données personnelles · DATA.3 Sécurité des données d'entraînement | 14 % |
+| **D4 — Sécurité du cycle de vie des modèles** (DEV) | DEV.1 Développement sécurisé des systèmes IA · DEV.2 Chaîne d'approvisionnement IA · DEV.3 Tests, validation et red teaming · DEV.4 Déploiement et gestion des changements | 12 % |
+| **D5 — Sécurité des applications LLM / GenAI** (LLM) | LLM.1 Injection de prompt et manipulation des entrées · LLM.2 Divulgation d'informations et gestion des sorties · LLM.3 Agentivité et permissions des agents · LLM.4 Sécurité RAG, vecteurs et embeddings | 15 % |
+| **D6 — Sécurité des agents IA** (AGENT) — *nouveau en v2* | AGENT.1 Objectifs, instructions et mémoire · AGENT.2 Identité, privilèges et exécution · AGENT.3 Écosystème d'outils et multi-agents · AGENT.4 Supervision humaine et contrôle des agents | 10 % |
+| **D7 — Opérations & résilience** (OPS) | OPS.1 Gestion des identités et des accès · OPS.2 Surveillance et journalisation · OPS.3 Disponibilité et consommation des ressources · OPS.4 Gestion des incidents IA | 8 % |
+| **D8 — IA digne de confiance** (TRUST) | TRUST.1 Transparence et explicabilité · TRUST.2 Équité et gestion des biais · TRUST.3 Supervision humaine · TRUST.4 Fiabilité et désinformation | 8 % |
 | **D9 — Culture & amélioration continue** (PEOPLE) | PEOPLE.1 Sensibilisation et formation · PEOPLE.2 Usage encadré de l'IA par les collaborateurs · PEOPLE.3 Audit interne et amélioration continue | 5 % |
 
-Le poids de 15 % du périmètre LLM/agentique a été scindé entre **LLM (8 %)** et le nouveau domaine
-**AGENT (7 %)** ; les sept autres poids, validés par AHP (voir `mohamed/ahp/`), sont inchangés. Cette
-répartition LLM ↔ AGENT reste **provisoire** et doit être confirmée par une nouvelle analyse AHP à 9 domaines.
-
-Les poids sont **paramétrables** par profil sectoriel (ex. une banque augmentera
-TRUST pour l'équité du scoring crédit ; une startup GenAI augmentera LLM).
+Depuis la v2.0.0, des **profils sectoriels** remplacent ces poids pour certains secteurs (banque, santé, secteur
+public, technologie) : voir [13-referentiel-v2.md](13-referentiel-v2.md). Le profil est figé dans l'évaluation à sa
+création. En v1 (8 domaines), les poids étaient 15/15/15/15/15/10/10/5 %.
 
 ## 4. Méthodologie de scoring
 

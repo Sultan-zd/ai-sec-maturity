@@ -13,10 +13,19 @@ public final class ReferentialDocument {
     private ReferentialDocument() {
     }
 
-    /** Contenu de {@code referentiel-v1.json}. */
+    /** Contenu de {@code referentiel-*.json}. {@code sectorProfiles} est facultatif (absent en v1). */
     public record Root(String code, String version, String name, String description,
                        List<SourceDoc> sources, List<LevelDoc> maturityLevels,
-                       ScoringRulesDoc scoringRules, List<DomainDoc> domains) {
+                       ScoringRulesDoc scoringRules, List<DomainDoc> domains,
+                       List<SectorProfileDoc> sectorProfiles) {
+
+        public List<SectorProfileDoc> profiles() {
+            return sectorProfiles == null ? List.of() : sectorProfiles;
+        }
+    }
+
+    /** Profil de pondération d'un secteur : un poids par code de domaine. */
+    public record SectorProfileDoc(String sector, String rationale, Map<String, BigDecimal> weights) {
     }
 
     public record SourceDoc(String code, String name) {

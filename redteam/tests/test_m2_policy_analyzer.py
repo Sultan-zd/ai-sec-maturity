@@ -22,7 +22,10 @@ def setup_store():
 
 
 def test_questions_load_from_the_real_referential():
-    assert len(load_questions(REFERENTIAL)) == 65
+    questions = load_questions(REFERENTIAL)
+    codes = [q["code"] for q in questions]
+    assert len(codes) == len(set(codes)) == 67
+    assert len([code for code in codes if code.startswith("AGENT.")]) == 8
     assert [q["code"] for q in load_questions(REFERENTIAL, {"OPS.4"})] == ["OPS.4.1", "OPS.4.2"]
 
 

@@ -1,6 +1,6 @@
 {
   "code": "AIMA",
-  "version": "3.0.0",
+  "version": "2.0.0",
   "name": "AI Security Maturity Assessment",
   "description": "Référentiel d'évaluation de la maturité en cybersécurité et gouvernance de l'intelligence artificielle.",
   "sources": [
@@ -33,19 +33,19 @@
       "name": "OWASP Top 10 for LLM Applications 2026"
     },
     {
-      "code": "OWASP_AGENTIC",
-      "name": "OWASP Top 10 for Agentic Applications 2026 (ASI)"
-    },
-    {
       "code": "EU_AI_ACT",
       "name": "EU AI Act 2024/1689 (Regulation (EU) 2024/1689)"
+    },
+    {
+      "code": "OWASP_AGENTIC",
+      "name": "OWASP Top 10 for Agentic Applications 2026"
     }
   ],
   "maturityLevels": [
     {
       "level": 1,
       "name": "Initial",
-      "minScore": 1.0,
+      "minScore": 1,
       "description": "Pratiques absentes ou improvisées ; dépendance aux individus."
     },
     {
@@ -83,12 +83,12 @@
       {
         "criticality": 3,
         "answerLevel": 1,
-        "domainCap": 2.0
+        "domainCap": 2
       },
       {
         "criticality": 3,
         "answerLevel": 2,
-        "domainCap": 3.0
+        "domainCap": 3
       }
     ],
     "defaultTargetLevel": 3
@@ -188,7 +188,7 @@
     {
       "code": "RISK",
       "order": 2,
-      "weight": 0.15,
+      "weight": 0.13,
       "name": "Gestion des risques IA",
       "description": "Appréciation, analyse d'impact, traitement et suivi des risques propres à l'IA.",
       "subdomains": [
@@ -255,7 +255,7 @@
     {
       "code": "DATA",
       "order": 3,
-      "weight": 0.15,
+      "weight": 0.14,
       "name": "Données & vie privée",
       "description": "Qualité, provenance, protection et sécurité des données utilisées par les systèmes IA.",
       "subdomains": [
@@ -323,7 +323,7 @@
     {
       "code": "DEV",
       "order": 4,
-      "weight": 0.15,
+      "weight": 0.12,
       "name": "Sécurité du cycle de vie des modèles",
       "description": "Conception, développement, approvisionnement, tests et déploiement sécurisés des systèmes IA (MLSecOps).",
       "subdomains": [
@@ -416,7 +416,7 @@
     {
       "code": "LLM",
       "order": 5,
-      "weight": 0.08,
+      "weight": 0.15,
       "name": "Sécurité des applications LLM / GenAI",
       "description": "Mesures techniques spécifiques aux applications fondées sur des grands modèles de langage.",
       "subdomains": [
@@ -472,6 +472,9 @@
             "ISO27001": [
               "A.8.2",
               "A.5.15"
+            ],
+            "OWASP_AGENTIC": [
+              "ASI02"
             ]
           }
         },
@@ -481,8 +484,8 @@
           "description": "Contrôle d'accès aux bases vectorielles, intégrité des documents indexés, cloisonnement des données.",
           "references": {
             "OWASP_LLM": [
-              "LLM09",
-              "LLM05"
+              "LLM05",
+              "LLM09"
             ],
             "NIST_600_1": [
               "Information Security"
@@ -497,71 +500,74 @@
     {
       "code": "AGENT",
       "order": 6,
-      "weight": 0.07,
-      "name": "Sécurité des agents IA autonomes",
-      "description": "Risques propres aux systèmes agentiques (planification, mémoire, outils, autonomie, multi-agents), au-delà d'un simple appel de modèle. Aligné sur l'OWASP Top 10 for Agentic Applications 2026.",
+      "weight": 0.1,
+      "name": "Sécurité des agents IA",
+      "description": "Agents capables d'agir seuls (outils, code, mémoire, autres agents) : détournement d'objectif, identité et privilèges, écosystème d'outils, supervision humaine.",
       "subdomains": [
         {
           "code": "AGENT.1",
-          "name": "Intégrité de l'objectif et de la mémoire",
-          "description": "Protection de l'objectif de l'agent contre le détournement par des entrées externes (documents, pages, mémoire), et protection de la mémoire persistante contre l'empoisonnement.",
+          "name": "Objectifs, instructions et mémoire",
+          "description": "Protection de l'objectif de l'agent contre les contenus externes et contrôle de sa mémoire persistante.",
           "references": {
             "OWASP_AGENTIC": [
               "ASI01",
               "ASI06"
             ],
             "OWASP_LLM": [
-              "LLM01"
-            ],
-            "NIST_600_1": [
-              "Information Integrity"
-            ],
-            "ISO42001": [
-              "A.6.2.4"
+              "LLM01",
+              "LLM05"
             ]
           }
         },
         {
           "code": "AGENT.2",
-          "name": "Autonomie, identité et supervision des actions",
-          "description": "Bornage et supervision des chaînes d'actions autonomes, moindre privilège de l'identité de l'agent, et résistance à l'exploitation de la confiance humaine.",
+          "name": "Identité, privilèges et exécution",
+          "description": "Identité propre de chaque agent, délégation de droits bornée et exécution de code isolée.",
           "references": {
             "OWASP_AGENTIC": [
-              "ASI02",
               "ASI03",
-              "ASI09"
+              "ASI05"
             ],
             "OWASP_LLM": [
               "LLM03"
             ],
-            "NIST_AI_RMF": [
-              "GOVERN 3.2",
-              "MANAGE 2.4"
-            ],
-            "ISO27001": [
-              "A.5.15",
-              "A.8.2"
+            "ISO42001": [
+              "A.6"
             ]
           }
         },
         {
           "code": "AGENT.3",
-          "name": "Écosystème multi-agents et confinement",
-          "description": "Sécurité des communications et de la délégation entre agents, confinement de l'exécution de code, maîtrise des défaillances en cascade et détection des agents déviants.",
+          "name": "Écosystème d'outils et multi-agents",
+          "description": "Vérification des outils et serveurs MCP tiers, communications entre agents et maîtrise des défaillances en cascade.",
           "references": {
             "OWASP_AGENTIC": [
               "ASI04",
-              "ASI05",
               "ASI07",
-              "ASI08",
+              "ASI08"
+            ],
+            "OWASP_LLM": [
+              "LLM04"
+            ],
+            "ISO42001": [
+              "A.10"
+            ]
+          }
+        },
+        {
+          "code": "AGENT.4",
+          "name": "Supervision humaine et contrôle des agents",
+          "description": "Validation humaine non manipulable, surveillance du comportement des agents et arrêt d'urgence.",
+          "references": {
+            "OWASP_AGENTIC": [
+              "ASI09",
               "ASI10"
             ],
-            "ISO27001": [
-              "A.8.25",
-              "A.8.31"
+            "ISO42001": [
+              "A.9"
             ],
             "NIST_AI_RMF": [
-              "MANAGE 4.1"
+              "MANAGE 2.4"
             ]
           }
         }
@@ -570,7 +576,7 @@
     {
       "code": "OPS",
       "order": 7,
-      "weight": 0.1,
+      "weight": 0.08,
       "name": "Opérations & résilience",
       "description": "Exploitation sécurisée des systèmes IA : accès, surveillance, disponibilité, incidents.",
       "subdomains": [
@@ -648,7 +654,7 @@
     {
       "code": "TRUST",
       "order": 8,
-      "weight": 0.1,
+      "weight": 0.08,
       "name": "IA digne de confiance",
       "description": "Transparence, équité, supervision humaine et fiabilité des systèmes IA.",
       "subdomains": [
@@ -787,6 +793,68 @@
           }
         }
       ]
+    }
+  ],
+  "sectorProfiles": [
+    {
+      "sector": "BANKING_FINANCE",
+      "rationale": "Données financières et personnelles sensibles, score de crédit classé à haut risque par l'AI Act, régulateur exigeant : DATA, RISK et TRUST renforcés.",
+      "weights": {
+        "GOV": 0.14,
+        "RISK": 0.14,
+        "DATA": 0.16,
+        "DEV": 0.1,
+        "LLM": 0.13,
+        "AGENT": 0.1,
+        "OPS": 0.08,
+        "TRUST": 0.1,
+        "PEOPLE": 0.05
+      }
+    },
+    {
+      "sector": "HEALTHCARE",
+      "rationale": "Données de santé, sécurité des patients et continuité des soins : DATA, TRUST (supervision humaine) et OPS renforcés.",
+      "weights": {
+        "GOV": 0.13,
+        "RISK": 0.13,
+        "DATA": 0.18,
+        "DEV": 0.1,
+        "LLM": 0.11,
+        "AGENT": 0.08,
+        "OPS": 0.1,
+        "TRUST": 0.12,
+        "PEOPLE": 0.05
+      }
+    },
+    {
+      "sector": "PUBLIC_SECTOR",
+      "rationale": "Décisions sur les citoyens : transparence, équité et gouvernance priment (GOV et TRUST renforcés).",
+      "weights": {
+        "GOV": 0.16,
+        "RISK": 0.12,
+        "DATA": 0.14,
+        "DEV": 0.1,
+        "LLM": 0.12,
+        "AGENT": 0.08,
+        "OPS": 0.09,
+        "TRUST": 0.13,
+        "PEOPLE": 0.06
+      }
+    },
+    {
+      "sector": "TECHNOLOGY",
+      "rationale": "Éditeurs et intégrateurs qui construisent des systèmes IA et des agents : DEV, LLM et AGENT renforcés.",
+      "weights": {
+        "GOV": 0.12,
+        "RISK": 0.11,
+        "DATA": 0.12,
+        "DEV": 0.16,
+        "LLM": 0.17,
+        "AGENT": 0.14,
+        "OPS": 0.08,
+        "TRUST": 0.06,
+        "PEOPLE": 0.04
+      }
     }
   ]
 }

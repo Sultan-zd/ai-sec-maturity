@@ -72,7 +72,9 @@ def main() -> int:
     ap.add_argument("--assessment", required=True)
     ap.add_argument("--email", default=os.getenv("AIMA_LAB_EMAIL", "auditeur@cabinet-audit.example"))
     ap.add_argument("--password", default=os.getenv("AIMA_LAB_PASSWORD"))
-    ap.add_argument("--dry-run", action="store_true")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", default=True)
+    mode.add_argument("--apply", dest="dry_run", action="store_false", help="Envoyer les décisions après validation humaine")
     a = ap.parse_args()
 
     data = json.loads(open(a.analysis, encoding="utf-8").read())

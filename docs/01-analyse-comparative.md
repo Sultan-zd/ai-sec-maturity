@@ -70,38 +70,29 @@ grille d'évaluation unique et opérationnelle.
 - **Apport pour AIMA** : couverture des risques **LLM / GenAI**.
 - **Limite** : volumineux, orienté actions, pas de scoring.
 
-### 2.7 OWASP Top 10 for LLM Applications (édition 2026)
+### 2.7 OWASP Top 10 for LLM Applications (édition 2026) et OWASP Top 10 for Agentic Applications 2026
+
+> Mise à jour v2.0.0 du référentiel : l'édition **2026** du Top 10 LLM (publiée le 4 août 2026) renumérote les
+> risques (ex. *Excessive Agency* passe de LLM06 à LLM03, *System Prompt Leakage* devient *Hidden Context
+> Exposure*, LLM08). Le **Top 10 agentique 2026** (ASI01 à ASI10, décembre 2025) est couvert par le nouveau
+> domaine AGENT. Voir [13-referentiel-v2.md](13-referentiel-v2.md).
+
 - **Nature** : liste communautaire des **10 vulnérabilités** les plus critiques des
-  applications LLM, publiée le 4 août 2026 (le classement s'appuie désormais sur des
-  données d'incidents réels).
-- **Contenu (2026)** : LLM01 Injection de prompt · LLM02 Divulgation d'informations
-  sensibles · LLM03 Agentivité excessive · LLM04 Chaîne d'approvisionnement ·
-  LLM05 Empoisonnement des données et du modèle · LLM06 Consommation non bornée ·
-  LLM07 Désinformation · LLM08 Exposition du contexte caché (ex-« fuite du prompt système ») ·
-  LLM09 Faiblesses des vecteurs et embeddings · LLM10 Gestion inappropriée des sorties.
-- **Changement 2025 → 2026** : 8 entrées sur 10 ont changé de rang ; l'agentivité excessive
-  passe de LLM06 à LLM03, et la fuite du prompt système est élargie en « exposition du contexte caché ».
+  applications LLM.
+- **Contenu** : LLM01 Injection de prompt · LLM02 Divulgation d'informations
+  sensibles · LLM03 Chaîne d'approvisionnement · LLM04 Empoisonnement des données et
+  du modèle · LLM05 Gestion inappropriée des sorties · LLM06 Agentivité excessive ·
+  LLM07 Fuite du prompt système · LLM08 Faiblesses des vecteurs et embeddings ·
+  LLM09 Désinformation · LLM10 Consommation non bornée.
 - **Apport pour AIMA** : niveau **technique** et concret, directement testable.
 - **Limite** : pas de gouvernance, pas de management.
-
-### 2.8 OWASP Top 10 for Agentic Applications (édition 2026, ASI)
-- **Nature** : premier référentiel OWASP dédié aux **systèmes agentiques** (agents qui
-  planifient, mémorisent, appellent des outils et agissent), publié le 9 décembre 2025.
-- **Contenu** : ASI01 Détournement d'objectif · ASI02 Abus d'outils · ASI03 Abus d'identité
-  et de privilèges · ASI04 Chaîne d'approvisionnement agentique · ASI05 Exécution de code
-  inattendue · ASI06 Empoisonnement de la mémoire et du contexte · ASI07 Communication
-  inter-agents non sécurisée · ASI08 Défaillances en cascade · ASI09 Exploitation de la
-  confiance humaine · ASI10 Agents déviants (« rogue »).
-- **Apport pour AIMA** : fonde le **domaine AGENT**, que l'OWASP LLM ne couvre qu'en partie
-  (LLM03). Directement testable par le labo red-team (attaques A9 à A12).
-- **Limite** : récent, pas de méthode de scoring.
 
 ## 3. Tableau comparatif
 
 | Critère | ISO 27001 | ISO 42001 | ISO 23894 | ISO 38507 | NIST AI RMF | NIST AI 600-1 | OWASP LLM |
 |---|---|---|---|---|---|---|---|
 | Éditeur | ISO/IEC | ISO/IEC | ISO/IEC | ISO/IEC | NIST (US) | NIST (US) | OWASP |
-| Année | 2022 | 2023 | 2023 | 2022 | 2023 | 2024 | 2025 |
+| Année | 2022 | 2023 | 2023 | 2022 | 2023 | 2024 | 2026 |
 | Type | Exigences | Exigences | Guide | Guide | Cadre | Profil | Liste de risques |
 | Certifiable | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Spécifique IA | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ (GenAI) | ✅ (LLM) |
@@ -135,7 +126,7 @@ précisément le vide que comble AIMA.
 ## 5. Matrice de correspondance (extrait)
 
 Chaque sous-domaine AIMA est rattaché aux exigences sources. La matrice complète
-est stockée dans `referential/referentiel-v1.json` (champ `references`) et sera
+est stockée dans `referential/referentiel-v2.json` (champ `references`) et sera
 affichée dans l'application.
 
 | Thème | ISO 27001 | ISO 42001 | NIST AI RMF | NIST 600-1 | OWASP LLM |

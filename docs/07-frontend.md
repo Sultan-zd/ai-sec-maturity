@@ -71,3 +71,19 @@ Captures : [évaluations](captures/evaluations.png) · [questionnaire](captures/
 Parcours automatisé dans Chrome (Puppeteer) : connexion, liste, réponse à une question,
 résultats, feuille de route, vue mobile, administration. **Aucune erreur dans la console,
 aucun débordement horizontal.** `npm run build` et `npm run lint` passent sans avertissement.
+
+## Refonte visuelle (v2)
+
+| Élément | Choix |
+|---|---|
+| Identité | Indigo (marque) et cyan (accent), dégradés discrets, logo bouclier-radar (`components/Brand.tsx`) |
+| Typographie | Space Grotesk (titres) et Inter (texte), hébergées localement via `@fontsource-variable` : la CSP de Nginx n'autorise que les ressources du site |
+| Thème | Clair, sombre ou système (`lib/theme.ts`, attribut `data-theme` sur `<html>`, choix mémorisé dans le navigateur) |
+| Système de design | Jetons CSS (`index.css`) et composants partagés (`components/ui.tsx`) : `PageHeader`, `StatCard` + `CountUp`, `ProgressRing`, `Tabs` animés, `Skeleton`, `EmptyState`, `Reveal` |
+| Animations | `motion` : apparition au défilement, compteurs, onglets et indicateurs glissants, transitions de page. Elles sont désactivées automatiquement si le système demande de réduire les animations (`MotionConfig reducedMotion="user"` et règle CSS `prefers-reduced-motion`) |
+| 3D | Landing page : radar de maturité en 3D (`pages/landing/HeroScene.tsx`, three.js + React Three Fiber). Piliers pleins = niveau actuel, piliers en fil de fer = cible. La scène tourne et s'incline selon la souris. Repli SVG si WebGL est absent |
+| Performance | Chaque page est chargée à la demande. three.js (~240 Ko compressés) n'est téléchargé que sur la landing page, et Recharts que dans l'onglet Résultats |
+
+**Routes :** `/` est la landing page publique, `/connexion` la page de connexion, et `/evaluations` la liste des évaluations (anciennement `/`).
+
+**Vérifié dans Chrome** (captures en mode clair et sombre, ordinateur et mobile 390 px) : aucune erreur dans la console, aucun défilement horizontal sur mobile.

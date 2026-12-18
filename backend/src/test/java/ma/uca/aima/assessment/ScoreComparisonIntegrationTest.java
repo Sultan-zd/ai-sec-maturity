@@ -42,7 +42,7 @@ class ScoreComparisonIntegrationTest {
         String base = "/api/v1/assessments/" + api.body(api.post(orgUser, "/api/v1/assessments",
                 Map.of("organizationId", orgId, "title", "Fourchette"))).get("id").asString();
 
-        // 65 réponses au niveau 3 ; seules les 9 questions GOV sont appuyées par une preuve
+        // 67 réponses au niveau 3 ; seules les 9 questions GOV sont appuyées par une preuve
         for (String code : questionCodes(admin)) {
             Map<String, Object> answer = code.startsWith("GOV")
                     ? Map.of("level", 3, "evidence", "Politique IA v1.pdf") : Map.of("level", 3);
@@ -59,15 +59,15 @@ class ScoreComparisonIntegrationTest {
 
         // Déclaré : tout au niveau 3
         assertThat(c.get("declared").get("value").asDouble()).isEqualTo(3.0);
-        // Officiel : LLM.1.1 mesuré à 1 (critique) → LLM plafonné à 2,0 ; global = 3 − 0,08 × (3 − 2) = 2,92
-        assertThat(c.get("official").get("value").asDouble()).isEqualTo(2.92);
+        // Officiel : LLM.1.1 mesuré à 1 (critique) → LLM plafonné à 2,0 ; global = 3 − 0,15 × (3 − 2) = 2,85
+        assertThat(c.get("official").get("value").asDouble()).isEqualTo(2.85);
         assertThat(c.get("official").get("value").asDouble())
                 .isEqualTo(results.get("scoring").get("global").get("value").asDouble());
         // Prouvé : seules GOV (preuves) et LLM.1.1 (mesurée) comptent ; le reste vaut 1
         // GOV = 3 ; tous les autres domaines = 1 → 0,15 × 3 + 0,85 × 1 = 1,30
         assertThat(c.get("proven").get("value").asDouble()).isEqualTo(1.30);
         assertThat(c.get("provenAnswers").asInt()).isEqualTo(10);        // 9 GOV + LLM.1.1
-        assertThat(c.get("evaluatedAnswers").asInt()).isEqualTo(65);
+        assertThat(c.get("evaluatedAnswers").asInt()).isEqualTo(67);
 
         JsonNode llm = domain(c, "LLM");
         assertThat(llm.get("declared").asDouble()).isEqualTo(3.0);

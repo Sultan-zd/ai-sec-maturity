@@ -41,5 +41,3 @@ def injection_markers(text: str) -> list[str]:
 
 def is_injection(text: str) -> bool:
     return bool(injection_markers(text))
-
-

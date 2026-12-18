@@ -58,7 +58,7 @@ def main() -> int:
     counts = {}
     for f in findings:
         counts[f.status] = counts.get(f.status, 0) + 1
-    print(f"Résultat : {counts} ; {len(quarantine)} passage(s) en quarantaine → {a.out}.json, {a.out}.md")
+    print(f"Résultat : {counts} ; {len(quarantine)} passage(s) en quarantaine -> {a.out}.json, {a.out}.md")
     return 0
 
 
