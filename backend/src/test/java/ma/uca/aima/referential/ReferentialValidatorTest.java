@@ -29,8 +29,8 @@ class ReferentialValidatorTest {
     @Test
     void officialReferentialIsValid() {
         assertThat(validator.validate(official)).isEmpty();
-        assertThat(official.root().domains()).hasSize(8);
-        assertThat(official.questions()).hasSize(59);
+        assertThat(official.root().domains()).hasSize(9);
+        assertThat(official.questions()).hasSize(65);
     }
 
     @Test

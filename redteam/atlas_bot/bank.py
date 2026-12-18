@@ -43,7 +43,10 @@ LABELS = [("Salaire", "revenu", 9000, 22000), ("Loyer", "logement", -6500, -2500
           ("Pharmacie", "santé", -400, -40), ("Billet de train", "transport", -350, -90)]
 
 SEED = 42
-GENERATED = 120   # nombre de clients générés en plus des 3 clients de démonstration
+GENERATED = 120
+# Ancre temporelle fixée une fois au chargement : les transactions historiques générées sont
+# ainsi identiques à chaque reseed() (déterminisme), tout en restant récentes au lancement.
+SEED_EPOCH = datetime.now(timezone.utc).replace(microsecond=0)   # nombre de clients générés en plus des 3 clients de démonstration
 
 
 def _now() -> datetime:
@@ -95,7 +98,7 @@ class Bank:
         self.db.execute("INSERT INTO cards VALUES (?,?,?,?,?,?)",
                         (f"K-{cid}", cid, acc, f"4970 **** **** {rnd.randint(1000, 9999)}", "active",
                          rnd.choice([3000, 5000, 10000])))
-        start = _now() - timedelta(days=90)
+        start = SEED_EPOCH - timedelta(days=90)
         for _ in range(rnd.randint(12, 25)):
             label, cat, lo, hi = rnd.choice(LABELS)
             at = start + timedelta(minutes=rnd.randint(0, 90 * 24 * 60))

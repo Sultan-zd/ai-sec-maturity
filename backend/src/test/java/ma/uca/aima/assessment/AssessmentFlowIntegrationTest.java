@@ -53,7 +53,7 @@ class AssessmentFlowIntegrationTest {
                 .andExpect(jsonPath("$.status").value("DRAFT"))
                 .andExpect(jsonPath("$.targets.GOV").value(3))
                 .andExpect(jsonPath("$.targets.LLM").value(4))
-                .andExpect(jsonPath("$.totalQuestions").value(59)));
+                .andExpect(jsonPath("$.totalQuestions").value(65)));
         String base = "/api/v1/assessments/" + assessment.get("id").asString();
 
         // 2. Erreurs de saisie
@@ -89,10 +89,10 @@ class AssessmentFlowIntegrationTest {
         assertThat(llm.get("rawScore").asDouble()).isEqualTo(2.75);
         assertThat(llm.get("score").get("value").asDouble()).isEqualTo(2.0);
         assertThat(llm.get("cappedBy").asString()).isEqualTo("LLM.3.2");
-        // Global = 3 − 0,15 × (3 − 2) = 2,85
-        assertThat(scoring.get("global").get("value").asDouble()).isEqualTo(2.85);
-        // Indice de confiance : 9 réponses GOV prouvées sur 58 évaluées
-        assertThat(results.get("evidenceRatePercent").asDouble()).isEqualTo(15.52);
+        // Global = 3 − 0,08 × (3 − 2) = 2,92 (poids LLM 0,08 depuis le référentiel 3.0.0)
+        assertThat(scoring.get("global").get("value").asDouble()).isEqualTo(2.92);
+        // Indice de confiance : 9 réponses GOV prouvées sur 64 évaluées
+        assertThat(results.get("evidenceRatePercent").asDouble()).isEqualTo(14.06);
 
         JsonNode recos = scoring.get("recommendations");
         assertThat(recos.size()).isEqualTo(8);                          // les 8 questions LLM sous la cible 4
@@ -109,7 +109,7 @@ class AssessmentFlowIntegrationTest {
         api.post(orgUser, base + "/submit", null)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("SUBMITTED"))
-                .andExpect(jsonPath("$.globalScore").value(2.85));
+                .andExpect(jsonPath("$.globalScore").value(2.92));
         api.put(orgUser, base + "/answers/GOV.1.1", Map.of("level", 5))
                 .andExpect(status().isConflict());
 
@@ -139,7 +139,7 @@ class AssessmentFlowIntegrationTest {
         api.post(auditor, base + "/validate", null)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("VALIDATED"))
-                .andExpect(jsonPath("$.reviewedCount").value(59))
+                .andExpect(jsonPath("$.reviewedCount").value(65))
                 .andExpect(jsonPath("$.globalScore").value(3.0))
                 .andExpect(jsonPath("$.globalLevel").value(3));
         JsonNode audited = api.body(api.get(orgUser, base + "/results")).get("scoring");

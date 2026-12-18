@@ -39,13 +39,13 @@ class ProgressIntegrationTest {
         String orgUser = api.createUserAndLogin(admin, "ORG_USER", orgId);
         List<String> codes = questionCodes(admin);
 
-        // Janvier : tout au niveau 2 → global 2,00 ; 59 questions sous la cible 3
+        // Janvier : tout au niveau 2 → global 2,00 ; 65 questions sous la cible 3
         String january = create(orgUser, orgId, "Janvier");
         for (String code : codes) {
             api.put(orgUser, "/api/v1/assessments/" + january + "/answers/" + code, Map.of("level", 2));
         }
         // Juin : tout au niveau 3, sauf LLM.3.2 qui régresse à 1
-        // LLM.3 = (3×3 + 3×1)/6 = 2 ; LLM brut = 2,75 → plafonné à 2,0 ; global = 3 − 0,15 × 1 = 2,85
+        // LLM.3 = (3×3 + 3×1)/6 = 2 ; LLM brut = 2,75 → plafonné à 2,0 ; global = 3 − 0,08 × 1 = 2,92
         String june = create(orgUser, orgId, "Juin");
         for (String code : codes) {
             api.put(orgUser, "/api/v1/assessments/" + june + "/answers/" + code,
@@ -56,16 +56,16 @@ class ProgressIntegrationTest {
                 .andExpect(status().isOk()));
         assertThat(p.get("sameReferential").asBoolean()).isTrue();
         assertThat(p.get("fromGlobal").get("value").asDouble()).isEqualTo(2.0);
-        assertThat(p.get("toGlobal").get("value").asDouble()).isEqualTo(2.85);
-        assertThat(p.get("globalDelta").asDouble()).isEqualTo(0.85);
+        assertThat(p.get("toGlobal").get("value").asDouble()).isEqualTo(2.92);
+        assertThat(p.get("globalDelta").asDouble()).isEqualTo(0.92);
         assertThat(domain(p, "GOV").get("delta").asDouble()).isEqualTo(1.0);
         assertThat(domain(p, "LLM").get("delta").asDouble()).isEqualTo(0.0);   // progrès annulé par le maillon faible
-        assertThat(p.get("improved").size()).isEqualTo(58);
+        assertThat(p.get("improved").size()).isEqualTo(64);
         assertThat(p.get("regressed").size()).isEqualTo(1);
         assertThat(p.get("regressed").get(0).get("questionCode").asString()).isEqualTo("LLM.3.2");
-        assertThat(p.get("fromRecommendations").asInt()).isEqualTo(59);
+        assertThat(p.get("fromRecommendations").asInt()).isEqualTo(65);
         assertThat(p.get("toRecommendations").asInt()).isEqualTo(1);
-        assertThat(p.get("closedRecommendations").size()).isEqualTo(58);
+        assertThat(p.get("closedRecommendations").size()).isEqualTo(64);
 
         // Une évaluation partielle (1 réponse) ne doit pas « clôturer » les questions laissées sans réponse
         String partial = create(orgUser, orgId, "Partielle");
