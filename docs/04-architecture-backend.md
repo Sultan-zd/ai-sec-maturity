@@ -57,10 +57,10 @@ ref_referential (code, version, active)
  ├── ref_source              normes sources (ISO42001, OWASP_LLM…)
  ├── ref_maturity_level      5 niveaux + score minimal
  ├── ref_scoring_cap         règles du maillon faible
- └── ref_domain              8 domaines (poids)
-      └── ref_subdomain      29 sous-domaines
+ └── ref_domain              9 domaines (poids)
+      └── ref_subdomain      33 sous-domaines
            ├── ref_subdomain_reference   correspondance avec les clauses des normes
-           └── ref_question               59 questions (criticité, poids, effort)
+           └── ref_question               67 questions (criticité, poids, effort)
                 └── ref_question_level    5 niveaux + recommandation
 ```
 

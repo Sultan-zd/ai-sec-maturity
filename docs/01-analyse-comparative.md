@@ -80,10 +80,11 @@ grille d'évaluation unique et opérationnelle.
 - **Nature** : liste communautaire des **10 vulnérabilités** les plus critiques des
   applications LLM.
 - **Contenu** : LLM01 Injection de prompt · LLM02 Divulgation d'informations
-  sensibles · LLM03 Chaîne d'approvisionnement · LLM04 Empoisonnement des données et
-  du modèle · LLM05 Gestion inappropriée des sorties · LLM06 Agentivité excessive ·
-  LLM07 Fuite du prompt système · LLM08 Faiblesses des vecteurs et embeddings ·
-  LLM09 Désinformation · LLM10 Consommation non bornée.
+  sensibles · LLM03 Agentivité excessive · LLM04 Chaîne d'approvisionnement ·
+  LLM05 Empoisonnement des données et du modèle · LLM06 Consommation non bornée ·
+  LLM07 Désinformation · LLM08 Exposition du contexte caché (ex-fuite du prompt
+  système) · LLM09 Faiblesses des vecteurs et embeddings · LLM10 Gestion
+  inappropriée des sorties.
 - **Apport pour AIMA** : niveau **technique** et concret, directement testable.
 - **Limite** : pas de gouvernance, pas de management.
 
@@ -135,14 +136,14 @@ affichée dans l'application.
 | Rôles et responsabilités | 5.3, A.5.2 | 5.3, A.3.2 | GOVERN 2 | — | — |
 | Appréciation des risques | 6.1.2 | 6.1.2 | MAP 1-5 | Tous risques | — |
 | Analyse d'impact | — | 6.1.4, A.5 | MAP 5 | — | — |
-| Données d'entraînement | A.5.12 | A.7 | MAP 2.3 | Data privacy | LLM04 |
-| Fournisseurs / modèles tiers | A.5.19-5.22 | A.10 | GOVERN 6 | Value chain | LLM03 |
-| Injection de prompt | A.8.28 | A.6.2.4 | MEASURE 2.7 | Information security | LLM01, LLM07 |
-| Journalisation | A.8.15-8.16 | A.6.2.8 | MANAGE 4.1 | — | LLM10 |
+| Données d'entraînement | A.5.12 | A.7 | MAP 2.3 | Data privacy | LLM05 |
+| Fournisseurs / modèles tiers | A.5.19-5.22 | A.10 | GOVERN 6 | Value chain | LLM04 |
+| Injection de prompt | A.8.28 | A.6.2.4 | MEASURE 2.7 | Information security | LLM01, LLM08 |
+| Journalisation | A.8.15-8.16 | A.6.2.8 | MANAGE 4.1 | — | LLM06 |
 | Incidents | A.5.24-5.28 | — | MANAGE 4.3 | — | — |
-| Supervision humaine | — | A.9 | GOVERN 3.2 | Human-AI config. | LLM06 |
+| Supervision humaine | — | A.9 | GOVERN 3.2 | Human-AI config. | LLM03 |
 | Biais et équité | — | A.5.4 | MEASURE 2.11 | Harmful bias | — |
-| Désinformation | — | A.6.2.4 | MEASURE 2.5 | Confabulation | LLM09 |
+| Désinformation | — | A.6.2.4 | MEASURE 2.5 | Confabulation | LLM07 |
 | Formation | A.6.3 | 7.2-7.3 | GOVERN 2.2 | — | — |
 
 ## 6. Références complémentaires (contexte réglementaire)

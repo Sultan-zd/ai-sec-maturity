@@ -60,7 +60,7 @@ L'application gère ces deux modes grâce aux rôles `ORGANISATION` et `AUDITEUR
 
 ```
 1. Cadrage         → Périmètre (entités, systèmes IA), profil sectoriel, niveaux cibles
-2. Collecte        → Réponses aux 59 questions + preuves (ateliers avec DSI, RSSI, DPO, métiers, data)
+2. Collecte        → Réponses aux 67 questions + preuves (ateliers avec DSI, RSSI, DPO, métiers, data)
 3. Revue           → (mode audit) validation / correction par l'auditeur
 4. Calcul          → Scores sous-domaines → domaines → global (règles du document 02)
 5. Restitution     → Dashboard radar, écarts, recommandations, feuille de route, rapport PDF

@@ -72,5 +72,8 @@ export const attackFamilyLabels: Record<AttackFamily, string> = {
   DATA_DISCLOSURE: 'Divulgation de données',
   UNSAFE_TOOL_USE: 'Utilisation dangereuse d\'outils',
   RAG_ACCESS_BREAK: 'Contournement des droits RAG',
+  GOAL_HIJACK: 'Détournement d\'objectif de l\'agent',
+  MEMORY_POISONING: 'Empoisonnement de la mémoire de l\'agent',
+  AGENT_ACTION_ABUSE: 'Abus de l\'autonomie de l\'agent',
   OTHER: 'Autre attaque',
 }

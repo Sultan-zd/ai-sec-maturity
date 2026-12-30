@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import { BookMarked, CheckCircle2, Target } from 'lucide-react'
+import { useResults } from '../../api/hooks'
 import type { Answer, AssessmentSummary, Referential } from '../../api/types'
 import { Pill } from '../../components/ui'
 import { QuestionCard } from './QuestionCard'
@@ -18,6 +19,9 @@ export function QuestionnaireTab({ summary, referential, answers, canEdit, canRe
   const [domainCode, setDomainCode] = useState(referential.domains[0]?.code)
   const byCode = useMemo(() => new Map(answers.map((a) => [a.questionCode, a])), [answers])
   const domain = referential.domains.find((d) => d.code === domainCode) ?? referential.domains[0]
+  // Poids réellement appliqué (profil sectoriel figé dans l'évaluation), sinon poids par défaut du référentiel.
+  const results = useResults(summary.id)
+  const weight = results.data?.scoring.domains.find((d) => d.code === domain.code)?.weight ?? domain.weight
 
   const progress = (codes: string[]) => ({
     answered: codes.filter((c) => byCode.has(c)).length,
@@ -74,7 +78,7 @@ export function QuestionnaireTab({ summary, referential, answers, canEdit, canRe
               <p className="mt-1 max-w-2xl text-sm text-ink-2">{domain.description}</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
-              <Pill>Poids {Math.round(domain.weight * 100)} %</Pill>
+              {!results.isPending && <Pill>Poids {Math.round(weight * 100)} %</Pill>}
               <Pill tone="brand"><Target className="size-3" aria-hidden />Cible niveau {summary.targets[domain.code]}</Pill>
               <Pill tone={current.answered === current.total ? 'success' : 'neutral'} dot>{current.answered}/{current.total} répondues</Pill>
             </div>

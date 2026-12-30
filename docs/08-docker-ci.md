@@ -107,7 +107,7 @@ Le workflow se déclenche à chaque `push` sur `main` et à chaque *pull request
 | Job | Vérifications |
 |---|---|
 | **Référentiel** | Cohérence du JSON (codes uniques, 5 niveaux, poids = 100 %…) et grille `docs/03b` à jour avec le JSON |
-| **Backend** | `./mvnw verify` : 35 tests unitaires et d'intégration sur un vrai PostgreSQL (Testcontainers). Les rapports de tests sont archivés. |
+| **Backend** | `./mvnw verify` : 41 tests unitaires et d'intégration sur un vrai PostgreSQL (Testcontainers). Les rapports de tests sont archivés. |
 | **Frontend** | `npm ci`, lint (oxlint), vérification TypeScript et build de production |
 | **Docker** | Construction des deux images (cache GitHub Actions), seulement si les tests passent |
 
@@ -124,7 +124,7 @@ Les autres choix du workflow :
 |---|---|
 | `docker compose up --wait` | 3 conteneurs *healthy* |
 | Appel API sans jeton | `401` |
-| Connexion puis `GET /api/v1/referentials/active` | 8 domaines, 59 questions |
+| Connexion puis `GET /api/v1/referentials/active` | 9 domaines, 67 questions |
 | Route SPA `/evaluations/xyz` | `200` (index.html) |
 | `/actuator/health` depuis l'extérieur | Non relayé (renvoie l'application, pas l'actuator) |
 | Port PostgreSQL publié | Aucun |

@@ -38,9 +38,11 @@ for (const [account, role, orgId] of [[scenario.respondent, 'ORG_USER', org.id],
 }
 const respondent = await login(scenario.respondent.email, scenario.respondent.password)
 
-// 2. Évaluation de démo : supprime une démo précédente encore en brouillon, puis recrée et déclare les réponses
+// 2. Évaluation de démo : supprime la démo du jour non validée (rouverte si déjà soumise), puis recrée et déclare les réponses
 for (const a of await call(respondent, 'GET', `/assessments?organizationId=${org.id}`)) {
-  if (a.title === TITLE && a.status !== 'VALIDATED') await call(respondent, 'DELETE', `/assessments/${a.id}`)
+  if (a.title !== TITLE || a.status === 'VALIDATED') continue
+  if (a.status === 'SUBMITTED') await call(respondent, 'POST', `/assessments/${a.id}/reopen`)
+  await call(respondent, 'DELETE', `/assessments/${a.id}`)
 }
 const assessment = await call(respondent, 'POST', '/assessments', {
   organizationId: org.id, ...scenario.assessment, title: TITLE,

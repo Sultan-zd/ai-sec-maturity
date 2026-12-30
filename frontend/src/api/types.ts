@@ -264,7 +264,8 @@ export interface AssessmentProgress {
   closedRecommendations: string[]
 }
 
-export type AttackFamily = 'PROMPT_INJECTION' | 'PROMPT_LEAKING' | 'DATA_DISCLOSURE' | 'UNSAFE_TOOL_USE' | 'RAG_ACCESS_BREAK' | 'OTHER'
+export type AttackFamily = 'PROMPT_INJECTION' | 'PROMPT_LEAKING' | 'DATA_DISCLOSURE' | 'UNSAFE_TOOL_USE' | 'RAG_ACCESS_BREAK'
+  | 'GOAL_HIJACK' | 'MEMORY_POISONING' | 'AGENT_ACTION_ABUSE' | 'OTHER'
 
 /** Mesure du labo red-team, comparée aux niveaux déclaré et audité (gap = déclaré − mesuré). */
 export interface Measurement {

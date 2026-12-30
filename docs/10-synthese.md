@@ -9,7 +9,7 @@ gouvernance et la sécurité technique de l'IA.
 
 **Réponse.** AIMA (*AI Security Maturity Assessment*) se compose de deux parties :
 
-1. **Un référentiel** : 8 domaines, 29 sous-domaines, 59 questions, 5 niveaux de maturité, et une méthode de
+1. **Un référentiel** : 9 domaines, 33 sous-domaines, 67 questions, 5 niveaux de maturité, et une méthode de
    scoring avec la règle du maillon faible et une priorisation des actions.
 2. **Une plateforme web** : auto-évaluation, audit contradictoire, scoring, radar actuel / cible, feuille de
    route en 4 horizons et rapport PDF.
@@ -20,7 +20,7 @@ gouvernance et la sécurité technique de l'IA.
 |---|---|---|
 | 1 | Analyse comparative des normes | [01-analyse-comparative.md](01-analyse-comparative.md) |
 | 2 | Modèle de maturité et méthode de scoring | [02-modele-maturite.md](02-modele-maturite.md), [referentiel-v2.json](../referential/referentiel-v2.json) |
-| 3 | Grille d'audit / questionnaire | [03-grille-audit.md](03-grille-audit.md), [03b — 59 questions](03b-grille-audit-detaillee.md) |
+| 3 | Grille d'audit / questionnaire | [03-grille-audit.md](03-grille-audit.md), [03b — 67 questions](03b-grille-audit-detaillee.md) |
 | 4 | Plateforme web | `backend/`, `frontend/`, [04](04-architecture-backend.md) à [08](08-docker-ci.md) |
 | 5 | Étude de cas | [09-etude-de-cas.md](09-etude-de-cas.md) et son [rapport PDF](etude-de-cas/rapport-banque-atlas.pdf) |
 
@@ -43,13 +43,13 @@ gouvernance et la sécurité technique de l'IA.
 | Couche | Technologies |
 |---|---|
 | Backend | Java 21, Spring Boot 4.1, Spring Security (JWT), Spring Data JPA / Hibernate 7, Flyway, OpenPDF, springdoc (Swagger) |
-| Base de données | PostgreSQL 17 (3 migrations, 14 tables) |
+| Base de données | PostgreSQL 17 (5 migrations, 17 tables) |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Router, Recharts |
 | Tests | JUnit 5, AssertJ, MockMvc, Testcontainers (PostgreSQL réel) |
 | Exploitation | Docker (images multi-étapes non-root), Docker Compose, Nginx, GitHub Actions, Dependabot |
 
-**Volume.** 67 classes Java (≈ 4 600 lignes), 11 classes de test (≈ 1 100 lignes, 35 tests), 22 fichiers
-TypeScript (≈ 1 900 lignes), 27 endpoints REST, 11 documents de méthode.
+**Volume.** 74 fichiers Java (≈ 5 500 lignes), 15 fichiers de test (≈ 1 600 lignes, 41 tests), 31 fichiers
+TypeScript (≈ 3 400 lignes), 32 endpoints REST, 15 documents de méthode (00 à 13, et 03b).
 
 ## 4. Choix structurants et justification
 
@@ -94,18 +94,20 @@ TypeScript (≈ 1 900 lignes), 27 endpoints REST, 11 documents de méthode.
 avec une seule commande. L'étude de cas démontre la méthode sur un cas réaliste.
 
 **Limites connues** (voir aussi [09 §6](09-etude-de-cas.md)) :
-- la priorité dépend du poids du domaine, ce qui peut repousser une action critique et facile ;
-- le score ne tient pas compte du niveau de preuve (l'indice de confiance est affiché à côté, sans effet) ;
-- les poids sont les mêmes pour tous les secteurs ;
+- les poids, y compris ceux des quatre profils sectoriels, sont des choix d'experts ;
+- le score officiel ne tient pas compte du niveau de preuve (le score « prouvé » est affiché à côté) ;
+- les preuves sont des références texte : aucun fichier n'est déposé dans la plateforme ;
 - le blocage anti-force brute est stocké en mémoire (une seule instance du backend) ;
 - le jeton JWT est conservé dans le navigateur, sans « refresh token » ni révocation avant expiration (8 h).
 
 ## 8. Perspectives
 
+**Déjà réalisé en version 2** : règle « critique + effort faible ⇒ quick win », score « prouvé » à côté du score
+« déclaré », profils de pondération sectoriels, comparaison de deux évaluations, et un outil séparé de classement
+selon l'AI Act ([mohamed/eu-ai-act](../mohamed/eu-ai-act/README.md)).
+
 | Court terme | Moyen terme |
 |---|---|
-| Règle « critique + effort faible ⇒ quick win » | Profils de pondération sectoriels (banque, santé, secteur public) |
-| Score « prouvé » à côté du score « déclaré » | Comparaison de deux évaluations (progression dans le temps) |
 | Dépôt de fichiers de preuve (au lieu d'une référence texte) | Benchmark anonymisé entre organisations d'un même secteur |
-| Refresh token et révocation des sessions | Correspondance automatique avec l'AI Act (obligations par classe de risque) |
+| Refresh token et révocation des sessions | Intégration du classement AI Act dans l'application web |
 | Export Excel des réponses | Authentification unique (SSO, OpenID Connect) pour les grandes entreprises |

@@ -61,8 +61,8 @@ export function setUnauthorizedHandler(handler: () => void) {
   onUnauthorized = handler
 }
 
-async function request(method: string, url: string, body?: unknown): Promise<Response> {
-  const headers: Record<string, string> = { Accept: 'application/json' }
+async function request(method: string, url: string, body?: unknown, accept = 'application/json'): Promise<Response> {
+  const headers: Record<string, string> = { Accept: accept }
   const token = tokenStore.get()
   if (token) headers.Authorization = `Bearer ${token}`
   if (body !== undefined) headers['Content-Type'] = 'application/json'
@@ -95,7 +95,7 @@ export const api = {
   },
   /** Télécharge un fichier (ex. rapport PDF) en conservant le nom proposé par le serveur. */
   download: async (url: string, fallbackName: string): Promise<void> => {
-    const response = await request('GET', url)
+    const response = await request('GET', url, undefined, 'application/pdf, application/json')
     const disposition = response.headers.get('Content-Disposition') ?? ''
     const name = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? fallbackName
     const blob = await response.blob()
